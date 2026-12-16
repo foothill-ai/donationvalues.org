@@ -1,11 +1,34 @@
-# Contributing
+# Contributing to DonationValues.org
 
-Start with a GitHub issue describing your proposed source, correction, or improvement.
+[Open a GitHub issue](https://github.com/foothill-ai/donationvalues.org/issues/new) to suggest a source, describe an error or propose a change. Issues and pull requests are public. Keep receipts, private correspondence, personal information, credentials and transaction files out of the repository.
 
-For a proposed source, provide its public URL, publisher, guide title, edition/date if available, and any published licensing or permission information. Public availability alone does not establish permission for CC BY 4.0 redistribution.
+## Retailers and data providers
 
-Do not submit copied source guides or extracted values until a maintainer has confirmed the applicable rights. Do not post private correspondence or personal contact details; permission evidence must be reviewed and summarized for public attribution without exposing private information.
+A register line labeled “housewares” tells us little about a sale. An inventory record that identifies a working six-quart pressure cooker with its lid and inner pot can help us find a fair comparison.
 
-For corrections, identify the affected source and item, explain the discrepancy, and link to supporting evidence. Preserve source-specific values and assumptions rather than silently averaging or replacing them with another guide's numbers.
+For our first study, we're looking for U.S. thrift and consignment sales from April through June 2026. If you can help, describe the following in an issue.
 
-By submitting your own original dataset contributions for inclusion, you agree to make them available under CC BY 4.0. Identify any third-party material separately; you cannot license rights you do not hold.
+- Which region, dates and product categories do your records cover?
+- Can you match sale dates and amounts paid after discounts to item descriptions, quantities, condition and included parts?
+- Can you distinguish completed sales from returns, cancellations and bundles?
+- Who can authorize use of the data, and what public terms apply?
+
+A list of available fields is enough to start. Wait for a maintainer to confirm permissions and arrange a suitable transfer before sharing records. Remove identifying details about buyers, donors, staff and consignors.
+
+## Suggest a public source
+
+Include the publisher, public URL, title, edition or publication date if known, and a link to any licensing terms. Tell us whether the source reports completed sales, asking prices or estimates. Describe any limits on geography, condition, units or dates. [Sources under consideration](docs/source-assessment.md)
+
+Please wait for maintainers to confirm reuse rights before submitting any third-party values or copies of a guide. An accessible page or a downloadable file alone establishes no permission to redistribute its contents.
+
+## Report an error or improve the method
+
+Identify the affected item, source and release or pilot version. Explain what went wrong, what you expected and how someone else could check it. Link to public evidence or use a small fictional example. Preserve the original source values and assumptions so any correction can be traced.
+
+For software changes, include the relevant example and run the [pilot checks](README.md#for-developers). Particularly helpful examples include accessories mistaken for whole items, refunded sales and items sold after the gift date.
+
+## Rights and attribution
+
+By submitting original dataset contributions for inclusion, you agree to make them available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Identify third-party material separately. You can grant only the rights you hold.
+
+Maintainers check the terms for collection, automated analysis, retention, attribution and downstream reuse, including extraction, adaptation and commercial redistribution. Keep private permission evidence outside Git. A public permission summary should cover the source, edition, authorized uses, attribution and any limits. [Project license notice](LICENSE)
