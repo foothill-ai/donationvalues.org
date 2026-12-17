@@ -17,7 +17,7 @@ else:
 
 def compare(raw, as_of):
     catalog, screening = market_context.catalog(raw, as_of)
-    jeans = [r for r in catalog.values() if r["type"] == "Jeans" and r["item"].casefold() == "jeans"]
+    jeans = [r for r in catalog.values() if r["type"].casefold() == "jeans" and r["item"].casefold() == "jeans"]
     # Equal weight per brand. Do not pool variants, months, or apparent sale counts.
     months = {r["month"] for r in jeans}
     brands = Counter(r["brand"].strip().casefold() for r in jeans)

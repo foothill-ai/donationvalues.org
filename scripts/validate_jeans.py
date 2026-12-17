@@ -1,4 +1,4 @@
-"""Score a frozen jeans pilot against one unseen operator's later sales, offline."""
+"""Score a frozen jeans pilot against one unseen operator’s sales on the test date, offline."""
 import argparse
 from collections import Counter
 from datetime import date
@@ -32,7 +32,12 @@ def example():
                        checkout=key, evidence="fictional/" + key, status="sold", currency="USD",
                        quantity=1, verified=True, paid_cents=amount, notes="Light wear. No damage.",
                        sold_on="2026-06-30" if held else f"2026-06-{15 + i}")
-            (targets if held else sales).append(row)
+            if held:
+                row["blind_match_item_id"] = brand
+                targets.append(row)
+            else:
+                row["available_on"] = row["sold_on"]
+                sales.append(row)
     return (dict(mode="synthetic", as_of="2026-06-30", items=items, sales=sales),
             {"demo": {"title": "Invented jeans"}}, targets)
 
@@ -52,6 +57,8 @@ def score(batch, sources, targets, report, *, demo=False):
     prior, items = batch["sales"], batch["items"]
     cutoff = date.fromisoformat(batch["as_of"])
     require(all(date.fromisoformat(s["sold_on"]) < cutoff for s in prior), "Earlier sales only")
+    require(all(date.fromisoformat(s["sold_on"]) <= date.fromisoformat(s["available_on"]) < cutoff
+                for s in prior), "Training evidence unavailable before cutoff")
     specs = {}
     for item in items:
         require(item["kind"] == "jeans" and item["unit"] == "pair" and "extend_reason" not in item,
@@ -88,8 +95,9 @@ def score(batch, sources, targets, report, *, demo=False):
     exact, broad, paired_exact, paired_broad = [], [], [], []
     for sale in targets:
         item = specs.get(sale["attributes"].get("brand"))
-        require(item and sale["kind"] == "jeans" and date.fromisoformat(sale["sold_on"]) == cutoff
-                and research.exclusion(item, sale, 0, 90, checkouts) is None, "Invalid held-out sale")
+        require(item and sale.get("blind_match_item_id") == item["id"]
+                and sale["kind"] == "jeans" and date.fromisoformat(sale["sold_on"]) == cutoff
+                and research.exclusion(item, sale, 0, checkouts) is None, "Invalid held-out sale")
         estimate = predictions[item["id"]]["unit_fmv_cents"]
         paid = sale["paid_cents"]
         if estimate is not None:
@@ -100,7 +108,11 @@ def score(batch, sources, targets, report, *, demo=False):
             paired_exact.append(estimate - paid)
             paired_broad.append(pooled - paid)
     return dict(publication_allowed=False, mode=batch["mode"], method=research.VERSION,
-                training_sha256=replay["input_sha256"], targets_sha256=research.digest(targets),
+                scope="one_operator_one_day", as_of=batch["as_of"],
+                targets_by_spec=[sum(t["blind_match_item_id"] == i["id"] for t in targets)
+                                 for i in items],
+                training_sha256=replay["input_sha256"], report_sha256=research.digest(report),
+                targets_sha256=research.digest(targets),
                 held_out=len(targets), by_brand=metrics(exact), pooled=metrics(broad),
                 paired=dict(by_brand=metrics(paired_exact), pooled=metrics(paired_broad)))
 
@@ -121,8 +133,11 @@ def main():
     else:
         parser.error("Use --demo [--ai] or all four files for offline scoring")
     result = score(batch, sources, targets, report, demo=args.demo)
-    result["reviews"] = {key: dict(cost_usd=v.get("cost_usd"), labels=dict(Counter(v["decisions"].values())))
-                         for key, v in report["reviews"].items()}
+    if args.demo:
+        result["reviews"] = {
+            key: dict(cost_usd=v.get("cost_usd"), labels=dict(Counter(v["decisions"].values())))
+            for key, v in report["reviews"].items()
+        }
     print(json.dumps(result, indent=2))
 
 

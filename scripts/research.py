@@ -74,8 +74,8 @@ def validate(batch, sources, demo):
         date.fromisoformat(sale["sold_on"])
 
 
-def exclusion(item, sale, age, days, checkouts):
-    if age < 0 or age >= days:
+def exclusion(item, sale, age, checkouts):
+    if age < 0 or age >= (180 if "extend_reason" in item else 90):
         return "outside_window"
     if checkouts[sale["checkout"]] > 1:
         # Without a reliable canonical line, do not cherry-pick among duplicates.
@@ -101,18 +101,17 @@ def prepare(batch):
     candidates = []
     groups = []
     for item in batch["items"]:
-        sales = [(sale, (as_of - date.fromisoformat(sale["sold_on"])).days)
-                 for sale in batch["sales"] if sale["kind"] == item["kind"]]
-        windows = (90, 180) if "extend_reason" in item else (90,)
-        checkouts = {days: Counter(sale["checkout"] for sale, age in sales if 0 <= age < days)
-                     for days in windows}
-        group = {"item": item, "eligible": [], "excluded": {days: {} for days in windows}}
-        for sale, age in sales:
-            reasons = {days: exclusion(item, sale, age, days, checkouts[days]) for days in windows}
-            for days, reason in reasons.items():
-                if reason:
-                    group["excluded"][days][sale["id"]] = reason
-            if all(reasons.values()):
+        sales = [sale for sale in batch["sales"] if sale["kind"] == item["kind"]]
+        # A known conflict disqualifies a checkout even if one copy is stale.
+        # A future record must never change a historical decision.
+        checkouts = Counter(sale["checkout"] for sale in sales
+                            if date.fromisoformat(sale["sold_on"]) <= as_of)
+        group = {"item": item, "eligible": [], "excluded": {}}
+        for sale in sales:
+            age = (as_of - date.fromisoformat(sale["sold_on"])).days
+            reason = exclusion(item, sale, age, checkouts)
+            if reason:
+                group["excluded"][sale["id"]] = reason
                 continue
             key = str(len(candidates) + 1)
             group["eligible"].append((key, sale, age))
@@ -196,15 +195,15 @@ def evaluate(group, reviews):
     attempts = []
     result = {"item_id": item["id"], "attempts": attempts, "unit_fmv_cents": None,
               "observed_middle_half_cents": None}
-    for days, window_exclusions in group["excluded"].items():
+    for days in ([90, 180] if "extend_reason" in item else [90]):
         included = []
-        excluded = window_exclusions.copy()
+        excluded = group["excluded"].copy()
         unresolved = []
-        for key, sale, _ in group["eligible"]:
-            if sale["id"] in excluded:
-                continue
+        for key, sale, age in group["eligible"]:
             choices = {review["decisions"][key] for review in reviews.values()}
-            if choices == {"match"}:
+            if age >= days:
+                excluded[sale["id"]] = "outside_window"
+            elif choices == {"match"}:
                 included.append(sale)
             elif choices == {"mismatch"}:
                 excluded[sale["id"]] = "mismatch"

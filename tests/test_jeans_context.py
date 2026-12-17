@@ -30,5 +30,5 @@ class JeansContext(unittest.TestCase):
     def test_incomparable_groups(self):
         for rows in [ROWS[:2], ROWS + [ROWS[1].replace(",b,B,", ",d,b,")],
                      ROWS[:2] + [ROWS[2].replace("2026-11", "2026-10")]]:
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "distinct brands from one final month"):
                 run(rows)

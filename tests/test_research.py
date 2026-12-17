@@ -100,13 +100,14 @@ class TestResearch(unittest.TestCase):
         self.assertEqual(result["unit_fmv_cents"], 102)
         self.assertEqual(result["attempts"][0]["excluded"], {"shirt-5": "outside_window"})
 
-    def test_extended_window_duplicates_do_not_affect_first_attempt(self):
-        self.batch["items"][0]["extend_reason"] = "Equivalent market"
+    def test_known_duplicate_disqualifies_even_when_one_row_is_stale(self):
         self.sales.append(dict(self.sales[0], id="older-duplicate", sold_on="2026-04-01"))
         result = self.result()
         self.assertEqual(result["unit_fmv_cents"], 103)
         self.assertEqual(len(result["attempts"]), 1)
-        self.assertEqual(result["attempts"][0]["excluded"], {"older-duplicate": "outside_window"})
+        self.assertEqual(result["attempts"][0]["excluded"], {
+            "older-duplicate": "outside_window", "shirt-0": "repeated_checkout",
+        })
 
     def test_extended_attempt_excludes_both_duplicate_rows(self):
         self.batch["items"][0]["extend_reason"] = "Equivalent market"
@@ -116,7 +117,7 @@ class TestResearch(unittest.TestCase):
         result = report["results"][0]
         self.assertEqual(result["unit_fmv_cents"], 103)
         first, extended = result["attempts"]
-        self.assertIn("shirt-0", first["matched"])
+        self.assertEqual(first["excluded"]["shirt-0"], "repeated_checkout")
         self.assertEqual(extended["excluded"], {
             "older-duplicate": "repeated_checkout", "shirt-0": "repeated_checkout",
         })

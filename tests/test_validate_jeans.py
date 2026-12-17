@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import validate_jeans as v
+from scripts.pilot_demo import example as pilot_example
 
 
 class JeansValidation(unittest.TestCase):
@@ -19,6 +20,7 @@ class JeansValidation(unittest.TestCase):
         result = self.score()
         self.assertFalse(result["publication_allowed"])
         self.assertEqual(result["held_out"], 5)
+        self.assertEqual(result["targets_by_spec"], [2, 2, 1])
         self.assertEqual(result["by_brand"], dict(count=4, median_absolute_error_cents=105,
                                                   median_signed_error_cents=-25, share_above_paid=.5))
         self.assertEqual(result["pooled"]["median_absolute_error_cents"], 120)
@@ -41,8 +43,8 @@ class JeansValidation(unittest.TestCase):
     def test_overlaps_and_ineligible_targets(self):
         first = self.batch["sales"][0]
         changes = [{k: first[k]} for k in ("id", "seller", "evidence", "checkout")]
-        changes.extend([dict(status="refunded"), dict(verified=False), dict(paid_cents=0),
-                        dict(sold_on="2026-06-29"), dict(quantity=2), dict(kind="coat"),
+        changes.extend([dict(blind_match_item_id=None), dict(status="refunded"), dict(verified=False), dict(paid_cents=0),
+                        dict(sold_on="2026-07-01"), dict(sold_on="2026-06-29"), dict(quantity=2), dict(kind="coat"),
                         dict(condition="excellent"), dict(checkout=self.targets[1]["checkout"])])
         for change in changes:
             with self.subTest(change=change), self.assertRaises(ValueError):
@@ -57,6 +59,29 @@ class JeansValidation(unittest.TestCase):
         self.batch, _, _ = v.example()
         self.batch["sales"][0]["sold_on"] = self.batch["as_of"]
         with self.assertRaisesRegex(ValueError, "Earlier sales"):
+            self.score()
+
+    @patch.object(v.research, "model_review")
+    def test_authorized_replay_uses_only_previously_recorded_reviews(self, model):
+        self.batch["mode"] = "approved_public"
+        fixture = dict(pilot_example()["sources"]["demo"], approved_uses=sorted(v.research.REQUIRED_USES))
+        sources = {"test": fixture}
+        for row in self.batch["sales"] + self.targets:
+            row["source"] = "test"
+        model.return_value = {"decisions": {str(i): "match" for i in range(1, 13)}}
+        report = v.research.research(self.batch, sources, ai=True)
+        model.reset_mock()
+        result = v.score(self.batch, sources, self.targets, report)
+        self.assertEqual(result["report_sha256"], v.research.digest(report))
+        self.assertEqual(result["held_out"], 5)
+        fixture["approved_uses"] = []
+        with self.assertRaisesRegex(ValueError, "Unapproved"):
+            v.score(self.batch, sources, self.targets, report)
+        model.assert_not_called()
+
+    def test_training_evidence_needs_to_have_been_available(self):
+        self.batch["sales"][0]["available_on"] = self.batch["as_of"]
+        with self.assertRaisesRegex(ValueError, "unavailable"):
             self.score()
 
     def test_no_supported_sales_and_unresolved_comparisons(self):
