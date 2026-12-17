@@ -547,7 +547,7 @@
       "category": "Bags & accessories",
       "group": "Jewelry",
       "record": "Record metal, stones and fastening type.",
-      "inspect": "Note damage, missing parts and whether the watch or fasteners work."
+      "inspect": "Check for damage or missing parts. Note whether any clasps or watch movements work."
     },
     "ACE": {
       "category": "Bags & accessories",
@@ -4555,7 +4555,9 @@
       "id": "DV-00417",
       "group_id": "SPA",
       "name": "Perforated plastic baseball",
-      "aliases": [],
+      "aliases": [
+        "wiffle ball"
+      ],
       "status": "unpriced",
       "unit_fmv_cents": null
     },
@@ -5149,7 +5151,9 @@
       "id": "DV-00491",
       "group_id": "SPE",
       "name": "Disc golf basket",
-      "aliases": [],
+      "aliases": [
+        "frisbee golf basket"
+      ],
       "status": "unpriced",
       "unit_fmv_cents": null
     },
@@ -8977,7 +8981,10 @@
       "id": "DV-00917",
       "group_id": "HAA",
       "name": "Slow cooker",
-      "aliases": [],
+      "aliases": [
+        "crock pot",
+        "crockpot"
+      ],
       "status": "unpriced",
       "unit_fmv_cents": null
     },
@@ -9017,7 +9024,9 @@
       "id": "DV-00922",
       "group_id": "HAB",
       "name": "Electric pressure cooker",
-      "aliases": [],
+      "aliases": [
+        "instant pot"
+      ],
       "status": "unpriced",
       "unit_fmv_cents": null
     },
@@ -16384,6 +16393,7 @@
       "group_id": "CHA",
       "name": "Baby bodysuit",
       "aliases": [
+        "onesie",
         "infant bodysuit"
       ],
       "status": "unpriced",
@@ -17252,7 +17262,9 @@
       "id": "DV-01905",
       "group_id": "TYA",
       "name": "Word tile game",
-      "aliases": [],
+      "aliases": [
+        "scrabble-style word game"
+      ],
       "status": "unpriced",
       "unit_fmv_cents": null
     },

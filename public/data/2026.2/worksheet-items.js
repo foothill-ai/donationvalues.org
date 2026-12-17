@@ -88,7 +88,7 @@ export const prompts = {
   "ACA": "Record material, dimensions and closure. Check straps, corners and lining for wear.",
   "ACB": "Record capacity, dimensions and wheels. Check zippers, handles, wheels and interior.",
   "ACC": "Record size, material and embellishment. Check sweatbands, brims and elastic for wear.",
-  "ACD": "Record metal, stones and fastening type. Note damage, missing parts and whether the watch or fasteners work.",
+  "ACD": "Record metal, stones and fastening type. Check for damage or missing parts. Note whether any clasps or watch movements work.",
   "ACE": "Record dimensions, fiber and hardware. Check holes, edges and fasteners for cracking.",
   "CHA": "Record size, fabric and closure type. Check snaps, knees and elastic for wear.",
   "CHB": "Record size, fit and fabric. Check knees, elbows, hems and zippers.",

@@ -41,12 +41,12 @@ function selectItem(item, opened) {
   byId('permalink').textContent = item.id;
   byId('record').textContent = group.record;
   byId('inspect').textContent = group.inspect;
-  const boat = ['DV-00461', 'DV-00462'].includes(item.id);
+  const boat = ['DV-00461', 'DV-00462', 'DV-00463', 'DV-00477'].includes(item.id);
   const artOrJewelry = ['DEC', 'ACD'].includes(item.group_id);
   byId('boat-rule').hidden = !boat;
   byId('appraisal-rule').hidden = !artOrJewelry;
   byId('condition-rule').hidden = boat || artOrJewelry ||
-    !['AP', 'OW', 'FW', 'KC', 'DT', 'HA', 'FU', 'TX', 'HS', 'CH', 'EL'].includes(item.group_id.slice(0, 2));
+    !['AP', 'OW', 'FW', 'AC', 'DE', 'KC', 'DT', 'HA', 'FU', 'TX', 'HS', 'CH', 'EL'].includes(item.group_id.slice(0, 2));
   byId('start').href = 'worksheet.html#' + item.id;
   byId('sold').href = 'https://www.ebay.com/sch/i.html?LH_Sold=1&LH_Complete=1&_nkw=' +
     encodeURIComponent(item.name);

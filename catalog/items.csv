@@ -415,7 +415,7 @@ DV-00413,SPA,Cricket ball,
 DV-00414,SPA,Rugby ball,
 DV-00415,SPA,Dodgeball,
 DV-00416,SPA,Kickball,
-DV-00417,SPA,Perforated plastic baseball,
+DV-00417,SPA,Perforated plastic baseball,wiffle ball
 DV-00418,SPA,Ball pump,
 DV-00419,SPA,Ball net,
 DV-00420,SPA,Batting tee,
@@ -489,7 +489,7 @@ DV-00487,SPE,Indoor curling stone,
 DV-00488,SPE,Disc golf driver,
 DV-00489,SPE,Disc golf putter,
 DV-00490,SPE,Flying disc,
-DV-00491,SPE,Disc golf basket,
+DV-00491,SPE,Disc golf basket,frisbee golf basket
 DV-00492,SPE,Bocce ball,
 DV-00493,SPE,Horseshoe set,
 DV-00494,SPE,Cornhole board,
@@ -915,12 +915,12 @@ DV-00913,HAA,Countertop blender,blender
 DV-00914,HAA,Food processor,
 DV-00915,HAA,Juicer,
 DV-00916,HAA,Rice cooker,
-DV-00917,HAA,Slow cooker,
+DV-00917,HAA,Slow cooker,crock pot|crockpot
 DV-00918,HAA,Waffle maker,
 DV-00919,HAA,Sandwich maker,
 DV-00920,HAA,Electric griddle,
 DV-00921,HAB,Pressure cooker,
-DV-00922,HAB,Electric pressure cooker,
+DV-00922,HAB,Electric pressure cooker,instant pot
 DV-00923,HAB,Multicooker,
 DV-00924,HAB,Air fryer,
 DV-00925,HAB,Air fryer oven,
@@ -1799,7 +1799,7 @@ DV-01797,ACE,Touchscreen gloves,
 DV-01798,ACE,Opera gloves,
 DV-01799,ACE,Arm warmers,
 DV-01800,ACE,Suspenders,
-DV-01801,CHA,Baby bodysuit,infant bodysuit
+DV-01801,CHA,Baby bodysuit,onesie|infant bodysuit
 DV-01802,CHA,Baby romper,infant romper
 DV-01803,CHA,Baby gown,infant gown
 DV-01804,CHA,Baby footed sleeper,footie pajamas
@@ -1903,7 +1903,7 @@ DV-01901,TYA,Chess set,chess game
 DV-01902,TYA,Checkers set,draughts
 DV-01903,TYA,Backgammon set,
 DV-01904,TYA,Domino set,dominoes
-DV-01905,TYA,Word tile game,
+DV-01905,TYA,Word tile game,scrabble-style word game
 DV-01906,TYA,Crossword board game,
 DV-01907,TYA,Trivia board game,
 DV-01908,TYA,Strategy board game,

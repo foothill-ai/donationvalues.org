@@ -8,7 +8,7 @@ For example, search for “couch” to find **Sofa**. Record its measurements, u
 
 ## Changes from the preview
 
-Edition 2026.2 retains the 2,000 IDs from the [2026.1 preview](../public/data/2026.1/catalog.json) and adds 11 entries, including a suit, a piano and a wristwatch. It separates search terms that describe different goods, such as a pepper mill and a pepper shaker. It also clarifies tool names and moves the bocce set to recreational sports. The preview files remain available for comparison.
+Edition 2026.2 retains the 2,000 IDs from the [2026.1 preview](../public/data/2026.1/catalog.json) and adds 11 entries, including a suit, a piano and a wristwatch. It separates search terms that describe different goods, such as a pepper mill and a pepper shaker. It also clarifies tool names and moves the bocce set to recreational sports. The [preview manifest](https://donationvalues.org/preview/2026-1/data/catalog.json) retains the earlier file checksums. Some alternate search terms include familiar brands. Confirm the actual make and model before comparing sales.
 
 ## Where the entries came from
 
