@@ -4,7 +4,7 @@ This non-normative design note describes one possible integration for DeductIt a
 
 ## Import the 2026 catalog separately
 
-The [2026.1 item catalog](catalog.md) supplies search terms and condition prompts. DeductIt’s 2025 importer expects two integer prices. Use a separate catalog reader keyed by edition and item ID, with optional valuation fields. Offer manual entry for unpriced items. Save a donor's own amount separately and preserve the original 2025 records. The catalog contains no conversion table for prior items.
+The [2026.2 item catalog](catalog.md) supplies search terms and condition prompts. DeductIt’s 2025 importer expects two integer prices. Use a separate catalog reader keyed by edition and item ID, with optional valuation fields. Offer manual entry for unpriced items. Save a donor's own amount separately and preserve the original 2025 records. The catalog contains no conversion table for prior items.
 
 ## Capture a gift
 

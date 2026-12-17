@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = "2026.1"
+EDITION = "2026.2"
 SOURCE = ROOT / "catalog"
 OUTPUT = ROOT / "public" / "data"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"

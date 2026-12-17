@@ -62,6 +62,7 @@ h3 { font: 650 17px/1.4 system-ui, sans-serif; letter-spacing: -.02em; margin-bo
 .tip h3 { color: var(--ink); }
 .tip svg { width: 22px; height: 22px; color: var(--rust); }
 .tip a { display: inline-block; margin-top: 5px; font-size: 15px; }
+.guidance { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 15px; }
 #start { margin: 26px 0 10px; }
 #start span { font-size: 20px; line-height: 1; }
 #empty { margin-block: 24px; }

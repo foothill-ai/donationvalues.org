@@ -127,13 +127,15 @@ async function useCatalogItem() {
     history.replaceState(null, '', location.pathname);
   }, {once: true});
   try {
-    const {items, prompts} = await import('./data/2026.1/worksheet-items.js');
+    const {items, prompts} = await import('./data/2026.2/worksheet-items.js');
     if (changed || item.value) return;
     if (!items[id]) throw Error('Unknown ID');
     const [name, group] = items[id];
     item.value = name;
-    note.textContent = prompts[group];
-    item.addEventListener('input', () => { note.hidden = true; }, {once: true});
+    note.textContent = name + ' · ' + prompts[group];
+    item.addEventListener('input', () => {
+      if (!item.value.trim()) note.hidden = true;
+    });
   } catch {
     if (changed) return;
     note.textContent = 'Enter your item below. The catalog entry could not be loaded.';

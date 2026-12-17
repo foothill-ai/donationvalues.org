@@ -11,9 +11,21 @@ from scripts import build_catalog as build
 
 
 class CatalogTests(unittest.TestCase):
+    def test_previous_ids_and_distinct_products(self):
+        preview = json.loads((build.OUTPUT / "2026.1/catalog.json").read_bytes())
+        current = {row["id"]: row for row in build.catalog()["items"]}
+        for item in preview["items"]:
+            self.assertIn(item["id"], current)
+        by_name = {row["name"]: row for row in current.values()}
+        for a, b in [("Pepper shaker", "Pepper mill"), ("Salt shaker", "Salt cellar"),
+                     ("Telephoto lens", "Zoom lens"), ("Printer", "Inkjet printer")]:
+            self.assertNotEqual(by_name[a]["id"], by_name[b]["id"])
+            self.assertNotIn(b.lower(), by_name[a]["aliases"])
+        self.assertEqual(current["DV-00440"]["group_id"], "SPE")
+
     def test_release_files_match_sources(self):
         data = build.catalog()
-        self.assertEqual(data["item_count"], 2000)
+        self.assertEqual(data["item_count"], 2011)
         self.assertEqual(len(data["groups"]), 100)
         self.assertEqual(len({g["category"] for g in data["groups"].values()}), 20)
         files = build.exports(data)

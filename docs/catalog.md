@@ -1,18 +1,22 @@
 # U.S. donation item catalog
 
-Edition 2026.1 · December 17, 2026 · [CSV](../public/data/2026.1/catalog.csv) · [JSON](../public/data/2026.1/catalog.json) · [Manifest](../public/data/catalog.json)
+Edition 2026.2 · December 17, 2026 · [CSV](../public/data/2026.2/catalog.csv) · [JSON](../public/data/2026.2/catalog.json) · [Manifest](../public/data/catalog.json)
 
-**2,000 item types, 100 groups, 20 categories and no valuations.** This first edition helps donors describe ordinary goods, identify wear and find comparable sales. It covers the U.S. and uses the 2026 tax year to identify the catalog edition. It contains no transaction dates, market samples or estimates for any donation date.
+**2,011 item types, 100 groups, 20 categories and no valuations.** This edition helps donors describe ordinary goods, identify wear and find comparable sales. It covers the U.S. and uses the 2026 tax year to identify the catalog edition. It contains no transaction dates, market samples or estimates for any donation date.
 
 For example, search for “couch” to find **Sofa**. Record its measurements, upholstery and frame material. Check the cushions for stains and the joints for movement. A sofa and a sleeper sofa have different entries. A label alone cannot establish that two sofas are comparable.
 
+## Changes from the preview
+
+Edition 2026.2 retains the 2,000 IDs from the [2026.1 preview](../public/data/2026.1/catalog.json) and adds 11 entries, including a suit, a piano and a wristwatch. It separates search terms that describe different goods, such as a pepper mill and a pepper shaker. It also clarifies tool names and moves the bocce set to recreational sports. The preview files remain available for comparison.
+
 ## Where the entries came from
 
-We used AI to draft original item names, alternate search terms and prompts by group. We reviewed overlaps and common omissions, corrected misleading aliases and checked identifiers and normalized names in software. We used no Intuit price table, imported category list, third-party listings, donor records or fictional test cases as source data for these entries. The coverage is editorial. Equal category sizes do not reflect donation frequency, and some terms can fit several items. Charities decide which goods they accept.
+We used AI to draft original item names, alternate search terms and prompts by group. We reviewed overlaps and common omissions, corrected misleading aliases and checked identifiers and normalized names in software. We used no Intuit price table, imported category list, third-party listings, donor records or fictional test cases as source data for these entries. The coverage is editorial. Category sizes do not reflect donation frequency, and some terms can fit several items. Charities decide which goods they accept.
 
 The site builds an optional external search from the public item name alone. Listings can change. A search result does not establish a final price, condition, completed sale or freedom from returns. Check the details and compare the relevant market. Read the [valuation method](donation-date-fmv.md) before relying on sales.
 
-Original catalog data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit DonationValues.org, U.S. item catalog 2026.1, link the source and license and describe changes. That license does not cover external search results.
+Original catalog data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit DonationValues.org, U.S. item catalog 2026.2, link the source and license and describe changes. That license does not cover trademarks or external search results.
 
 ## For app developers
 
