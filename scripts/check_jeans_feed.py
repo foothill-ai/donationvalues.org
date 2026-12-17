@@ -61,12 +61,14 @@ ITEM_PRICE = re.compile(r"\$?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]{1,2})
 JEANS = re.compile(r"\bjeans\b")
 RELATED = re.compile(r"\b(?:jean|denim|jeggings|jorts|dungarees)\b")
 WAIST_INSEAM = re.compile(r"\b\d{2}\s*[x×]\s*\d{2}\b")
+MARKED_SIZE = re.compile(r"(?:\b(?:size|sz)\.?\s*[:#-]?|#)\s*\d{1,2}\b")
+UNCLEAR_COUNT = re.compile(r"\b[2-9]\s+jeans\b")
 LOT = re.compile(
     r"\b(?:lots?|bundles?|packs?|multipacks?|sets?|combos?|pairs)\b"
     r"|\b(?:two|three|four|five)\s+(?:pairs?\s+of\s+)?jeans\b"
     r"|\b(?:[2-9]|[1-9][0-9]+)\s+pair\b"
     r"|(?<!\w)[x×]\s*(?:[2-9]|[1-9][0-9]+)\b"
-    r"|\b(?:[2-9]|(?:[2-9]|[1-9][0-9]+)\s*(?:[x×]|pr))\s+jeans\b"
+    r"|\b(?:[2-9]|[1-9][0-9]+)\s*(?:[x×]|pr)\s+jeans\b"
 )
 ACCESSORY = re.compile(
     r"\b(?:belts?|buckles?|patch(?:es)?|extenders?|chains?|charms?|buttons?)\s+"
@@ -94,11 +96,12 @@ def screen_row(row, cutoff):
         if not title or RELATED.search(title):
             return "ambiguous_title"
         return "other_title"
-    if LOT.search(WAIST_INSEAM.sub(" ", title)):
+    without_sizes = WAIST_INSEAM.sub(" ", title)
+    if LOT.search(without_sizes):
         return "flagged_lot_or_bundle"
     if ACCESSORY.search(title):
         return "flagged_accessory"
-    if OTHER_GARMENT.search(title):
+    if OTHER_GARMENT.search(title) or UNCLEAR_COUNT.search(MARKED_SIZE.sub(" ", without_sizes)):
         return "ambiguous_title"
 
     if row["Order Status"].casefold() != "completed" or row["Canceled Date"]:
