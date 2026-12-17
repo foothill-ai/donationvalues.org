@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DonationValues.org | A fair market value guide for donated goods</title>
-  <meta name="description" content="Help build a free guide to the fair market value of donated clothing and household goods. Explore our method for comparing resale prices and print a donor checklist.">
+  <title>DonationValues.org | Donor checklist and valuation research</title>
+  <meta name="description" content="Print a checklist for donated clothing and household goods. See how we’re testing AI to compare resale prices and build a free U.S. donation value guide.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
@@ -20,7 +20,7 @@
         <a href="#checklist">Donor checklist</a>
         <a href="#sources">Data sources</a>
         <a href="#contribute">Contribute</a>
-        <a class="github" href="https://github.com/foothill-ai/donationvalues.org">
+        <a class="github" href="https://github.com/foothill-ai/donationvalues.org/blob/9f526c1cd8d0c9eecfb0ba2a82f396dca67171fb/README.md">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.2-1.19 3.2-1.19.62 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.1 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
           GitHub <span aria-hidden="true">↗</span>
         </a>
@@ -32,9 +32,10 @@
       <img class="still" src="assets/donation-box.webp" width="1536" height="1024" fetchpriority="high" alt="A donation box filled with folded clothes and books, with a mug beside it.">
       <div class="wrap">
         <div class="copy">
-          <p class="status">2026 guide in development</p>
+          <p class="status">Research pilot · No prices yet</p>
           <h1 id="intro">What’s your<br>donation <em>worth?</em></h1>
           <p class="lead">A receipt for “one bag of clothing” leaves you to figure out what the coat inside was worth. We’re building a free guide to help U.S. taxpayers value donated clothing and household goods using actual resale prices.</p>
+          <p class="today">Donating today? See which details to record and what to keep with your tax return.</p>
           <div class="actions">
             <a class="button" href="#checklist">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="m9 14 2 2 4-5"/></svg>
@@ -64,9 +65,14 @@
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5h21l9 9v9M8 5v37h16M28 5v11h10M15 21h10m-10 7h5m-5 7h4"/><circle cx="34" cy="34" r="10"/><path d="m29 34 3 3 7-7"/></svg>
           <h3>Check the matches</h3>
-          <p>Two AI models compare descriptions independently, with prices hidden. If they disagree or a key detail is unclear, we leave the coat unpriced. Otherwise, software calculates the median if enough sales qualify.</p>
+          <p>Could a lightweight rain jacket slip in among the winter coats? AI checks the descriptions with prices hidden. If enough sales qualify, software calculates the median price.</p>
         </article>
       </div>
+      <details>
+        <summary>What does AI do?</summary>
+        <p>We want AI to do the routine work of finding and comparing similar items. Our pilot starts with prepared records. Software filters them by date, market and item details. Two AI models from the same provider then review each remaining description separately, without seeing the price or each other’s answers.</p>
+        <p>If they disagree or a key detail is missing, the item stays unpriced. Both models can make the same mistake, so we’ll test their decisions against examples people have checked. The prices in a future estimate must come from documented sales.</p>
+      </details>
       <details>
         <summary>How many sales are enough?</summary>
         <p>Our pilot requires at least five qualifying sales from at least three independent sellers. No seller can account for more than half. We start with the 90 days ending on the donation date. If we need more evidence, we can look back up to 180 days when the season and market still fit.</p>
@@ -84,7 +90,7 @@
         <p><a href="https://www.irs.gov/publications/p561">IRS Publication 561 · Determining the Value of Donated Property ↗</a></p>
       </details>
       <p class="small">Our pilot uses fictional sales. Before publishing prices, we’ll secure permission to share the data and test how closely our estimates match real sales that we left out of the calculation.</p>
-      <p><a href="https://github.com/foothill-ai/donationvalues.org/blob/a467532ee10018759fda01de3da5028b941df1d6/docs/donation-date-fmv.md">Read the full pilot methodology on GitHub ↗</a></p>
+      <p><a href="https://github.com/foothill-ai/donationvalues.org/blob/9f526c1cd8d0c9eecfb0ba2a82f396dca67171fb/docs/donation-date-fmv.md">Read the full pilot methodology on GitHub ↗</a></p>
     </section>
     <section id="checklist">
       <div class="wrap section split">
@@ -117,7 +123,7 @@
         <p class="kicker">U.S. federal tax guidance</p>
         <h2>What records do I need?</h2>
         <p>For ordinary clothing and household goods, condition matters. Items generally need to be in good used condition or better.</p>
-        <p class="small">A guide value is an estimate. Your deduction depends on your circumstances and the records you keep.</p>
+        <p class="small">This is general information. For advice about your return, consult a tax professional. We checked the linked IRS guidance on December 17, 2026. Use the instructions for the year you’re filing.</p>
       </div>
       <div>
         <details>
@@ -146,15 +152,15 @@
     <section id="sources">
       <div class="wrap section split">
         <div>
-          <p class="kicker">2026 value guide</p>
+          <p class="kicker">Research in progress</p>
           <h2>Data sources</h2>
-          <p>We’re checking candidate sources for reliable sale details and permission to share the data. The first prices and downloads are still in development.</p>
+          <p>We have no approved sales sources or release date for 2026 values. If you’re preparing a return now, save the receipts, photos and comparable sales you used to support your estimate.</p>
         </div>
         <div>
           <h3>Thrift and consignment sales</h3>
           <p>We’re looking for completed sales that show what the buyer paid after discounts, when the item sold and what condition it was in.</p>
           <h3>Online resale data</h3>
-          <p>We’re evaluating summaries from <a href="https://getmustgo.com/data">Mustgo</a> and <a href="https://www.aiplannermail.com/data/">SoldSignal</a>. A summary alone can’t show whether individual sales match your item.</p>
+          <p>A listing tells us what a seller asked. We need the price the buyer actually paid and enough detail to check the match. A market average alone can’t tell us whether a coat was worn, new or missing its lining.</p>
           <h3>Open data</h3>
           <p>We plan to publish free CSV and JSON files by tax year under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each release will document its sources, coverage and limitations.</p>
         </div>
@@ -164,7 +170,8 @@
       <div>
         <p class="kicker">Contribute</p>
         <h2>Help build the guide</h2>
-        <p>Foothill AI, the team behind DeductIt, started this community project. We want donors, tax preparers and app developers to have access to the same free data.</p>
+        <p>Foothill AI, the team behind DeductIt, started and maintains this open-source project. DeductIt will get the same guide files and corrections at the same time as everyone else.</p>
+        <p>We publish our software under the <a href="https://github.com/foothill-ai/donationvalues.org/blob/9f526c1cd8d0c9eecfb0ba2a82f396dca67171fb/LICENSE">MIT License</a>. Anyone can propose a change or question a comparison.</p>
         <p><a href="https://github.com/foothill-ai/donationvalues.org/issues">Join the discussion or suggest a correction ↗</a></p>
       </div>
       <div>
@@ -177,8 +184,8 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">DonationValues<span>.org</span></a>
-      <p>A community project by <a href="https://foothill.ai">Foothill AI</a></p>
-      <a href="https://github.com/foothill-ai/donationvalues.org">GitHub ↗</a>
+      <p>Maintained by <a href="https://foothill.ai">Foothill AI</a></p>
+      <a href="https://github.com/foothill-ai/donationvalues.org/blob/9f526c1cd8d0c9eecfb0ba2a82f396dca67171fb/GOVERNANCE.md">Project governance ↗</a>
     </div>
   </footer>
 </body>
