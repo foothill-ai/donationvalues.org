@@ -1,0 +1,2012 @@
+id,group_id,name,aliases
+DV-00001,ELA,Laptop,notebook computer|laptop computer
+DV-00002,ELA,Desktop computer,desktop PC
+DV-00003,ELA,Mini PC,small form-factor computer
+DV-00004,ELA,Chromebook,ChromeOS computer
+DV-00005,ELA,Tablet computer,tablet
+DV-00006,ELA,E-reader,electronic reader
+DV-00007,ELA,Computer monitor,display
+DV-00008,ELA,Ultrawide monitor,wide monitor
+DV-00009,ELA,Portable monitor,travel monitor
+DV-00010,ELA,All-in-one computer,all-in-one PC
+DV-00011,ELA,Computer tower,PC tower
+DV-00012,ELA,Smartphone,cell phone|mobile phone|smart phone|cellphone
+DV-00013,ELA,Computer keyboard,PC keyboard
+DV-00014,ELA,Computer docking station,dock
+DV-00015,ELA,USB hub,USB splitter
+DV-00016,ELA,KVM switch,keyboard video mouse switch
+DV-00017,ELA,Webcam,computer camera
+DV-00018,ELA,Drawing tablet,graphics tablet
+DV-00019,ELA,Printer,
+DV-00020,ELA,External hard drive,portable hard drive
+DV-00021,ELB,Digital camera,compact camera
+DV-00022,ELB,Mirrorless camera,mirrorless digital camera
+DV-00023,ELB,Digital SLR camera,DSLR camera
+DV-00024,ELB,Action camera,sports camera
+DV-00025,ELB,Instant camera,instant film camera
+DV-00026,ELB,Film camera,analog camera
+DV-00027,ELB,Point-and-shoot camera,compact digital camera
+DV-00028,ELB,Medium-format camera,medium format camera
+DV-00029,ELB,Camera body,camera body only
+DV-00030,ELB,Camera lens,interchangeable lens
+DV-00031,ELB,Wide-angle lens,wide lens
+DV-00032,ELB,Telephoto lens,
+DV-00033,ELB,Macro lens,close-up lens
+DV-00034,ELB,Camera flash,speedlight
+DV-00035,ELB,Camera battery charger,camera charger
+DV-00036,ELB,Camera tripod,tripod
+DV-00037,ELB,Monopod,camera monopod
+DV-00038,ELB,Camera remote,shutter remote
+DV-00039,ELB,Underwater camera housing,dive housing
+DV-00040,ELB,Lens cap,lens cover
+DV-00041,ELC,Stereo receiver,audio receiver
+DV-00042,ELC,Integrated amplifier,stereo amplifier
+DV-00043,ELC,Power amplifier,audio power amp
+DV-00044,ELC,Preamplifier,preamp
+DV-00045,ELC,AV receiver,home theater receiver
+DV-00046,ELC,Soundbar,sound bar speaker
+DV-00047,ELC,Bluetooth speaker,wireless speaker
+DV-00048,ELC,Portable radio,portable AM FM radio
+DV-00049,ELC,Clock radio,alarm clock radio
+DV-00050,ELC,Turntable,record player
+DV-00051,ELC,Cassette deck,tape deck
+DV-00052,ELC,CD player,compact disc player
+DV-00053,ELC,Digital audio player,MP3 player
+DV-00054,ELC,Headphones,over-ear headphones
+DV-00055,ELC,Earbuds,in-ear headphones
+DV-00056,ELC,Microphone,mic
+DV-00057,ELC,Audio mixer,sound mixer
+DV-00058,ELC,Studio monitor speaker,studio speaker
+DV-00059,ELC,Subwoofer,bass speaker
+DV-00060,ELC,Television,TV|flat screen TV|smart TV
+DV-00061,ELD,Video game console,gaming console
+DV-00062,ELD,Handheld game console,portable game system
+DV-00063,ELD,Retro game console,classic game console
+DV-00064,ELD,Gaming PC,gaming computer
+DV-00065,ELD,Virtual reality headset,VR headset
+DV-00066,ELD,Game controller,console controller
+DV-00067,ELD,Joystick,game joystick
+DV-00068,ELD,Arcade stick,arcade controller
+DV-00069,ELD,Racing wheel,steering wheel controller
+DV-00070,ELD,Dance pad,dance game mat
+DV-00071,ELD,Game console dock,console dock
+DV-00072,ELD,Game console power adapter,console AC adapter
+DV-00073,ELD,Game console memory card,console storage card
+DV-00074,ELD,Game console hard drive,console HDD
+DV-00075,ELD,Game capture card,video capture card
+DV-00076,ELD,Gaming headset,headset
+DV-00077,ELD,Gaming keyboard,mechanical gaming keyboard
+DV-00078,ELD,Gaming mouse,computer gaming mouse
+DV-00079,ELD,Flight simulator yoke,flight yoke
+DV-00080,ELD,Motion controller,motion game controller
+DV-00081,ELE,Wireless router,Wi-Fi router
+DV-00082,ELE,Mesh router node,mesh Wi-Fi unit
+DV-00083,ELE,Cable modem,cable internet modem
+DV-00084,ELE,Streaming device,streaming stick
+DV-00085,ELE,Network switch,Ethernet switch
+DV-00086,ELE,Ethernet adapter,network adapter
+DV-00087,ELE,Wi-Fi adapter,wireless adapter
+DV-00088,ELE,Bluetooth adapter,Bluetooth dongle
+DV-00089,ELE,USB flash drive,thumb drive
+DV-00090,ELE,Memory card,flash memory card
+DV-00091,ELE,Memory card reader,card reader
+DV-00092,ELE,USB cable,USB cord
+DV-00093,ELE,HDMI cable,HDMI cord
+DV-00094,ELE,Smartwatch,smart watch
+DV-00095,ELE,Power adapter,AC adapter
+DV-00096,ELE,Portable power bank,battery bank
+DV-00097,ELE,Smartphone charger,phone charger
+DV-00098,ELE,Wireless charging pad,Qi charger
+DV-00099,ELE,Remote control,remote
+DV-00100,ELE,Computer mouse,USB mouse
+DV-00101,BOA,Hardcover novel,hardback novel
+DV-00102,BOA,Paperback novel,softcover novel
+DV-00103,BOA,Mass-market paperback,pocket paperback
+DV-00104,BOA,Large-print novel,large print book
+DV-00105,BOA,Science fiction novel,sci-fi novel
+DV-00106,BOA,Fantasy novel,fantasy book
+DV-00107,BOA,Mystery novel,detective novel
+DV-00108,BOA,Thriller novel,suspense novel
+DV-00109,BOA,Romance novel,romance book
+DV-00110,BOA,Historical novel,historical fiction
+DV-00111,BOA,Western novel,western fiction
+DV-00112,BOA,Horror novel,scary novel
+DV-00113,BOA,Literary novel,literary fiction
+DV-00114,BOA,Adventure novel,adventure fiction
+DV-00115,BOA,Short story collection,short fiction collection
+DV-00116,BOA,Novella,short novel
+DV-00117,BOA,Graphic novel,graphic book
+DV-00118,BOA,Comic book collection,comic collection
+DV-00119,BOA,Young adult novel,YA novel
+DV-00120,BOA,Middle-grade novel,children's middle-grade novel
+DV-00121,BOB,Biography,life story
+DV-00122,BOB,Autobiography,personal life story
+DV-00123,BOB,Memoir,reminiscence
+DV-00124,BOB,History book,historical book
+DV-00125,BOB,Historical reference book,history reference
+DV-00126,BOB,Political science book,politics book
+DV-00127,BOB,Economics book,economic text
+DV-00128,BOB,Business book,business text
+DV-00129,BOB,Psychology book,psychology text
+DV-00130,BOB,Sociology book,social science book
+DV-00131,BOB,Philosophy book,philosophical text
+DV-00132,BOB,Religion book,faith book
+DV-00133,BOB,Travel guidebook,travel book
+DV-00134,BOB,Cookbook,recipe book
+DV-00135,BOB,Gardening book,garden book
+DV-00136,BOB,Home repair book,repair manual
+DV-00137,BOB,Craft instruction book,craft book
+DV-00138,BOB,Art history book,art reference
+DV-00139,BOB,Science book,science text
+DV-00140,BOB,Nature guidebook,field guide
+DV-00141,BOC,Dictionary,word dictionary
+DV-00142,BOC,Thesaurus,synonym dictionary
+DV-00143,BOC,Encyclopedia volume,reference volume
+DV-00144,BOC,Encyclopedia set,reference set
+DV-00145,BOC,Atlas,map book
+DV-00146,BOC,Road atlas,road map book
+DV-00147,BOC,Almanac,annual reference
+DV-00148,BOC,Quotation book,quote book
+DV-00149,BOC,Style guide,writing style manual
+DV-00150,BOC,Grammar workbook,grammar practice book
+DV-00151,BOC,Mathematics textbook,math textbook
+DV-00152,BOC,Science textbook,science course book
+DV-00153,BOC,Language textbook,language course book
+DV-00154,BOC,Law textbook,legal textbook
+DV-00155,BOC,Medical textbook,medicine textbook
+DV-00156,BOC,Test preparation book,exam prep book
+DV-00157,BOC,Study guide,study workbook
+DV-00158,BOC,College course reader,course anthology
+DV-00159,BOC,Research methods book,research text
+DV-00160,BOC,Technical manual,technical handbook
+DV-00161,BOD,Vinyl record,LP record
+DV-00162,BOD,Single vinyl record,45 record
+DV-00163,BOD,Boxed vinyl set,record box set
+DV-00164,BOD,Compact disc,CD
+DV-00165,BOD,CD album,music CD
+DV-00166,BOD,CD single,single CD
+DV-00167,BOD,Boxed CD set,CD box set
+DV-00168,BOD,Music cassette,audio cassette
+DV-00169,BOD,Cassette single,single cassette
+DV-00170,BOD,8-track cartridge,8-track tape
+DV-00171,BOD,Music DVD,concert DVD
+DV-00172,BOD,Blu-ray audio disc,audio Blu-ray
+DV-00173,BOD,SACD,super audio CD
+DV-00174,BOD,Concert recording,live recording
+DV-00175,BOD,Audiobook CD,spoken-word CD
+DV-00176,BOD,Sheet music book,sheet music
+DV-00177,BOD,Songbook,song collection
+DV-00178,BOD,Choral score,choral sheet music
+DV-00179,BOD,Orchestral score,orchestra sheet music
+DV-00180,BOD,Music folio,music book
+DV-00181,BOE,Feature film DVD,movie DVD
+DV-00182,BOE,Television series DVD,TV series DVD
+DV-00183,BOE,Blu-ray movie,movie Blu-ray
+DV-00184,BOE,Blu-ray series,TV Blu-ray set
+DV-00185,BOE,4K UHD disc,4K Blu-ray
+DV-00186,BOE,LaserDisc,laser video disc
+DV-00187,BOE,VHS movie,movie videotape
+DV-00188,BOE,Documentary DVD,documentary film
+DV-00189,BOE,Video game disc,console game disc
+DV-00190,BOE,Video game cartridge,game cart
+DV-00191,BOE,Computer game disc,PC video game disc
+DV-00192,BOE,Game manual,video game manual
+DV-00193,BOE,Boxed DVD set,DVD collection
+DV-00194,BOE,Educational software disc,learning software disc
+DV-00195,BOE,Magazine,periodical
+DV-00196,BOE,Comic magazine,comic periodical
+DV-00197,BOE,Trade journal,industry journal
+DV-00198,BOE,Newspaper issue,newspaper copy
+DV-00199,BOE,Travel magazine,travel periodical
+DV-00200,BOE,Puzzle magazine,puzzle periodical
+DV-00201,OFA,Ballpoint pen,ball pen
+DV-00202,OFA,Gel pen,gel ink pen
+DV-00203,OFA,Rollerball pen,roller ball pen
+DV-00204,OFA,Fountain pen,ink fountain pen
+DV-00205,OFA,Mechanical pencil,propelling pencil
+DV-00206,OFA,Woodcase pencil,wooden pencil
+DV-00207,OFA,Colored pencil,colour pencil
+DV-00208,OFA,Marker,felt-tip marker
+DV-00209,OFA,Permanent marker,indelible marker
+DV-00210,OFA,Dry-erase marker,whiteboard marker
+DV-00211,OFA,Highlighter,highlighting pen
+DV-00212,OFA,Chalk,chalk stick
+DV-00213,OFA,Charcoal pencil,artist charcoal pencil
+DV-00214,OFA,Drawing pencil,sketch pencil
+DV-00215,OFA,Artist crayon,art crayon
+DV-00216,OFA,Oil pastel,oil pastel stick
+DV-00217,OFA,Watercolor pencil,watercolour pencil
+DV-00218,OFA,Correction pen,cover-up pen
+DV-00219,OFA,Correction tape,whiteout tape
+DV-00220,OFA,Pen refill,ink refill
+DV-00221,OFB,Copy paper,office copy paper
+DV-00222,OFB,Printer paper,printing paper
+DV-00223,OFB,Cardstock,card stock
+DV-00224,OFB,Construction paper,colored craft paper
+DV-00225,OFB,Notebook,writing notebook
+DV-00226,OFB,Spiral notebook,spiral-bound notebook
+DV-00227,OFB,Composition book,composition notebook
+DV-00228,OFB,Legal pad,legal writing pad
+DV-00229,OFB,Steno pad,stenography pad
+DV-00230,OFB,Graph paper pad,graphing paper pad
+DV-00231,OFB,Index cards,index card pack
+DV-00232,OFB,Flash cards,study cards
+DV-00233,OFB,Sticky notes,self-stick notes
+DV-00234,OFB,Memo pad,note pad
+DV-00235,OFB,Envelopes,mail envelopes
+DV-00236,OFB,Manila envelope,document envelope
+DV-00237,OFB,Bubble mailer,padded mailer
+DV-00238,OFB,Shipping label,mailing label
+DV-00239,OFB,File folder,paper folder
+DV-00240,OFB,Hanging file folder,hanging folder
+DV-00241,OFC,Paper clip,paperclip
+DV-00242,OFC,Binder clip,foldback clip
+DV-00243,OFC,Bulldog clip,grip clip
+DV-00244,OFC,Pushpin,push pin
+DV-00245,OFC,Thumbtack,thumb tack
+DV-00246,OFC,Rubber band,elastic band
+DV-00247,OFC,Stapler,paper stapler
+DV-00248,OFC,Staple remover,staple puller
+DV-00249,OFC,Staples,staple refills
+DV-00250,OFC,Hole punch,paper punch
+DV-00251,OFC,Three-ring binder,3-ring binder
+DV-00252,OFC,Binder divider,binder tab divider
+DV-00253,OFC,Report cover,report folder
+DV-00254,OFC,Clipboard,clip board
+DV-00255,OFC,Letter tray,document tray
+DV-00256,OFC,Desk organizer,desktop organizer
+DV-00257,OFC,File box,document box
+DV-00258,OFC,Index tabs,tab dividers
+DV-00259,OFC,Address book,address notebook
+DV-00260,OFC,Date stamp,date stamper
+DV-00261,OFD,Bulletin board border,display border
+DV-00262,OFD,Poster board,poster card
+DV-00263,OFD,Presentation board,display board
+DV-00264,OFD,Flip chart pad,flipchart paper
+DV-00265,OFD,Whiteboard eraser,dry-erase eraser
+DV-00266,OFD,Classroom globe,school globe
+DV-00267,OFD,Geometric ruler set,geometry tool set
+DV-00268,OFD,Protractor,angle measurer
+DV-00269,OFD,Drafting compass,drawing compass
+DV-00270,OFD,Counting cubes,math cubes
+DV-00271,OFD,Pattern blocks,pattern tiles
+DV-00272,OFD,Base-ten blocks,place-value blocks
+DV-00273,OFD,Alphabet cards,letter cards
+DV-00274,OFD,Word cards,vocabulary cards
+DV-00275,OFD,Number cards,numeral cards
+DV-00276,OFD,Educational flash cards,learning cards
+DV-00277,OFD,Map puzzle,map jigsaw
+DV-00278,OFD,Science model kit,science project kit
+DV-00279,OFD,Teacher lesson planner,lesson planner
+DV-00280,OFD,Attendance book,attendance register
+DV-00281,OFE,Basic calculator,four-function calculator
+DV-00282,OFE,Scientific calculator,engineering calculator
+DV-00283,OFE,Financial calculator,business calculator
+DV-00284,OFE,Graphing calculator,graph calculator
+DV-00285,OFE,Adding machine,printing calculator
+DV-00286,OFE,Label maker,label printer
+DV-00287,OFE,Label tape cartridge,label refill
+DV-00288,OFE,Rubber stamp,ink stamp
+DV-00289,OFE,Ink pad,stamp pad
+DV-00290,OFE,Stamp pad refill,stamp ink refill
+DV-00291,OFE,Date label,date sticker
+DV-00292,OFE,Name badge,name tag
+DV-00293,OFE,Badge holder,ID badge holder
+DV-00294,OFE,Laminating pouch,lamination pouch
+DV-00295,OFE,Laminator pouch carrier,laminating sleeve
+DV-00296,OFE,Paper trimmer,paper cutter
+DV-00297,OFE,Paperweight,
+DV-00298,OFE,Ruler,straightedge
+DV-00299,OFE,Pencil case,pencil pouch
+DV-00300,OFE,Desk calendar,desktop calendar
+DV-00301,CRA,Sewing machine,
+DV-00302,CRA,Serger,overlock machine
+DV-00303,CRA,Embroidery machine,
+DV-00304,CRA,Sewing needle,
+DV-00305,CRA,Embroidery needle,
+DV-00306,CRA,Straight pin,
+DV-00307,CRA,Safety pin,
+DV-00308,CRA,Thread spool,
+DV-00309,CRA,Embroidery floss,
+DV-00310,CRA,Sewing thread,
+DV-00311,CRA,Bobbin,
+DV-00312,CRA,Seam ripper,
+DV-00313,CRA,Fabric scissors,
+DV-00314,CRA,Pinking shears,
+DV-00315,CRA,Rotary cutter,
+DV-00316,CRA,Rotary cutting mat,
+DV-00317,CRA,Seam gauge,
+DV-00318,CRA,Thimble,
+DV-00319,CRA,Fabric tape measure,seamstress tape measure
+DV-00320,CRA,Button assortment,
+DV-00321,CRB,Knitting needle,
+DV-00322,CRB,Circular knitting needle,
+DV-00323,CRB,Crochet hook,
+DV-00324,CRB,Loom knitting loom,
+DV-00325,CRB,Lace bobbin,
+DV-00326,CRB,Yarn skein,
+DV-00327,CRB,Embroidery hoop,
+DV-00328,CRB,Cross-stitch fabric,
+DV-00329,CRB,Needlepoint canvas,
+DV-00330,CRB,Quilting ruler,
+DV-00331,CRB,Quilting template,
+DV-00332,CRB,Quilting thread,
+DV-00333,CRB,Quilt batting,
+DV-00334,CRB,Fabric remnant,
+DV-00335,CRB,Appliqué kit,
+DV-00336,CRB,Batik wax tool,
+DV-00337,CRB,Macramé cord,
+DV-00338,CRB,Weaving shuttle,
+DV-00339,CRB,Hand loom,
+DV-00340,CRB,Textile pattern book,
+DV-00341,CRC,Watercolor paint,
+DV-00342,CRC,Acrylic paint,
+DV-00343,CRC,Oil paint,
+DV-00344,CRC,Gouache paint,
+DV-00345,CRC,Tempera paint,
+DV-00346,CRC,Paintbrush,
+DV-00347,CRC,Palette knife,
+DV-00348,CRC,Artist palette,
+DV-00349,CRC,Canvas panel,
+DV-00350,CRC,Stretched canvas,
+DV-00351,CRC,Watercolor paper,
+DV-00352,CRC,Drawing paper,
+DV-00353,CRC,Sketchbook,
+DV-00354,CRC,Pastel stick,
+DV-00355,CRC,Oil pastel set,
+DV-00356,CRC,Art easel,
+DV-00357,CRC,Drawing ink,
+DV-00358,CRC,Calligraphy nib,
+DV-00359,CRC,Paint marker,
+DV-00360,CRC,Printmaking brayer,
+DV-00361,CRD,Hot glue gun,
+DV-00362,CRD,Glue stick,
+DV-00363,CRD,Craft knife,
+DV-00364,CRD,Craft cutting mat,
+DV-00365,CRD,Decorative craft punch,shaped paper punch
+DV-00366,CRD,Die-cut machine,
+DV-00367,CRD,Embossing tool,
+DV-00368,CRD,Embossing folder,
+DV-00369,CRD,Rubber stamp set,
+DV-00370,CRD,Scrapbook paper,
+DV-00371,CRD,Scrapbook album,
+DV-00372,CRD,Bead assortment,
+DV-00373,CRD,Jewelry wire,
+DV-00374,CRD,Jewelry pliers,
+DV-00375,CRD,Jewelry findings,
+DV-00376,CRD,Leather punch,
+DV-00377,CRD,Leather stamping tool,
+DV-00378,CRD,Woodburning tool,
+DV-00379,CRD,Mosaic tile assortment,
+DV-00380,CRD,Modeling clay,
+DV-00381,CRE,Acoustic guitar,
+DV-00382,CRE,Electric guitar,
+DV-00383,CRE,Bass guitar,
+DV-00384,CRE,Ukulele,
+DV-00385,CRE,Violin,
+DV-00386,CRE,Viola,
+DV-00387,CRE,Cello,
+DV-00388,CRE,Double bass,
+DV-00389,CRE,Flute,
+DV-00390,CRE,Clarinet,
+DV-00391,CRE,Trumpet,
+DV-00392,CRE,Trombone,
+DV-00393,CRE,French horn,
+DV-00394,CRE,Saxophone,
+DV-00395,CRE,Harmonica,
+DV-00396,CRE,Accordion,
+DV-00397,CRE,Banjo,
+DV-00398,CRE,Mandolin,
+DV-00399,CRE,Keyboard instrument,
+DV-00400,CRE,Drum set,
+DV-00401,SPA,Basketball,
+DV-00402,SPA,Football,
+DV-00403,SPA,Soccer ball,
+DV-00404,SPA,Volleyball,
+DV-00405,SPA,Baseball,
+DV-00406,SPA,Softball,
+DV-00407,SPA,Tennis ball,
+DV-00408,SPA,Pickleball,
+DV-00409,SPA,Racquetball,
+DV-00410,SPA,Water polo ball,
+DV-00411,SPA,Lacrosse ball,
+DV-00412,SPA,Field hockey ball,
+DV-00413,SPA,Cricket ball,
+DV-00414,SPA,Rugby ball,
+DV-00415,SPA,Dodgeball,
+DV-00416,SPA,Kickball,
+DV-00417,SPA,Perforated plastic baseball,wiffle ball
+DV-00418,SPA,Ball pump,
+DV-00419,SPA,Ball net,
+DV-00420,SPA,Batting tee,
+DV-00421,SPB,Tennis racket,
+DV-00422,SPB,Pickleball paddle,
+DV-00423,SPB,Badminton racket,
+DV-00424,SPB,Squash racket,
+DV-00425,SPB,Racquetball racket,
+DV-00426,SPB,Table tennis paddle,
+DV-00427,SPB,Baseball bat,
+DV-00428,SPB,Softball bat,
+DV-00429,SPB,Cricket bat,
+DV-00430,SPB,Field hockey stick,
+DV-00431,SPB,Ice hockey stick,
+DV-00432,SPB,Lacrosse stick,
+DV-00433,SPB,Pool cue,
+DV-00434,SPB,Snooker cue,
+DV-00435,SPB,Billiard bridge,
+DV-00436,SPB,Golf club,
+DV-00437,SPB,Golf putter,
+DV-00438,SPB,Golf wedge,
+DV-00439,SPB,Croquet mallet,
+DV-00440,SPE,Bocce set,
+DV-00441,SPC,Treadmill,
+DV-00442,SPC,Exercise bike,
+DV-00443,SPC,Elliptical trainer,
+DV-00444,SPC,Rowing machine,
+DV-00445,SPC,Stair stepper,
+DV-00446,SPC,Weight bench,
+DV-00447,SPC,Barbell,
+DV-00448,SPC,Dumbbell,
+DV-00449,SPC,Kettlebell,
+DV-00450,SPC,Weight plate,
+DV-00451,SPC,Medicine ball,
+DV-00452,SPC,Resistance band,
+DV-00453,SPC,Jump rope,skipping rope
+DV-00454,SPC,Ab roller,
+DV-00455,SPC,Pull-up bar,
+DV-00456,SPC,Push-up handles,
+DV-00457,SPC,Exercise mat,
+DV-00458,SPC,Balance board,
+DV-00459,SPC,Foam roller,
+DV-00460,SPC,Exercise ball,
+DV-00461,SPD,Kayak,
+DV-00462,SPD,Canoe,
+DV-00463,SPD,Stand-up paddleboard,
+DV-00464,SPD,Paddleboard paddle,
+DV-00465,SPD,Canoe paddle,
+DV-00466,SPD,Kayak paddle,
+DV-00467,SPD,Rowing oar,
+DV-00468,SPD,Surfboard,
+DV-00469,SPD,Bodyboard,
+DV-00470,SPD,Skimboard,
+DV-00471,SPD,Swim kickboard,
+DV-00472,SPD,Pull buoy,
+DV-00473,SPD,Swim training fins,
+DV-00474,SPD,Hand paddle,
+DV-00475,SPD,Water polo goal,
+DV-00476,SPD,Pool noodle,
+DV-00477,SPD,Inflatable raft,
+DV-00478,SPD,Raft pump,
+DV-00479,SPD,Diving mask,
+DV-00480,SPD,Snorkel,
+DV-00481,SPE,Archery bow,
+DV-00482,SPE,Archery arrow,
+DV-00483,SPE,Archery target,
+DV-00484,SPE,Dartboard,
+DV-00485,SPE,Dart set,
+DV-00486,SPE,Tabletop shuffleboard set,
+DV-00487,SPE,Indoor curling stone,
+DV-00488,SPE,Disc golf driver,
+DV-00489,SPE,Disc golf putter,
+DV-00490,SPE,Flying disc,
+DV-00491,SPE,Disc golf basket,frisbee golf basket
+DV-00492,SPE,Bocce ball,
+DV-00493,SPE,Horseshoe set,
+DV-00494,SPE,Cornhole board,
+DV-00495,SPE,Beanbag toss set,cornhole
+DV-00496,SPE,Climbing hold,
+DV-00497,SPE,Gymnastics ring,
+DV-00498,SPE,Balance beam,
+DV-00499,SPE,Fencing foil,
+DV-00500,SPE,Fencing mask,
+DV-00501,OUA,Camping tent,backpacking tent
+DV-00502,OUA,Tent footprint,
+DV-00503,OUA,Tent rainfly,
+DV-00504,OUA,Tent pole,
+DV-00505,OUA,Tent stake,
+DV-00506,OUA,Camping hammock,
+DV-00507,OUA,Sleeping bag,
+DV-00508,OUA,Sleeping pad,
+DV-00509,OUA,Inflatable sleeping pad,
+DV-00510,OUA,Camping cot,
+DV-00511,OUA,Camping pillow,
+DV-00512,OUA,Bivy sack,
+DV-00513,OUA,Tarp shelter,
+DV-00514,OUA,Camping blanket,
+DV-00515,OUA,Tent repair kit,
+DV-00516,OUA,Sleeping bag liner,
+DV-00517,OUA,Hammock strap,
+DV-00518,OUA,Camp chair,
+DV-00519,OUA,Camp stool,
+DV-00520,OUA,Camping canopy,
+DV-00521,OUB,Camping stove,
+DV-00522,OUB,Camp fuel canister,
+DV-00523,OUB,Camp lantern,
+DV-00524,OUB,Camping water jug,
+DV-00525,OUB,Camp flashlight,
+DV-00526,OUB,Camping cookware set,
+DV-00527,OUB,Camp pot,
+DV-00528,OUB,Camp pan,
+DV-00529,OUB,Camping kettle,
+DV-00530,OUB,Camping mug,
+DV-00531,OUB,Camping plate,
+DV-00532,OUB,Camping bowl,
+DV-00533,OUB,Camping utensil set,
+DV-00534,OUB,Camping percolator,
+DV-00535,OUB,Portable grill,
+DV-00536,OUB,Grill grate,
+DV-00537,OUB,Camp table,
+DV-00538,OUB,Water filter,
+DV-00539,OUB,Water container,
+DV-00540,OUB,Camp shower,
+DV-00541,OUC,Daypack,
+DV-00542,OUC,Hydration reservoir,
+DV-00543,OUC,Trekking pole,
+DV-00544,OUC,Hiking staff,
+DV-00545,OUC,Compass,
+DV-00546,OUC,Handheld GPS receiver,
+DV-00547,OUC,Trail map,
+DV-00548,OUC,Topographic map,
+DV-00549,OUC,Binoculars,
+DV-00550,OUC,Spotting scope,
+DV-00551,OUC,Trail camera,
+DV-00552,OUC,Headlamp,
+DV-00553,OUC,Handheld flashlight,
+DV-00554,OUC,Emergency whistle,
+DV-00555,OUC,Trail guidebook,
+DV-00556,OUC,Field notebook,
+DV-00557,OUC,Bear canister,
+DV-00558,OUC,Trekking gaiter,
+DV-00559,OUC,Portable weather meter,
+DV-00560,OUC,Signal mirror,
+DV-00561,OUD,Fishing rod,
+DV-00562,OUD,Fishing reel,
+DV-00563,OUD,Fly fishing rod,
+DV-00564,OUD,Fly fishing reel,
+DV-00565,OUD,Fishing line,
+DV-00566,OUD,Fishing lure,
+DV-00567,OUD,Fishing hook,
+DV-00568,OUD,Fishing sinker,
+DV-00569,OUD,Fishing bobber,
+DV-00570,OUD,Fishing tackle box,
+DV-00571,OUD,Fishing net,
+DV-00572,OUD,Fishing gaff,
+DV-00573,OUD,Fishing rod holder,
+DV-00574,OUD,Fishing pliers,
+DV-00575,OUD,Fly tying vise,
+DV-00576,OUD,Fly fishing line,
+DV-00577,OUD,Ice fishing auger,
+DV-00578,OUD,Ice fishing shelter,
+DV-00579,OUD,Fish finder,
+DV-00580,OUD,Fishing creel,
+DV-00581,OUE,Bicycle,bike
+DV-00582,OUE,Mountain bike,mountain bicycle
+DV-00583,OUE,Road bike,road bicycle
+DV-00584,OUE,BMX bike,
+DV-00585,OUE,Tandem bicycle,
+DV-00586,OUE,Folding bicycle,
+DV-00587,OUE,Bicycle trailer,
+DV-00588,OUE,Bicycle child seat,
+DV-00589,OUE,Bicycle pump,
+DV-00590,OUE,Bicycle repair stand,
+DV-00591,OUE,Inline skates,
+DV-00592,OUE,Roller skates,
+DV-00593,OUE,Skateboard,
+DV-00594,OUE,Longboard,
+DV-00595,OUE,Alpine skis,
+DV-00596,OUE,Cross-country skis,
+DV-00597,OUE,Snowboard,
+DV-00598,OUE,Snowshoes,
+DV-00599,OUE,Sled,
+DV-00600,OUE,Toboggan,
+DV-00601,TLA,Claw hammer,
+DV-00602,TLA,Ball-peen hammer,
+DV-00603,TLA,Sledgehammer,
+DV-00604,TLA,Rubber mallet,
+DV-00605,TLA,Screwdriver,
+DV-00606,TLA,Nut driver,
+DV-00607,TLA,Wrench,
+DV-00608,TLA,Adjustable wrench,
+DV-00609,TLA,Combination wrench,
+DV-00610,TLA,Socket wrench,
+DV-00611,TLA,Socket set,
+DV-00612,TLA,Pliers,
+DV-00613,TLA,Locking pliers,
+DV-00614,TLA,Needle-nose pliers,
+DV-00615,TLA,Wire stripper,
+DV-00616,TLA,Utility knife,
+DV-00617,TLA,Handsaw,
+DV-00618,TLA,Hacksaw,
+DV-00619,TLA,Chisel,
+DV-00620,TLA,Spirit level,bubble level
+DV-00621,TLB,Cordless drill,
+DV-00622,TLB,Corded drill,
+DV-00623,TLB,Hammer drill,
+DV-00624,TLB,Impact driver,
+DV-00625,TLB,Circular saw,
+DV-00626,TLB,Power jigsaw,jig saw
+DV-00627,TLB,Reciprocating saw,
+DV-00628,TLB,Miter saw,
+DV-00629,TLB,Table saw,
+DV-00630,TLB,Band saw,
+DV-00631,TLB,Oscillating multi-tool,
+DV-00632,TLB,Rotary tool,
+DV-00633,TLB,Angle grinder,
+DV-00634,TLB,Bench grinder,
+DV-00635,TLB,Belt sander,
+DV-00636,TLB,Random orbital sander,
+DV-00637,TLB,Heat gun,
+DV-00638,TLB,Power planer,
+DV-00639,TLB,Nail gun,
+DV-00640,TLB,Staple gun,
+DV-00641,TLC,Wood lathe,
+DV-00642,TLC,Drill press,
+DV-00643,TLC,Woodworking router,wood router
+DV-00644,TLC,Router table,
+DV-00645,TLC,Wood plane,
+DV-00646,TLC,Block plane,
+DV-00647,TLC,Hand rasp,
+DV-00648,TLC,File set,
+DV-00649,TLC,Wood clamp,
+DV-00650,TLC,Bar clamp,
+DV-00651,TLC,C-clamp,
+DV-00652,TLC,Bench vise,
+DV-00653,TLC,Pipe vise,
+DV-00654,TLC,Workbench vise,
+DV-00655,TLC,Dovetail jig,
+DV-00656,TLC,Pocket-hole jig,
+DV-00657,TLC,Sharpening stone,
+DV-00658,TLC,Tool chest,
+DV-00659,TLC,Toolbox,
+DV-00660,TLC,Workbench dog,
+DV-00661,TLD,Garden shovel,
+DV-00662,TLD,Spade,
+DV-00663,TLD,Garden fork,
+DV-00664,TLD,Rake,
+DV-00665,TLD,Leaf rake,
+DV-00666,TLD,Garden hoe,
+DV-00667,TLD,Hand trowel,
+DV-00668,TLD,Weeding tool,
+DV-00669,TLD,Pruning shears,
+DV-00670,TLD,Loppers,
+DV-00671,TLD,Hedge shears,
+DV-00672,TLD,Pole pruner,
+DV-00673,TLD,Garden saw,
+DV-00674,TLD,Wheelbarrow,
+DV-00675,TLD,Garden cart,
+DV-00676,TLD,Lawn mower,
+DV-00677,TLD,String trimmer,
+DV-00678,TLD,Hedge trimmer,
+DV-00679,TLD,Leaf blower,
+DV-00680,TLD,Garden tiller,
+DV-00681,TLE,Garden hose,
+DV-00682,TLE,Hose reel,
+DV-00683,TLE,Sprinkler,
+DV-00684,TLE,Soaker hose,
+DV-00685,TLE,Watering can,
+DV-00686,TLE,Pressure washer,
+DV-00687,TLE,Wet-dry vacuum,shop vacuum
+DV-00688,TLE,Folding workbench,portable workbench
+DV-00689,TLE,Air compressor,
+DV-00690,TLE,Air hose,
+DV-00691,TLE,Tire inflator,
+DV-00692,TLE,Pressure gauge,
+DV-00693,TLE,Stud finder,
+DV-00694,TLE,Laser level,
+DV-00695,TLE,Infrared thermometer,
+DV-00696,TLE,Multimeter,
+DV-00697,TLE,Voltage tester,
+DV-00698,TLE,Extension cord,
+DV-00699,TLE,Work light,
+DV-00700,TLE,Drain snake,
+DV-00701,KCA,Frying pan,skillet|fry pan
+DV-00702,KCA,Sauté pan,saute pan
+DV-00703,KCA,Crepe pan,crêpe pan
+DV-00704,KCA,Cast-iron skillet,cast iron pan
+DV-00705,KCA,Carbon-steel skillet,carbon steel pan
+DV-00706,KCA,Nonstick frying pan,nonstick skillet
+DV-00707,KCA,Stainless-steel frying pan,stainless pan
+DV-00708,KCA,Copper frying pan,copper skillet
+DV-00709,KCA,Omelet pan,omelette pan
+DV-00710,KCA,Cast-iron griddle,
+DV-00711,KCA,Griddle pan,stovetop griddle
+DV-00712,KCA,Square frying pan,square skillet
+DV-00713,KCA,Fish frying pan,
+DV-00714,KCA,Paella pan,paella skillet
+DV-00715,KCA,Grill pan,stovetop grill
+DV-00716,KCA,Roasting pan,roaster pan
+DV-00717,KCA,Wok,stir fry pan
+DV-00718,KCA,Tapered sauté pan,tapered saute pan
+DV-00719,KCA,Straight-sided sauté pan,straight-sided saute pan
+DV-00720,KCA,Mini frying pan,small skillet
+DV-00721,KCB,Saucepan,sauce pot
+DV-00722,KCB,Saucier pan,saucier
+DV-00723,KCB,Stockpot,stock pot
+DV-00724,KCB,Soup pot,soup kettle
+DV-00725,KCB,Dutch oven,Dutch oven pot
+DV-00726,KCB,Braiser,braising pot
+DV-00727,KCB,Casserole dish,oven casserole
+DV-00728,KCB,Pasta pot,pasta cooker
+DV-00729,KCB,Asparagus pot,asparagus cooker
+DV-00730,KCB,Milk pan,milk saucepan
+DV-00731,KCB,Butter warmer,butter pot
+DV-00732,KCB,Double boiler,double-boiler pot
+DV-00733,KCB,Cookware set,pots and pans
+DV-00734,KCB,Tagine pot,tagine
+DV-00735,KCB,Clay cooking pot,clay pot
+DV-00736,KCB,Enamel pot,enameled pot
+DV-00737,KCB,Steamer pot,steamer
+DV-00738,KCB,Fondue pot,fondue pan
+DV-00739,KCB,Fish poacher,fish poaching pan
+DV-00740,KCB,Roasting pot,roasting cooker
+DV-00741,KCC,Loaf pan,bread pan
+DV-00742,KCC,Muffin pan,cupcake pan
+DV-00743,KCC,Cake pan,cake tin
+DV-00744,KCC,Springform pan,spring form tin
+DV-00745,KCC,Bundt pan,fluted cake pan
+DV-00746,KCC,Angel food cake pan,tube cake pan
+DV-00747,KCC,Pie pan,pie plate
+DV-00748,KCC,Tart pan,tart tin
+DV-00749,KCC,Quiche pan,quiche dish
+DV-00750,KCC,Brownie pan,brownie tin
+DV-00751,KCC,Biscuit pan,biscuit tin
+DV-00752,KCC,Baking sheet,sheet pan
+DV-00753,KCC,Jelly-roll pan,jelly roll tin
+DV-00754,KCC,Pizza pan,pizza tin
+DV-00755,KCC,Baking dish,lasagna pan
+DV-00756,KCC,Baguette pan,baguette tray
+DV-00757,KCC,Madeleine pan,madeleine mold
+DV-00758,KCC,Donut pan,doughnut pan
+DV-00759,KCC,Popover pan,popover tin
+DV-00760,KCC,Baking stone,pizza stone
+DV-00761,KCD,Chef's knife,cook's knife
+DV-00762,KCD,Paring knife,paring blade
+DV-00763,KCD,Bread knife,bread slicer
+DV-00764,KCD,Kitchen utility knife,utility blade
+DV-00765,KCD,Carving knife,carver
+DV-00766,KCD,Boning knife,boning blade
+DV-00767,KCD,Cleaver,meat cleaver
+DV-00768,KCD,Santoku knife,santoku
+DV-00769,KCD,Kitchen shears,kitchen scissors
+DV-00770,KCD,Apple corer,apple cutter
+DV-00771,KCD,Citrus zester,zest grater
+DV-00772,KCD,Box grater,four-sided grater
+DV-00773,KCD,Colander,pasta strainer
+DV-00774,KCD,Mandoline slicer,mandoline
+DV-00775,KCD,Vegetable peeler,potato peeler
+DV-00776,KCD,Kitchen tongs,cooking tongs
+DV-00777,KCD,Garlic press,garlic squeezer
+DV-00778,KCD,Can opener,tin opener
+DV-00779,KCD,Nutcracker,nut cracker
+DV-00780,KCD,Cutting board,chopping board
+DV-00781,KCE,Rolling pin,dough roller
+DV-00782,KCE,French rolling pin,tapered rolling pin
+DV-00783,KCE,Pastry blender,pastry cutter
+DV-00784,KCE,Whisk,wire whisk
+DV-00785,KCE,Dough scraper,bench scraper
+DV-00786,KCE,Pastry brush,baking brush
+DV-00787,KCE,Basting brush,basting mop
+DV-00788,KCE,Cookie press,cookie gun
+DV-00789,KCE,Biscuit cutter,biscuit stamp
+DV-00790,KCE,Cookie cutter set,cookie molds
+DV-00791,KCE,Meat thermometer,food thermometer
+DV-00792,KCE,Mixing bowl,
+DV-00793,KCE,Piping bag,icing bag
+DV-00794,KCE,Piping tip set,decorating tips
+DV-00795,KCE,Flour sifter,flour sieve
+DV-00796,KCE,Fine-mesh sieve,fine strainer
+DV-00797,KCE,Measuring cup set,dry measuring cups
+DV-00798,KCE,Measuring spoon set,spoon measures
+DV-00799,KCE,Kitchen scale,food scale
+DV-00800,KCE,Oven thermometer,
+DV-00801,DTA,Dinner plate,dinner dish
+DV-00802,DTA,Salad plate,salad dish
+DV-00803,DTA,Bread plate,bread-and-butter plate
+DV-00804,DTA,Soup plate,soup dish
+DV-00805,DTA,Pasta bowl,pasta dish
+DV-00806,DTA,Cereal bowl,breakfast bowl
+DV-00807,DTA,Dessert bowl,sweet bowl
+DV-00808,DTA,Rice bowl,rice dish
+DV-00809,DTA,Ramen bowl,noodle bowl
+DV-00810,DTA,Serving bowl,serve bowl
+DV-00811,DTA,Nesting bowl set,nesting bowls
+DV-00812,DTA,Stoneware plate,stoneware dish
+DV-00813,DTA,Porcelain plate,porcelain dish
+DV-00814,DTA,Earthenware plate,earthenware dish
+DV-00815,DTA,Melamine plate,melamine dish
+DV-00816,DTA,Divided plate,sectioned plate
+DV-00817,DTA,Charger plate,service plate
+DV-00818,DTA,Appetizer plate,small plate
+DV-00819,DTA,Tasting plate,sample plate
+DV-00820,DTA,Saucer,cup saucer
+DV-00821,DTB,Dinner fork,table fork
+DV-00822,DTB,Salad fork,salad utensil
+DV-00823,DTB,Dessert fork,sweet fork
+DV-00824,DTB,Serving fork,serve fork
+DV-00825,DTB,Table knife,place knife
+DV-00826,DTB,Steak knife,meat knife
+DV-00827,DTB,Butter knife,butter spreader
+DV-00828,DTB,Cheese knife,cheese cutter
+DV-00829,DTB,Soup spoon,soup utensil
+DV-00830,DTB,Teaspoon,tea spoon
+DV-00831,DTB,Dessert spoon,sweet spoon
+DV-00832,DTB,Serving spoon,serve spoon
+DV-00833,DTB,Slotted serving spoon,slotted spoon
+DV-00834,DTB,Ladle,soup ladle
+DV-00835,DTB,Gravy ladle,gravy spoon
+DV-00836,DTB,Cake server,cake slice
+DV-00837,DTB,Pie server,pie slice
+DV-00838,DTB,Salad tongs,serving tongs
+DV-00839,DTB,Sugar spoon,sugar scoop
+DV-00840,DTB,Escargot fork,snail fork
+DV-00841,DTC,Water glass,water goblet
+DV-00842,DTC,Tumbler,drinking glass
+DV-00843,DTC,Highball glass,tall glass
+DV-00844,DTC,Lowball glass,rocks glass
+DV-00845,DTC,Pint glass,pint tumbler
+DV-00846,DTC,Beer mug,beer stein
+DV-00847,DTC,Pilsner glass,pilsner
+DV-00848,DTC,Wine glass,wine goblet
+DV-00849,DTC,Red wine glass,red wine goblet
+DV-00850,DTC,White wine glass,white wine goblet
+DV-00851,DTC,Champagne flute,champagne glass
+DV-00852,DTC,Coupe glass,champagne coupe
+DV-00853,DTC,Martini glass,cocktail glass
+DV-00854,DTC,Margarita glass,margarita cup
+DV-00855,DTC,Brandy snifter,brandy glass
+DV-00856,DTC,Whiskey glass,whisky glass
+DV-00857,DTC,Shot glass,shot cup
+DV-00858,DTC,Espresso cup,demitasse
+DV-00859,DTC,Coffee cup,coffee mug|mug
+DV-00860,DTC,Tea cup,teacup
+DV-00861,DTD,Serving platter,serve platter
+DV-00862,DTD,Oval platter,oval serving dish
+DV-00863,DTD,Cake stand,cake pedestal
+DV-00864,DTD,Covered cake plate,cake keeper plate
+DV-00865,DTD,Cheese board,cheese tray
+DV-00866,DTD,Charcuterie board,meat-and-cheese board
+DV-00867,DTD,Bread board,bread tray
+DV-00868,DTD,Relish tray,relish dish
+DV-00869,DTD,Chip-and-dip platter,snack platter
+DV-00870,DTD,Condiment set,sauce set
+DV-00871,DTD,Salt shaker,
+DV-00872,DTD,Pepper shaker,
+DV-00873,DTD,Cruet set,oil-and-vinegar set
+DV-00874,DTD,Butter dish,butter keeper
+DV-00875,DTD,Sugar bowl,sugar dish
+DV-00876,DTD,Creamer,cream pitcher
+DV-00877,DTD,Gravy boat,gravy server
+DV-00878,DTD,Teapot,tea pot
+DV-00879,DTD,Coffee server,coffee carafe
+DV-00880,DTD,Punch bowl,punch basin
+DV-00881,DTE,Food storage container,leftover container
+DV-00882,DTE,Glass storage jar,glass canister
+DV-00883,DTE,Plastic storage tub,food tub
+DV-00884,DTE,Canister set,storage canisters
+DV-00885,DTE,Cookie jar,biscuit jar
+DV-00886,DTE,Bread box,bread keeper
+DV-00887,DTE,Lunch box,lunch pail
+DV-00888,DTE,Bento box,bento container
+DV-00889,DTE,Insulated food jar,food thermos
+DV-00890,DTE,Thermos bottle,vacuum flask
+DV-00891,DTE,Water pitcher,water jug
+DV-00892,DTE,Ice bucket,ice pail
+DV-00893,DTE,Wine stopper,bottle stopper
+DV-00894,DTE,Bottle opener,cap opener
+DV-00895,DTE,Corkscrew,wine opener
+DV-00896,DTE,Napkin ring,napkin holder ring
+DV-00897,DTE,Table runner,dining runner
+DV-00898,DTE,Placemat,table mat
+DV-00899,DTE,Coaster set,drink coasters
+DV-00900,DTE,Trivet,hot pad
+DV-00901,HAA,Toaster,two slice toaster|pop-up toaster
+DV-00902,HAA,Four-slice toaster,4 slice toaster
+DV-00903,HAA,Toaster oven,
+DV-00904,HAA,Countertop oven,
+DV-00905,HAA,Electric kettle,
+DV-00906,HAA,Coffee maker,coffeemaker|coffee machine
+DV-00907,HAA,Drip coffee maker,
+DV-00908,HAA,Espresso machine,
+DV-00909,HAA,Coffee grinder,
+DV-00910,HAA,Stand mixer,
+DV-00911,HAA,Hand mixer,
+DV-00912,HAA,Immersion blender,
+DV-00913,HAA,Countertop blender,blender
+DV-00914,HAA,Food processor,
+DV-00915,HAA,Juicer,
+DV-00916,HAA,Rice cooker,
+DV-00917,HAA,Slow cooker,crock pot|crockpot
+DV-00918,HAA,Waffle maker,
+DV-00919,HAA,Sandwich maker,
+DV-00920,HAA,Electric griddle,
+DV-00921,HAB,Pressure cooker,
+DV-00922,HAB,Electric pressure cooker,instant pot
+DV-00923,HAB,Multicooker,
+DV-00924,HAB,Air fryer,
+DV-00925,HAB,Air fryer oven,
+DV-00926,HAB,Deep fryer,
+DV-00927,HAB,Sous vide cooker,
+DV-00928,HAB,Induction cooktop,
+DV-00929,HAB,Hot plate,
+DV-00930,HAB,Electric fondue pot,
+DV-00931,HAB,Yogurt maker,
+DV-00932,HAB,Egg cooker,
+DV-00933,HAB,Popcorn maker,
+DV-00934,HAB,Ice cream maker,
+DV-00935,HAB,Pasta maker,
+DV-00936,HAB,Bread maker,
+DV-00937,HAB,Electric steamer,
+DV-00938,HAB,Countertop roaster,
+DV-00939,HAB,Electric wok,
+DV-00940,HAB,Crepe maker,
+DV-00941,HAC,Compact refrigerator,mini fridge
+DV-00942,HAC,Chest freezer,
+DV-00943,HAC,Upright freezer,
+DV-00944,HAC,Wine cooler,
+DV-00945,HAC,Beverage cooler,
+DV-00946,HAC,Ice maker,
+DV-00947,HAC,Ice cream freezer,
+DV-00948,HAC,Under-counter refrigerator,
+DV-00949,HAC,Wall oven,built-in oven
+DV-00950,HAC,Food dehydrator,
+DV-00951,HAC,Vacuum sealer,
+DV-00952,HAC,Countertop water dispenser,
+DV-00953,HAC,Water filter pitcher,
+DV-00954,HAC,Garbage disposal,
+DV-00955,HAC,Range hood,
+DV-00956,HAC,Microwave oven,microwave
+DV-00957,HAC,Dishwasher,
+DV-00958,HAC,Refrigerator,fridge
+DV-00959,HAC,Electric range,electric stove
+DV-00960,HAC,Gas range,gas stove
+DV-00961,HAD,Upright vacuum,
+DV-00962,HAD,Canister vacuum,
+DV-00963,HAD,Stick vacuum,
+DV-00964,HAD,Handheld vacuum,
+DV-00965,HAD,Robot vacuum,
+DV-00966,HAD,Cordless vacuum,cordless vacuum cleaner
+DV-00967,HAD,Carpet cleaner,
+DV-00968,HAD,Steam mop,
+DV-00969,HAD,Floor polisher,
+DV-00970,HAD,Hard-floor cleaner,
+DV-00971,HAD,Upholstery cleaner,
+DV-00972,HAD,Garment steamer,clothes steamer
+DV-00973,HAD,Steam press,ironing press
+DV-00974,HAD,Clothes iron,garment iron
+DV-00975,HAD,Clothes dryer,
+DV-00976,HAD,Portable washer,
+DV-00977,HAD,Compact washer,
+DV-00978,HAD,Washing machine,washer
+DV-00979,HAD,Vacuum cleaner,vacuum
+DV-00980,HAD,Electric lint remover,
+DV-00981,HAE,Window air conditioner,
+DV-00982,HAE,Portable air conditioner,
+DV-00983,HAE,Evaporative cooler,
+DV-00984,HAE,Tower fan,
+DV-00985,HAE,Box fan,
+DV-00986,HAE,Pedestal fan,
+DV-00987,HAE,Table fan,
+DV-00988,HAE,Ceiling fan,
+DV-00989,HAE,Tower heater,
+DV-00990,HAE,Space heater,
+DV-00991,HAE,Panel heater,
+DV-00992,HAE,Oil-filled heater,
+DV-00993,HAE,Humidifier,
+DV-00994,HAE,Dehumidifier,
+DV-00995,HAE,Air purifier,
+DV-00996,HAE,Air circulator,
+DV-00997,HAE,Electric blanket,heated blanket
+DV-00998,HAE,Portable evaporative fan,
+DV-00999,HAE,Bathroom exhaust fan,
+DV-01000,HAE,Attic fan,
+DV-01001,FUA,Sofa,couch
+DV-01002,FUA,Loveseat,two-seat sofa
+DV-01003,FUA,Sectional sofa,sectional
+DV-01004,FUA,Sleeper sofa,sofa bed|pullout couch
+DV-01005,FUA,Armchair,easy chair|arm chair
+DV-01006,FUA,Recliner,reclining chair
+DV-01007,FUA,Rocking chair,rocker
+DV-01008,FUA,Accent chair,occasional chair
+DV-01009,FUA,Club chair,lounge chair
+DV-01010,FUA,Chaise lounge,chaise
+DV-01011,FUA,Ottoman,foot ottoman
+DV-01012,FUA,Footstool,foot rest
+DV-01013,FUA,Bench seat,bench
+DV-01014,FUA,Window seat,window bench
+DV-01015,FUA,Bean bag chair,beanbag
+DV-01016,FUA,Papasan chair,round chair
+DV-01017,FUA,Conversation chair,conversation seat
+DV-01018,FUA,Sling chair,sling seat
+DV-01019,FUA,Settee,small sofa
+DV-01020,FUA,Daybed,day bed
+DV-01021,FUB,Coffee table,
+DV-01022,FUB,End table,
+DV-01023,FUB,Console table,
+DV-01024,FUB,Nesting table,
+DV-01025,FUB,Side table,
+DV-01026,FUB,Lift-top table,
+DV-01027,FUB,Sofa table,
+DV-01028,FUB,Drop-leaf table,
+DV-01029,FUB,Entry table,
+DV-01030,FUB,Hall table,
+DV-01031,FUB,Accent table,
+DV-01032,FUB,Writing table,
+DV-01033,FUB,Bar cart,
+DV-01034,FUB,Beverage cart,
+DV-01035,FUB,Magazine rack,
+DV-01036,FUB,Television stand,TV stand
+DV-01037,FUB,Media console,
+DV-01038,FUB,Sideboard,
+DV-01039,FUB,Credenza,
+DV-01040,FUB,Display cabinet,
+DV-01041,FUC,Twin bed frame,
+DV-01042,FUC,Full bed frame,
+DV-01043,FUC,Queen bed frame,
+DV-01044,FUC,King bed frame,
+DV-01045,FUC,Platform bed,
+DV-01046,FUC,Canopy bed,
+DV-01047,FUC,Four-poster bed,
+DV-01048,FUC,Daybed frame,
+DV-01049,FUC,Headboard,
+DV-01050,FUC,Footboard,
+DV-01051,FUC,Nightstand,bedside table
+DV-01052,FUC,Trundle bed,pull-out bed
+DV-01053,FUC,Dresser,bureau
+DV-01054,FUC,Chest of drawers,
+DV-01055,FUC,Gentleman's chest,
+DV-01056,FUC,Armoire,wardrobe
+DV-01057,FUC,Jewelry cabinet,jewelry armoire
+DV-01058,FUC,Vanity table,
+DV-01059,FUC,Bedroom bench,
+DV-01060,FUC,Mattress foundation,
+DV-01061,FUD,Office desk,desk
+DV-01062,FUD,Computer desk,
+DV-01063,FUD,Writing desk,
+DV-01064,FUD,Standing desk,
+DV-01065,FUD,Secretary desk,
+DV-01066,FUD,Filing cabinet,
+DV-01067,FUD,Bookcase,bookshelf|bookshelves|book shelf
+DV-01068,FUD,Corner shelf,
+DV-01069,FUD,Office chair,desk chair
+DV-01070,FUD,Drafting chair,
+DV-01071,FUD,Printer stand,
+DV-01072,FUD,Desk hutch,
+DV-01073,FUD,Conference table,
+DV-01074,FUD,Nursery bookshelf,
+DV-01075,FUD,Kids' desk,
+DV-01076,FUD,Changing table,
+DV-01077,FUD,Nursery dresser,
+DV-01078,FUD,Glider chair,
+DV-01079,FUD,Toy chest,
+DV-01080,FUD,High chair,highchair|baby feeding chair
+DV-01081,FUE,Dining table,kitchen table|dining room table
+DV-01082,FUE,Drop-leaf dining table,
+DV-01083,FUE,Dining chair,dining room chair|kitchen chair
+DV-01084,FUE,Arm dining chair,
+DV-01085,FUE,Counter stool,
+DV-01086,FUE,Bar stool,
+DV-01087,FUE,Dining bench,kitchen bench
+DV-01088,FUE,Kitchen island cart,
+DV-01089,FUE,Buffet table,
+DV-01090,FUE,Patio table,
+DV-01091,FUE,Patio chair,
+DV-01092,FUE,Adirondack chair,
+DV-01093,FUE,Rocking patio chair,
+DV-01094,FUE,Folding chair,folding seat|folding metal chair
+DV-01095,FUE,Folding table,card table
+DV-01096,FUE,Outdoor bench,
+DV-01097,FUE,Hammock stand,
+DV-01098,FUE,Porch swing,
+DV-01099,FUE,Bistro set,
+DV-01100,FUE,Picnic table,
+DV-01101,DEA,Table lamp,table light
+DV-01102,DEA,Bedside lamp,nightstand lamp
+DV-01103,DEA,Desk lamp,reading lamp
+DV-01104,DEA,Banker's lamp,
+DV-01105,DEA,Buffet lamp,
+DV-01106,DEA,Accent lamp,
+DV-01107,DEA,Piano lamp,
+DV-01108,DEA,Tiffany-style lamp,
+DV-01109,DEA,Ceramic lamp,
+DV-01110,DEA,Glass lamp,
+DV-01111,DEA,Metal lamp,
+DV-01112,DEA,Floor lamp,
+DV-01113,DEA,Torchiere lamp,
+DV-01114,DEA,Arc floor lamp,
+DV-01115,DEA,Tripod floor lamp,
+DV-01116,DEA,Reading floor lamp,
+DV-01117,DEA,Tree lamp,
+DV-01118,DEA,Swing-arm lamp,adjustable lamp
+DV-01119,DEA,Clip-on lamp,book light
+DV-01120,DEA,Lantern lamp,
+DV-01121,DEB,Pendant light,
+DV-01122,DEB,Mini pendant light,
+DV-01123,DEB,Chandelier,
+DV-01124,DEB,Flush-mount light,
+DV-01125,DEB,Semi-flush light,
+DV-01126,DEB,Track light,
+DV-01127,DEB,Picture light,
+DV-01128,DEB,Wall sconce,
+DV-01129,DEB,Swing-arm sconce,
+DV-01130,DEB,Vanity light,
+DV-01131,DEB,Ceiling light,
+DV-01132,DEB,Hanging lantern,
+DV-01133,DEB,Paper lantern,
+DV-01134,DEB,Globe light,
+DV-01135,DEB,Candle wall sconce,
+DV-01136,DEB,Under-cabinet light,
+DV-01137,DEB,Night-light,
+DV-01138,DEB,Plug-in wall light,
+DV-01139,DEB,String lights,
+DV-01140,DEB,Plug-in wall sconce,
+DV-01141,DEC,Framed painting,
+DV-01142,DEC,Unframed painting,
+DV-01143,DEC,Watercolor,
+DV-01144,DEC,Oil painting,
+DV-01145,DEC,Acrylic painting,
+DV-01146,DEC,Art print,
+DV-01147,DEC,Art poster,
+DV-01148,DEC,Giclée print,
+DV-01149,DEC,Photograph,
+DV-01150,DEC,Collage,
+DV-01151,DEC,Wall tapestry,
+DV-01152,DEC,Decorative plate,
+DV-01153,DEC,Wall plaque,
+DV-01154,DEC,Wall sculpture,
+DV-01155,DEC,Framed map,
+DV-01156,DEC,Framed certificate,
+DV-01157,DEC,Canvas art,
+DV-01158,DEC,Wood wall art,
+DV-01159,DEC,Full-length mirror,
+DV-01160,DEC,Decorative mirror,
+DV-01161,DED,Vase,
+DV-01162,DED,Bud vase,
+DV-01163,DED,Urn,
+DV-01164,DED,Planter,
+DV-01165,DED,Decorative bowl,
+DV-01166,DED,Figurine,
+DV-01167,DED,Sculpture,
+DV-01168,DED,Bookend,
+DV-01169,DED,Decorative box,
+DV-01170,DED,Trinket box,
+DV-01171,DED,Candle holder,
+DV-01172,DED,Candelabra,
+DV-01173,DED,Clock,
+DV-01174,DED,Mantel clock,
+DV-01175,DED,Decorative globe,
+DV-01176,DED,Picture frame,
+DV-01177,DED,Photo album,
+DV-01178,DED,Wall hook,
+DV-01179,DED,Doorstop,
+DV-01180,DED,Decorative tray,
+DV-01181,DEE,Artificial Christmas tree,
+DV-01182,DEE,Wreath,
+DV-01183,DEE,Garland,
+DV-01184,DEE,Tree skirt,
+DV-01185,DEE,Christmas stocking,
+DV-01186,DEE,Tree topper,
+DV-01187,DEE,Ornament set,
+DV-01188,DEE,Nativity set,
+DV-01189,DEE,Menorah,
+DV-01190,DEE,Kwanzaa kinara,
+DV-01191,DEE,Halloween decoration,
+DV-01192,DEE,Pumpkin decoration,
+DV-01193,DEE,Easter decoration,
+DV-01194,DEE,Spring wreath,
+DV-01195,DEE,Thanksgiving centerpiece,
+DV-01196,DEE,Holiday village house,
+DV-01197,DEE,Decorative snow globe,
+DV-01198,DEE,Seasonal banner,
+DV-01199,DEE,Party bunting,
+DV-01200,DEE,Outdoor holiday figure,
+DV-01201,TXA,Bed sheet,
+DV-01202,TXA,Fitted sheet,
+DV-01203,TXA,Flat sheet,
+DV-01204,TXA,Sheet set,
+DV-01205,TXA,Pillowcase,
+DV-01206,TXA,Pillow sham,
+DV-01207,TXA,Duvet cover,
+DV-01208,TXA,Comforter,
+DV-01209,TXA,Quilt,
+DV-01210,TXA,Coverlet,
+DV-01211,TXA,Bedspread,
+DV-01212,TXA,Blanket,bed blanket
+DV-01213,TXA,Throw blanket,sofa throw
+DV-01214,TXA,Weighted blanket,
+DV-01215,TXA,Mattress pad,
+DV-01216,TXA,Pillow protector,
+DV-01217,TXA,Bed skirt,
+DV-01218,TXA,Bolster pillow,
+DV-01219,TXA,Euro pillow,
+DV-01220,TXA,Body pillow,
+DV-01221,TXB,Bath towel,
+DV-01222,TXB,Hand towel,
+DV-01223,TXB,Washcloth,
+DV-01224,TXB,Bath sheet,
+DV-01225,TXB,Beach towel,
+DV-01226,TXB,Guest towel,
+DV-01227,TXB,Bath mat,
+DV-01228,TXB,Memory-foam bath mat,
+DV-01229,TXB,Shower curtain,
+DV-01230,TXB,Shower liner,
+DV-01231,TXB,Bathrobe,
+DV-01232,TXB,Bath wrap,
+DV-01233,TXB,Hair towel,
+DV-01234,TXB,Turban towel,
+DV-01235,TXB,Spa towel set,
+DV-01236,TXB,Kitchen towel,
+DV-01237,TXB,Dish towel,
+DV-01238,TXB,Tea towel,
+DV-01239,TXB,Bar towel,
+DV-01240,TXB,Salon cape,
+DV-01241,TXC,Area rug,
+DV-01242,TXC,Runner rug,
+DV-01243,TXC,Round rug,
+DV-01244,TXC,Indoor-outdoor rug,
+DV-01245,TXC,Doormat,
+DV-01246,TXC,Welcome mat,
+DV-01247,TXC,Shag rug,
+DV-01248,TXC,Braided rug,
+DV-01249,TXC,Hooked rug,
+DV-01250,TXC,Woven rug,
+DV-01251,TXC,Kilim rug,
+DV-01252,TXC,Persian-style rug,
+DV-01253,TXC,Oriental-style rug,
+DV-01254,TXC,Sheepskin rug,
+DV-01255,TXC,Faux-fur rug,
+DV-01256,TXC,Rug pad,
+DV-01257,TXC,Stair runner,
+DV-01258,TXC,Outdoor rug,patio rug
+DV-01259,TXC,Floor mat,
+DV-01260,TXC,Prayer rug,
+DV-01261,TXD,Curtain panel,
+DV-01262,TXD,Curtain pair,
+DV-01263,TXD,Sheer curtain,
+DV-01264,TXD,Blackout curtain,
+DV-01265,TXD,Thermal curtain,
+DV-01266,TXD,Cafe curtain,
+DV-01267,TXD,Valance,
+DV-01268,TXD,Cornice cover,
+DV-01269,TXD,Roman shade,
+DV-01270,TXD,Roller shade,
+DV-01271,TXD,Window scarf,
+DV-01272,TXD,Swag curtain,
+DV-01273,TXD,Grommet curtain,
+DV-01274,TXD,Rod-pocket curtain,
+DV-01275,TXD,Tab-top curtain,
+DV-01276,TXD,Curtain liner,
+DV-01277,TXD,Curtain tieback,
+DV-01278,TXD,Drapery hook set,
+DV-01279,TXD,Curtain ring set,
+DV-01280,TXD,Door curtain,
+DV-01281,TXE,Tablecloth,
+DV-01282,TXE,Buffet runner,
+DV-01283,TXE,Cloth napkin,
+DV-01284,TXE,Napkin set,
+DV-01285,TXE,Quilted placemat,
+DV-01286,TXE,Chair pad,
+DV-01287,TXE,Chair slipcover,
+DV-01288,TXE,Sofa slipcover,
+DV-01289,TXE,Cushion cover,
+DV-01290,TXE,Pillow cover,
+DV-01291,TXE,Apron,
+DV-01292,TXE,Oven mitt,
+DV-01293,TXE,Pot holder,potholder
+DV-01294,TXE,Table protector,
+DV-01295,TXE,Ironing board cover,
+DV-01296,TXE,Laundry bag,
+DV-01297,TXE,Garment bag,
+DV-01298,TXE,Fabric shower curtain,
+DV-01299,TXE,Picnic blanket,
+DV-01300,TXE,Tapestry,
+DV-01301,HSA,Storage bin,
+DV-01302,HSA,Plastic tote,
+DV-01303,HSA,Lidded box,
+DV-01304,HSA,Under-bed box,
+DV-01305,HSA,Blanket chest,
+DV-01306,HSA,Storage trunk,
+DV-01307,HSA,Hatbox,
+DV-01308,HSA,Decorative basket,
+DV-01309,HSA,Wicker basket,
+DV-01310,HSA,Wire basket,
+DV-01311,HSA,Closet organizer,
+DV-01312,HSA,Shoe organizer,
+DV-01313,HSA,Hanging organizer,
+DV-01314,HSA,Over-door organizer,
+DV-01315,HSA,Drawer organizer,
+DV-01316,HSA,Shelf riser,
+DV-01317,HSA,Stacking shelf,
+DV-01318,HSA,Cube organizer,
+DV-01319,HSA,Magazine holder,
+DV-01320,HSA,Mail sorter,
+DV-01321,HSB,Clothes hanger,
+DV-01322,HSB,Padded hanger,
+DV-01323,HSB,Wood hanger,
+DV-01324,HSB,Hanger set,
+DV-01325,HSB,Trouser hanger,
+DV-01326,HSB,Skirt hanger,
+DV-01327,HSB,Tie rack,
+DV-01328,HSB,Belt rack,
+DV-01329,HSB,Coat rack,
+DV-01330,HSB,Garment rack,
+DV-01331,HSB,Laundry hamper,
+DV-01332,HSB,Laundry sorter,
+DV-01333,HSB,Clothesline,
+DV-01334,HSB,Drying rack,
+DV-01335,HSB,Drying hanger,
+DV-01336,HSB,Ironing board,
+DV-01337,HSB,Folding ironing board,
+DV-01338,HSB,Laundry basket,
+DV-01339,HSB,Sock organizer,
+DV-01340,HSB,Collapsible hamper,
+DV-01341,HSC,Shower caddy,
+DV-01342,HSC,Corner shower shelf,
+DV-01343,HSC,Soap dish,
+DV-01344,HSC,Soap dispenser,
+DV-01345,HSC,Toothbrush holder,
+DV-01346,HSC,Tumbler cup,
+DV-01347,HSC,Toilet brush holder,
+DV-01348,HSC,Toilet paper holder,
+DV-01349,HSC,Towel bar,
+DV-01350,HSC,Towel ring,
+DV-01351,HSC,Robe hook,
+DV-01352,HSC,Bathroom shelf,
+DV-01353,HSC,Medicine cabinet,
+DV-01354,HSC,Cosmetic organizer,
+DV-01355,HSC,Makeup mirror,
+DV-01356,HSC,Bath tray,
+DV-01357,HSC,Plunger,
+DV-01358,HSC,Toilet seat,
+DV-01359,HSC,Toilet paper storage stand,
+DV-01360,HSC,Shower stool,
+DV-01361,HSD,Broom,
+DV-01362,HSD,Angle broom,
+DV-01363,HSD,Push broom,
+DV-01364,HSD,Dustpan,
+DV-01365,HSD,Hand dustpan,
+DV-01366,HSD,Mop,
+DV-01367,HSD,String mop,
+DV-01368,HSD,Sponge mop,
+DV-01369,HSD,Flat mop,
+DV-01370,HSD,Mop bucket,
+DV-01371,HSD,Floor squeegee,
+DV-01372,HSD,Window squeegee,
+DV-01373,HSD,Duster,
+DV-01374,HSD,Feather duster,
+DV-01375,HSD,Microfiber duster,
+DV-01376,HSD,Scrub brush,
+DV-01377,HSD,Grout brush,
+DV-01378,HSD,Toilet brush,
+DV-01379,HSD,Hand brush,
+DV-01380,HSD,Carpet sweeper,
+DV-01381,HSE,Spray bottle,
+DV-01382,HSE,Cleaning caddy,
+DV-01383,HSE,Bucket,
+DV-01384,HSE,Utility pail,
+DV-01385,HSE,Wash basin,
+DV-01386,HSE,Dustbin,
+DV-01387,HSE,Recycling bin,
+DV-01388,HSE,Compost bin,
+DV-01389,HSE,Trash can,
+DV-01390,HSE,Trash bag holder,
+DV-01391,HSE,Lint roller,
+DV-01392,HSE,Reusable lint brush,
+DV-01393,HSE,Shoe brush,
+DV-01394,HSE,Shoe horn,
+DV-01395,HSE,Garment brush,
+DV-01396,HSE,Clothesline reel,
+DV-01397,HSE,Clothespin set,
+DV-01398,HSE,Cleaning cloth set,
+DV-01399,HSE,Microfiber cloth,
+DV-01400,HSE,Reusable cleaning pad,
+DV-01401,APA,T-shirt,tee|tee shirt|tshirt
+DV-01402,APA,Polo shirt,golf shirt
+DV-01403,APA,Button-down shirt,button up shirt
+DV-01404,APA,Oxford shirt,Oxford button-down
+DV-01405,APA,Dress shirt,formal shirt
+DV-01406,APA,Henley shirt,
+DV-01407,APA,Tank top,sleeveless shirt
+DV-01408,APA,Camisole,camisole top
+DV-01409,APA,Blouse,
+DV-01410,APA,Tunic top,
+DV-01411,APA,Peasant blouse,
+DV-01412,APA,Camp shirt,
+DV-01413,APA,Hawaiian shirt,
+DV-01414,APA,Flannel shirt,
+DV-01415,APA,Thermal shirt,long-sleeve thermal
+DV-01416,APA,Linen shirt,
+DV-01417,APA,Silk shirt,
+DV-01418,APA,Rugby shirt,
+DV-01419,APA,Mock-neck shirt,
+DV-01420,APA,Turtleneck shirt,
+DV-01421,APB,Jeans,denim jeans|blue jeans|denim pants
+DV-01422,APB,Straight-leg jeans,straight jeans
+DV-01423,APB,Bootcut jeans,boot cut jeans
+DV-01424,APB,Flare jeans,bell-bottom jeans
+DV-01425,APB,Skinny jeans,skinny denim
+DV-01426,APB,Slim-fit jeans,
+DV-01427,APB,Wide-leg jeans,
+DV-01428,APB,Cargo pants,cargo trousers
+DV-01429,APB,Chino pants,chinos
+DV-01430,APB,Dress pants,slacks|dress trousers
+DV-01431,APB,Corduroy pants,
+DV-01432,APB,Linen pants,
+DV-01433,APB,Khakis,khaki pants
+DV-01434,APB,Leggings,stretch pants
+DV-01435,APB,Capri pants,
+DV-01436,APB,Culottes,
+DV-01437,APB,Track pants,jogger pants
+DV-01438,APB,Athletic shorts,
+DV-01439,APB,Bermuda shorts,
+DV-01440,APB,Denim shorts,
+DV-01441,APC,Day dress,casual dress
+DV-01442,APC,Shirt dress,shirtwaist dress
+DV-01443,APC,Wrap dress,
+DV-01444,APC,Maxi dress,long dress
+DV-01445,APC,Midi dress,
+DV-01446,APC,Mini dress,
+DV-01447,APC,Sundress,summer dress
+DV-01448,APC,Shift dress,
+DV-01449,APC,Sheath dress,fitted dress
+DV-01450,APC,A-line dress,
+DV-01451,APC,Bodycon dress,
+DV-01452,APC,Sweater dress,
+DV-01453,APC,Cocktail dress,
+DV-01454,APC,Evening gown,
+DV-01455,APC,Formal dress,
+DV-01456,APC,Jumpsuit,
+DV-01457,APC,Romper,
+DV-01458,APC,Pencil skirt,
+DV-01459,APC,Pleated skirt,
+DV-01460,APC,A-line skirt,
+DV-01461,APD,Bra,brassiere
+DV-01462,APD,Sports bra,
+DV-01463,APD,Bralette,
+DV-01464,APD,Underwear briefs,briefs
+DV-01465,APD,Boxer briefs,
+DV-01466,APD,Boxer shorts,
+DV-01467,APD,Underwear shorts,
+DV-01468,APD,Full slip,dress slip
+DV-01469,APD,Half slip,
+DV-01470,APD,Petticoat,
+DV-01471,APD,Shapewear bodysuit,
+DV-01472,APD,Base-layer top,
+DV-01473,APD,Base-layer bottoms,
+DV-01474,APD,Long underwear,thermal underwear
+DV-01475,APD,Pajama set,
+DV-01476,APD,Pajama top,
+DV-01477,APD,Pajama bottoms,
+DV-01478,APD,Nightgown,
+DV-01479,APD,Robe,
+DV-01480,APD,House dress,
+DV-01481,APE,Pullover sweater,jumper|sweater
+DV-01482,APE,Cardigan sweater,cardigan
+DV-01483,APE,V-neck sweater,
+DV-01484,APE,Crew-neck sweater,
+DV-01485,APE,Cable-knit sweater,
+DV-01486,APE,Turtleneck sweater,
+DV-01487,APE,Cashmere sweater,
+DV-01488,APE,Wool sweater,
+DV-01489,APE,Cotton sweater,
+DV-01490,APE,Sweatshirt,fleece sweatshirt
+DV-01491,APE,Hooded sweatshirt,hoodie|hooded sweater
+DV-01492,APE,Zip-up sweatshirt,
+DV-01493,APE,Fleece pullover,
+DV-01494,APE,Vest,
+DV-01495,APE,Sweater vest,
+DV-01496,APE,Bolero,
+DV-01497,APE,Shrug,
+DV-01498,APE,Poncho,
+DV-01499,APE,Knit top,
+DV-01500,APE,Long cardigan,
+DV-01501,OWA,Down coat,down jacket
+DV-01502,OWA,Puffer jacket,quilted jacket
+DV-01503,OWA,Wool coat,
+DV-01504,OWA,Peacoat,pea coat
+DV-01505,OWA,Trench coat,belted raincoat
+DV-01506,OWA,Hooded winter coat,
+DV-01507,OWA,Parka,
+DV-01508,OWA,Anorak,pullover jacket
+DV-01509,OWA,Insulated parka,
+DV-01510,OWA,Quilted coat,
+DV-01511,OWA,Shearling coat,
+DV-01512,OWA,Faux-fur coat,
+DV-01513,OWA,Cape coat,
+DV-01514,OWA,Cocoon coat,
+DV-01515,OWA,Overcoat,
+DV-01516,OWA,Car coat,
+DV-01517,OWA,Toggle coat,
+DV-01518,OWA,Down vest,
+DV-01519,OWA,Winter vest,
+DV-01520,OWA,Winter coat,winter jacket|heavy coat
+DV-01521,OWB,Denim jacket,jean jacket
+DV-01522,OWB,Leather jacket,
+DV-01523,OWB,Suede jacket,
+DV-01524,OWB,Bomber jacket,bomber
+DV-01525,OWB,Blazer,suit jacket
+DV-01526,OWB,Sport coat,sports jacket
+DV-01527,OWB,Windbreaker,wind jacket
+DV-01528,OWB,Rain jacket,rain shell
+DV-01529,OWB,Utility jacket,
+DV-01530,OWB,Field jacket,
+DV-01531,OWB,Harrington jacket,
+DV-01532,OWB,Varsity jacket,
+DV-01533,OWB,Motorcycle jacket,
+DV-01534,OWB,Fleece jacket,fleece coat
+DV-01535,OWB,Soft-shell jacket,
+DV-01536,OWB,Track jacket,
+DV-01537,OWB,Puffer vest,
+DV-01538,OWB,Utility vest,
+DV-01539,OWB,Canvas jacket,
+DV-01540,OWB,Chore jacket,
+DV-01541,OWC,Poncho raincoat,rain poncho
+DV-01542,OWC,Rubber raincoat,rubber coat
+DV-01543,OWC,Packable rain jacket,
+DV-01544,OWC,Waterproof shell,rain shell jacket
+DV-01545,OWC,Duster coat,
+DV-01546,OWC,Lightweight coat,
+DV-01547,OWC,Spring jacket,
+DV-01548,OWC,Fall jacket,
+DV-01549,OWC,Knit jacket,
+DV-01550,OWC,Jersey jacket,
+DV-01551,OWC,Bolero jacket,
+DV-01552,OWC,Cape,
+DV-01553,OWC,Shrug jacket,
+DV-01554,OWC,Longline jacket,
+DV-01555,OWC,Hooded jacket,
+DV-01556,OWC,Showerproof jacket,
+DV-01557,OWC,Rain cape,
+DV-01558,OWC,Waxed-cotton jacket,
+DV-01559,OWC,Nylon shell,
+DV-01560,OWC,Folding rain poncho,
+DV-01561,OWD,Running shirt,running tee
+DV-01562,OWD,Workout tank,gym tank
+DV-01563,OWD,Athletic T-shirt,workout tee
+DV-01564,OWD,Compression shirt,
+DV-01565,OWD,Sports polo,
+DV-01566,OWD,Cycling jersey,bike jersey
+DV-01567,OWD,Yoga top,
+DV-01568,OWD,Rash guard,swim shirt
+DV-01569,OWD,Workout hoodie,
+DV-01570,OWD,Training jacket,
+DV-01571,OWD,Running shorts,
+DV-01572,OWD,Cycling shorts,
+DV-01573,OWD,Yoga pants,
+DV-01574,OWD,Compression leggings,
+DV-01575,OWD,Workout leggings,
+DV-01576,OWD,Grid fleece pullover,
+DV-01577,OWD,Warm-up pants,
+DV-01578,OWD,Sweatpants,
+DV-01579,OWD,Athletic skirt,
+DV-01580,OWD,Running tights,
+DV-01581,OWE,Hiking pants,trekking pants
+DV-01582,OWE,Convertible hiking pants,zip-off hiking pants
+DV-01583,OWE,Hiking shorts,
+DV-01584,OWE,Hiking shirt,
+DV-01585,OWE,Flannel overshirt,
+DV-01586,OWE,Fleece vest,
+DV-01587,OWE,Microfleece pullover,
+DV-01588,OWE,Base-layer shirt,thermal top
+DV-01589,OWE,Base-layer leggings,
+DV-01590,OWE,Thermal socks,
+DV-01591,OWE,Snow pants,
+DV-01592,OWE,Ski jacket,
+DV-01593,OWE,Snowboard jacket,
+DV-01594,OWE,Ski pants,
+DV-01595,OWE,Rain pants,
+DV-01596,OWE,Fishing shirt,
+DV-01597,OWE,Utility overalls,
+DV-01598,OWE,Bib overalls,
+DV-01599,OWE,Work jacket,
+DV-01600,OWE,Reflective vest,
+DV-01601,FWA,Canvas sneakers,canvas shoes
+DV-01602,FWA,Slip-on sneakers,slip-ons
+DV-01603,FWA,Low-top sneakers,low tops
+DV-01604,FWA,High-top sneakers,high tops
+DV-01605,FWA,Fashion sneakers,fashion trainers
+DV-01606,FWA,Boat shoes,
+DV-01607,FWA,Loafers,
+DV-01608,FWA,Driving shoes,
+DV-01609,FWA,Moccasins,
+DV-01610,FWA,Espadrilles,
+DV-01611,FWA,Ballet flats,flat shoes
+DV-01612,FWA,Mary Jane shoes,
+DV-01613,FWA,Clogs,
+DV-01614,FWA,Mules,
+DV-01615,FWA,Slingback shoes,
+DV-01616,FWA,T-strap shoes,
+DV-01617,FWA,Running shoes,jogging shoes|running sneakers
+DV-01618,FWA,Tennis shoes,court sneakers
+DV-01619,FWA,Walking shoes,
+DV-01620,FWA,Sneakers,trainers|athletic shoes|gym shoes
+DV-01621,FWB,Dress shoes,formal shoes
+DV-01622,FWB,Oxford shoes,Oxfords
+DV-01623,FWB,Derby shoes,
+DV-01624,FWB,Monk-strap shoes,
+DV-01625,FWB,Wingtip shoes,wing tips
+DV-01626,FWB,Pumps,
+DV-01627,FWB,Kitten-heel pumps,
+DV-01628,FWB,Platform shoes,
+DV-01629,FWB,Wedge shoes,
+DV-01630,FWB,Peep-toe shoes,
+DV-01631,FWB,Court shoes,
+DV-01632,FWB,Work flats,
+DV-01633,FWB,Nursing shoes,
+DV-01634,FWB,Office loafers,
+DV-01635,FWB,Tuxedo shoes,
+DV-01636,FWB,Dance shoes,
+DV-01637,FWB,Character shoes,
+DV-01638,FWB,Shoe boots,
+DV-01639,FWB,Leather flats,
+DV-01640,FWB,Formal sandals,
+DV-01641,FWC,Ankle boots,short boots
+DV-01642,FWC,Chelsea boots,
+DV-01643,FWC,Chukka boots,
+DV-01644,FWC,Combat boots,military boots
+DV-01645,FWC,Hiking boots,trail boots|walking boots
+DV-01646,FWC,Work boots,
+DV-01647,FWC,Steel-toe boots,
+DV-01648,FWC,Rain boots,rubber boots
+DV-01649,FWC,Snow boots,winter boots
+DV-01650,FWC,Cowboy boots,
+DV-01651,FWC,Western boots,
+DV-01652,FWC,Riding boots,
+DV-01653,FWC,Knee-high boots,
+DV-01654,FWC,Over-the-knee boots,
+DV-01655,FWC,Logger boots,
+DV-01656,FWC,Lace-up boots,
+DV-01657,FWC,Slip-on boots,
+DV-01658,FWC,Pac boots,
+DV-01659,FWC,Duck boots,
+DV-01660,FWC,Shearling boots,
+DV-01661,FWD,Flip-flops,thong sandals
+DV-01662,FWD,Pool slides,slide sandals
+DV-01663,FWD,Sport sandals,athletic sandals
+DV-01664,FWD,Hiking sandals,trail sandals
+DV-01665,FWD,Gladiator sandals,strappy gladiators
+DV-01666,FWD,Strappy sandals,
+DV-01667,FWD,Flat sandals,
+DV-01668,FWD,Heeled sandals,
+DV-01669,FWD,Platform sandals,
+DV-01670,FWD,Wedge sandals,
+DV-01671,FWD,Fisherman sandals,
+DV-01672,FWD,Toe-loop sandals,
+DV-01673,FWD,Cork sandals,
+DV-01674,FWD,House slippers,
+DV-01675,FWD,Moccasin slippers,
+DV-01676,FWD,Ballet slippers,
+DV-01677,FWD,Bedroom slippers,
+DV-01678,FWD,Fuzzy slippers,
+DV-01679,FWD,Recovery slides,
+DV-01680,FWD,Garden clogs,
+DV-01681,FWE,Baby booties,infant booties
+DV-01682,FWE,Crib shoes,
+DV-01683,FWE,Infant sneakers,
+DV-01684,FWE,Toddler sneakers,toddler shoes
+DV-01685,FWE,Kids' sneakers,children's sneakers
+DV-01686,FWE,Kids' rain boots,
+DV-01687,FWE,Kids' snow boots,
+DV-01688,FWE,Kids' hiking boots,
+DV-01689,FWE,Kids' sandals,
+DV-01690,FWE,Kids' flip-flops,
+DV-01691,FWE,Kids' dress shoes,
+DV-01692,FWE,Kids' Mary Jane shoes,
+DV-01693,FWE,Kids' ballet flats,
+DV-01694,FWE,Kids' cowboy boots,
+DV-01695,FWE,Kids' water shoes,
+DV-01696,FWE,Kids' slippers,
+DV-01697,FWE,Kids' cleats,
+DV-01698,FWE,Kids' winter boots,
+DV-01699,FWE,Kids' canvas shoes,
+DV-01700,FWE,Kids' walking shoes,
+DV-01701,ACA,Shoulder bag,shoulder purse
+DV-01702,ACA,Crossbody bag,cross-body purse
+DV-01703,ACA,Tote bag,carryall tote
+DV-01704,ACA,Satchel,satchel purse
+DV-01705,ACA,Hobo bag,hobo purse
+DV-01706,ACA,Bucket bag,bucket purse
+DV-01707,ACA,Clutch purse,
+DV-01708,ACA,Wristlet,
+DV-01709,ACA,Frame bag,
+DV-01710,ACA,Belt bag,fanny pack
+DV-01711,ACA,Sling bag,
+DV-01712,ACA,Mini bag,
+DV-01713,ACA,Evening bag,
+DV-01714,ACA,Drawstring bag,
+DV-01715,ACA,Messenger bag,
+DV-01716,ACA,Saddle bag,
+DV-01717,ACA,Top-handle bag,
+DV-01718,ACA,Convertible handbag,
+DV-01719,ACA,Chain-handle bag,
+DV-01720,ACA,Phone bag,
+DV-01721,ACB,School backpack,book bag
+DV-01722,ACB,Gym bag,sports bag
+DV-01723,ACB,Hiking backpack,trail backpack
+DV-01724,ACB,Laptop backpack,computer backpack
+DV-01725,ACB,Travel backpack,carry-on backpack
+DV-01726,ACB,Drawstring backpack,
+DV-01727,ACB,Diaper backpack,
+DV-01728,ACB,Camera backpack,
+DV-01729,ACB,Backpack,day bag
+DV-01730,ACB,Rolling backpack,
+DV-01731,ACB,Carry-on suitcase,
+DV-01732,ACB,Checked suitcase,
+DV-01733,ACB,Spinner suitcase,
+DV-01734,ACB,Luggage organizer,suitcase organizer
+DV-01735,ACB,Duffel bag,duffle bag
+DV-01736,ACB,Weekender bag,
+DV-01737,ACB,Toiletry bag,
+DV-01738,ACB,Packing cube,
+DV-01739,ACB,Luggage trunk,
+DV-01740,ACB,Train case,
+DV-01741,ACC,Baseball cap,
+DV-01742,ACC,Beanie,
+DV-01743,ACC,Knit cap,
+DV-01744,ACC,Sun hat,sunhat
+DV-01745,ACC,Bucket hat,
+DV-01746,ACC,Fedora,
+DV-01747,ACC,Panama hat,
+DV-01748,ACC,Cowboy hat,
+DV-01749,ACC,Cloche hat,
+DV-01750,ACC,Beret,
+DV-01751,ACC,Visor,
+DV-01752,ACC,Fascinator,
+DV-01753,ACC,Felt hat,
+DV-01754,ACC,Straw hat,
+DV-01755,ACC,Headband,
+DV-01756,ACC,Hair scarf,
+DV-01757,ACC,Scrunchie,
+DV-01758,ACC,Hair barrette,
+DV-01759,ACC,Hair clip,
+DV-01760,ACC,Hair bow,
+DV-01761,ACD,Necklace,
+DV-01762,ACD,Pendant necklace,pendant
+DV-01763,ACD,Chain necklace,neck chain
+DV-01764,ACD,Choker necklace,
+DV-01765,ACD,Charm necklace,
+DV-01766,ACD,Beaded necklace,
+DV-01767,ACD,Statement necklace,
+DV-01768,ACD,Brooch,
+DV-01769,ACD,Pin brooch,
+DV-01770,ACD,Bracelet,wrist bracelet
+DV-01771,ACD,Bangle,
+DV-01772,ACD,Charm bracelet,
+DV-01773,ACD,Cuff bracelet,
+DV-01774,ACD,Anklet,
+DV-01775,ACD,Ring,
+DV-01776,ACD,Cocktail ring,
+DV-01777,ACD,Signet ring,
+DV-01778,ACD,Stud earrings,
+DV-01779,ACD,Hoop earrings,
+DV-01780,ACD,Drop earrings,
+DV-01781,ACE,Leather belt,
+DV-01782,ACE,Canvas belt,
+DV-01783,ACE,Braided belt,
+DV-01784,ACE,Stretch belt,
+DV-01785,ACE,Western belt,
+DV-01786,ACE,Chain belt,
+DV-01787,ACE,Silk scarf,
+DV-01788,ACE,Wool scarf,
+DV-01789,ACE,Infinity scarf,
+DV-01790,ACE,Bandana,
+DV-01791,ACE,Neck gaiter,
+DV-01792,ACE,Shawl,
+DV-01793,ACE,Pashmina shawl,
+DV-01794,ACE,Mittens,
+DV-01795,ACE,Leather gloves,
+DV-01796,ACE,Knit gloves,
+DV-01797,ACE,Touchscreen gloves,
+DV-01798,ACE,Opera gloves,
+DV-01799,ACE,Arm warmers,
+DV-01800,ACE,Suspenders,
+DV-01801,CHA,Baby bodysuit,onesie|infant bodysuit
+DV-01802,CHA,Baby romper,infant romper
+DV-01803,CHA,Baby gown,infant gown
+DV-01804,CHA,Baby footed sleeper,footie pajamas
+DV-01805,CHA,Baby pajamas,
+DV-01806,CHA,Baby T-shirt,
+DV-01807,CHA,Baby leggings,
+DV-01808,CHA,Baby pants,
+DV-01809,CHA,Baby jeans,
+DV-01810,CHA,Baby dress,
+DV-01811,CHA,Baby cardigan,
+DV-01812,CHA,Baby sweater,
+DV-01813,CHA,Baby vest,
+DV-01814,CHA,Baby bloomers,
+DV-01815,CHA,Baby overalls,
+DV-01816,CHA,Baby sun suit,
+DV-01817,CHA,Baby swimsuit,
+DV-01818,CHA,Baby bib,
+DV-01819,CHA,Baby socks,
+DV-01820,CHA,Baby tights,
+DV-01821,CHB,Kids' T-shirt,child tee|youth t-shirt
+DV-01822,CHB,Kids' polo shirt,
+DV-01823,CHB,Kids' button-down shirt,
+DV-01824,CHB,Kids' blouse,
+DV-01825,CHB,Kids' sweatshirt,kids' crewneck
+DV-01826,CHB,Kids' hoodie,
+DV-01827,CHB,Kids' sweater,
+DV-01828,CHB,Kids' jeans,children's jeans
+DV-01829,CHB,Kids' pants,
+DV-01830,CHB,Kids' leggings,
+DV-01831,CHB,Kids' shorts,
+DV-01832,CHB,Kids' skirt,
+DV-01833,CHB,Kids' dress,
+DV-01834,CHB,Kids' pajamas,
+DV-01835,CHB,Kids' robe,
+DV-01836,CHB,Kids' swimsuit,
+DV-01837,CHB,Kids' snow pants,
+DV-01838,CHB,Kids' raincoat,
+DV-01839,CHB,Kids' overalls,
+DV-01840,CHB,Kids' costume clothing,
+DV-01841,CHC,Diaper bag,baby bag
+DV-01842,CHC,Stroller organizer,
+DV-01843,CHC,Baby stroller,stroller|baby carriage|pushchair
+DV-01844,CHC,Jogging stroller,
+DV-01845,CHC,Umbrella stroller,
+DV-01846,CHC,Baby carrier,infant carrier
+DV-01847,CHC,Soft baby wrap,
+DV-01848,CHC,Baby sling,
+DV-01849,CHC,Portable high chair,travel highchair
+DV-01850,CHC,Changing mat cover,
+DV-01851,CHC,Portable changing pad,
+DV-01852,CHC,Diaper pail,
+DV-01853,CHC,Baby bath tub,infant bathtub
+DV-01854,CHC,Potty chair,
+DV-01855,CHC,Baby monitor,
+DV-01856,CHC,Swaddle blanket,
+DV-01857,CHC,Receiving blanket,
+DV-01858,CHC,Crib sheet,
+DV-01859,CHC,Changing pad cover,
+DV-01860,CHC,Nursing pillow,
+DV-01861,CHD,Baby bottle,feeding bottle
+DV-01862,CHD,Glass baby bottle,
+DV-01863,CHD,Bottle warmer,
+DV-01864,CHD,Bottle sterilizer,
+DV-01865,CHD,Bottle drying rack,
+DV-01866,CHD,Bottle brush,
+DV-01867,CHD,Sippy cup,spillproof cup
+DV-01868,CHD,Straw cup,
+DV-01869,CHD,Training cup,
+DV-01870,CHD,Snack cup,
+DV-01871,CHD,Baby bowl,
+DV-01872,CHD,Baby plate,
+DV-01873,CHD,Baby spoon,
+DV-01874,CHD,Baby fork,
+DV-01875,CHD,Silicone bib,
+DV-01876,CHD,Nursing cover,
+DV-01877,CHD,Nursing shawl,
+DV-01878,CHD,Insulated bottle bag,
+DV-01879,CHD,Milk storage bag,
+DV-01880,CHD,Formula dispenser,
+DV-01881,CHE,Baby sun hat,
+DV-01882,CHE,Kids' winter hat,
+DV-01883,CHE,Kids' gloves,
+DV-01884,CHE,Kids' mittens,
+DV-01885,CHE,Kids' scarf,
+DV-01886,CHE,Kids' backpack,
+DV-01887,CHE,Kids' lunch bag,
+DV-01888,CHE,Kids' rolling bag,
+DV-01889,CHE,Kids' sleeping bag,
+DV-01890,CHE,Kids' rain poncho,
+DV-01891,CHE,Kids' umbrella,
+DV-01892,CHE,Toddler rain boots,
+DV-01893,CHE,Kids' apron,
+DV-01894,CHE,Kids' bathrobe,
+DV-01895,CHE,Kids' towel,
+DV-01896,CHE,Kids' beach cover-up,
+DV-01897,CHE,Kids' goggles,
+DV-01898,CHE,Kids' bike basket,
+DV-01899,CHE,Kids' knee pads,
+DV-01900,CHE,Kids' elbow pads,
+DV-01901,TYA,Chess set,chess game
+DV-01902,TYA,Checkers set,draughts
+DV-01903,TYA,Backgammon set,
+DV-01904,TYA,Domino set,dominoes
+DV-01905,TYA,Word tile game,scrabble-style word game
+DV-01906,TYA,Crossword board game,
+DV-01907,TYA,Trivia board game,
+DV-01908,TYA,Strategy board game,
+DV-01909,TYA,Cooperative board game,
+DV-01910,TYA,Party board game,
+DV-01911,TYA,Dice game,
+DV-01912,TYA,Card-based board game,
+DV-01913,TYA,Tile-laying game,
+DV-01914,TYA,Deck-building game,
+DV-01915,TYA,Mystery board game,
+DV-01916,TYA,Race board game,
+DV-01917,TYA,Board game,tabletop game
+DV-01918,TYA,Travel board game,
+DV-01919,TYA,Educational board game,
+DV-01920,TYA,Wooden board game,
+DV-01921,TYB,Jigsaw puzzle,picture puzzle|puzzle
+DV-01922,TYB,Wooden jigsaw puzzle,
+DV-01923,TYB,Floor puzzle,
+DV-01924,TYB,Number puzzle,
+DV-01925,TYB,Alphabet puzzle,
+DV-01926,TYB,Animal puzzle,
+DV-01927,TYB,Three-dimensional puzzle,
+DV-01928,TYB,Logic puzzle,
+DV-01929,TYB,Sliding puzzle,
+DV-01930,TYB,Peg puzzle,
+DV-01931,TYB,Pattern puzzle,
+DV-01932,TYB,Tangram puzzle,
+DV-01933,TYB,Word-search puzzle,
+DV-01934,TYB,Crossword puzzle book,
+DV-01935,TYB,Sudoku puzzle book,
+DV-01936,TYB,Maze puzzle,
+DV-01937,TYB,Brain teaser puzzle,
+DV-01938,TYB,Puzzle cube,
+DV-01939,TYB,Puzzle box,
+DV-01940,TYB,Matching puzzle,
+DV-01941,TYC,Doll,toy doll
+DV-01942,TYC,Fashion doll,
+DV-01943,TYC,Baby doll,
+DV-01944,TYC,Dollhouse,doll house
+DV-01945,TYC,Dollhouse furniture,
+DV-01946,TYC,Action figure,
+DV-01947,TYC,Stuffed animal,plush toy|teddy bear
+DV-01948,TYC,Puppet,
+DV-01949,TYC,Hand puppet,
+DV-01950,TYC,Play kitchen,
+DV-01951,TYC,Toy food,
+DV-01952,TYC,Toy cash register,
+DV-01953,TYC,Toy doctor kit,
+DV-01954,TYC,Dress-up costume,
+DV-01955,TYC,Toy tool set,
+DV-01956,TYC,Building blocks,
+DV-01957,TYC,Wooden blocks,
+DV-01958,TYC,Magnetic tiles,
+DV-01959,TYC,Play dough,modeling dough
+DV-01960,TYC,Children's art table,kids craft table
+DV-01961,TYD,Tricycle,
+DV-01962,TYD,Ride-on toy,
+DV-01963,TYD,Push toy,
+DV-01964,TYD,Balance bike,
+DV-01965,TYD,Wagon,
+DV-01966,TYD,Kiddie pool,
+DV-01967,TYD,Sandbox bucket,
+DV-01968,TYD,Beach pail,
+DV-01969,TYD,Bubble wand,
+DV-01970,TYD,Sidewalk chalk,
+DV-01971,TYD,Kick scooter,scooter
+DV-01972,TYD,Hula hoop,
+DV-01973,TYD,Kite,
+DV-01974,TYD,Foam flying ring,toss ring
+DV-01975,TYD,Foam glider,
+DV-01976,TYD,Toy bowling set,
+DV-01977,TYD,Ring toss game,
+DV-01978,TYD,Toy dump truck,sandbox truck
+DV-01979,TYD,Marble run,
+DV-01980,TYD,Play tent,
+DV-01981,TYE,Wooden shape sorter,
+DV-01982,TYE,Plastic shape sorter,
+DV-01983,TYE,Stacking rings,
+DV-01984,TYE,Nesting cups,
+DV-01985,TYE,Lacing cards,
+DV-01986,TYE,Counting bears,
+DV-01987,TYE,Peg board,
+DV-01988,TYE,Abacus,
+DV-01989,TYE,Color tiles,counting tiles
+DV-01990,TYE,Magnet letters,
+DV-01991,TYE,Magnet numbers,
+DV-01992,TYE,Picture word cards,illustrated word cards
+DV-01993,TYE,Picture cards,
+DV-01994,TYE,Storybook set,
+DV-01995,TYE,Activity cube,
+DV-01996,TYE,Busy board,
+DV-01997,TYE,Toy telephone,
+DV-01998,TYE,Musical instrument toy,
+DV-01999,TYE,Wooden train set,
+DV-02000,TYE,Toy vehicle set,
+DV-02001,OWB,Suit,two-piece suit|business suit
+DV-02002,ACE,Necktie,tie|neck tie
+DV-02003,OWD,Swimsuit,bathing suit|swimwear
+DV-02004,FUC,Mattress,
+DV-02005,TXA,Bed pillow,pillow
+DV-02006,ACD,Wristwatch,watch|wrist watch
+DV-02007,CRE,Piano,acoustic piano
+DV-02008,DTD,Pepper mill,pepper grinder
+DV-02009,DTD,Salt cellar,salt pot
+DV-02010,ELB,Zoom lens,
+DV-02011,ELA,Inkjet printer,ink jet printer
