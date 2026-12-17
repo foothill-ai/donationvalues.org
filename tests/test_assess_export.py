@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.assess_export import assess, DEMO, HEADER
+from scripts.assess_export import assess, inspect_header, DEMO, HEADER
 
 
 def sale(index, seller="a", **changes):
@@ -23,6 +23,22 @@ def screen(rows):
 
 
 class TestAssessment(unittest.TestCase):
+    def test_header_only_no_contents_or_unknown_names(self):
+        stream = StringIO("SKU,Item Name (At Checkout),Sold Price,Quantity Sold,Invoice #,Sold Date,private\n"
+                          "this line must stay unread\n")
+        result = inspect_header(stream)
+        self.assertEqual(stream.readline(), "this line must stay unread\n")
+        self.assertNotIn("private", json.dumps(result))
+        self.assertEqual(result["possible_fields"], ["checkout", "sold_on", "quantity"])
+        self.assertIn("amount_known", result["unrecognized_or_missing"])
+        self.assertIn("condition", result["unrecognized_or_missing"])
+        self.assertTrue(result["inventory_join_candidate"] and result["price_to_reconcile"])
+
+    def test_header_only_rejects_ambiguous_names(self):
+        for header in ("", "SKU,sku", "sold_on,Sold On", "SKU,"):
+            with self.assertRaises(ValueError):
+                inspect_header(StringIO(header))
+
     def test_one_operator_field_census(self):
         result = assess(StringIO(DEMO), date(2026, 6, 30))
         self.assertEqual(result["both"], {"rows": 5, "percent": 83.3})

@@ -16,6 +16,20 @@ def sample(*rows):
 
 
 class MarketContext(unittest.TestCase):
+    @patch.object(m, "model_review")
+    def test_family_leads_never_attach_prices(self, model):
+        model.side_effect = lambda *_: {"decisions": {"1": "1"}}
+        report = m.lookup(sample(ROW), AS_OF, ["Example model A"], True, family_leads=True)
+        result = report["findings"][0]
+        self.assertEqual(result["lead"]["item_id"], "example")
+        self.assertEqual(result["status"], "family_lead_only")
+        self.assertIsNone(result["unit_fmv_cents"])
+        self.assertIsNone(result["summary"])
+        self.assertNotIn("28.10", json.dumps(report))
+        self.assertTrue(model.call_args.args[1].startswith(m.LEAD_PROMPT))
+        with self.assertRaises(ValueError):
+            m.lookup(sample(ROW), AS_OF, ["example"], False, family_leads=True)
+
     def test_uses_one_final_month_and_never_estimates(self):
         future = ROW.replace("2026-11", "2026-12")
         old = ROW.replace("2026-11", "2026-09")
