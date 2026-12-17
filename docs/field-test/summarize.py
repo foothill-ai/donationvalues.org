@@ -14,6 +14,7 @@ def read(*names):
                 key = row["id"]
                 if key in rows or None in row or None in row.values():
                     raise ValueError(f"Invalid or duplicate case {key}")
+                row["log"] = name
                 rows[key] = row
     return rows
 
@@ -32,6 +33,12 @@ def main():
             raise ValueError(f"Check evidence for case {case}")
     print("Cases:", len(web))
     print("Unique queries:", len({r[q] for r in web.values() for q in ("query1", "query2")}))
+    for name in ("clothing", "coats-shoes", "local", "appliances"):
+        group = [r for r in web.values() if r["log"] == name]
+        print(name, "cases", len(group),
+              "leads", sum(r["sold_amount_lead"] == "yes" for r in group),
+              "verified", sum(int(r["verified_sales"]) > 0 for r in group),
+              "passed", sum(r["seller_screen"] == "yes" for r in group))
     for label, test in (
         ("Sold amount leads", lambda r: r["sold_amount_lead"] == "yes"),
         ("One or more verified sales", lambda r: int(r["verified_sales"]) >= 1),

@@ -14,7 +14,7 @@ We reviewed public publisher pages, methods and license notices. The test calls 
 
 ## What the open research measures
 
-These publishers offer their own data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve the publisher credit, source link, edition, license and any changes. Check underlying rights separately. Different publishers can observe the same marketplace sale.
+Each publisher identifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) on its data page. See the reuse notices for [Mustgo](https://getmustgo.com/data), [SneakerPulse](https://www.sneakers-pulse.com/free-data), [Nuva Supply](https://nuvasupply.com/data/) and [usefulHQ](https://github.com/ryzendigo/usefulhq-used-price-index/blob/main/LICENSE). Preserve the publisher credit, source link, edition, license and any changes. Check underlying rights separately. Different publishers can observe the same marketplace sale.
 
 | Research | Relevance to the cases |
 | --- | --- |

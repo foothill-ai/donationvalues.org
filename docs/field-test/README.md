@@ -18,7 +18,7 @@ AI agents ran two public searches per item and inspected promising results withi
 | [Toasters and pressure cookers](appliances.csv) | 6 | 1 | 0 | 0 |
 | **Total** | **30** | **2** | **0** | **0** |
 
-The logs retain the queries, one public lead per case and a short assessment. Marketplace pages can change or disappear. A **sold amount lead** means we saw a plausible item marked sold in the window with a visible item amount separated from shipping and no obvious unresolved offer. It does not prove settlement. A **verified sale** also requires a defensible match on item, unit, market, date and condition, evidence of the actual price after discounts and a check for returns and duplicates. Public redistribution permission is a separate question. We did not obtain it for individual listings, and we publish no transaction amounts.
+The logs retain the queries, a public source and a short assessment for each case. For individual local classified ads we now link only to the platform. We did not preserve listing snapshots or independently verify the agent observations. Marketplace pages can change or disappear. A **sold amount lead** means we saw a plausible item marked sold in the window with a visible item amount separated from shipping and no obvious unresolved offer. It does not prove settlement. A **verified sale** also requires a defensible match on item, unit, market, date and condition, evidence of the actual price after discounts and a check for returns and duplicates. Public redistribution permission is a separate question. We did not obtain it for individual listings, and we publish no transaction amounts.
 
 - [Case 06](https://www.ebay.com/itm/397450923696) matched the jeans model and size. The garment was graded excellent, above the target condition. We could not verify adjustments or returns.
 - [Case 28](https://www.ebay.com/itm/327427408158) showed a discounted six-quart pressure cooker. We could not confirm the inner pot or reversal history.
@@ -33,9 +33,9 @@ Separately, we gave Sonnet 5.5 and Fable 5.2 the same 30 descriptions and 286 el
 | Instruction | Agreed on a label | Disagreed | Both declined | Reported model cost |
 | --- | ---: | ---: | ---: | ---: |
 | Require the named model when given | 2 | 5 | 23 | $0.201 |
-| Allow the same brand and broader product family | 7 | 0 | 23 | $0.186 |
+| Allow the same brand and broader product family (exploratory, after seeing results) | 7 | 0 | 23 | $0.186 |
 
-The second pass was exploratory. It used the same items after we saw the strict results. There was one run per model per instruction. The price of the successful model requests excludes web search, labor and the separate PR review.
+In all five strict disagreements (03, 06, 07, 10 and 11), Sonnet declined and Fable returned a broader family despite the instruction to require the named model. We then relaxed that rule and reused the same cases. Seven agreements measure search leads only. They cannot establish accuracy on new cases. There was one run per model per instruction. The price of the successful model requests excludes web search, labor and the separate PR review.
 
 The wider search picked up five generic families, including Levi’s jeans for a specific 505. All seven leads were clothing or shoes. The new `--family-leads` option returns a label and check date without any price. Agreement on a name cannot tell us the price of that particular item. Both models share a provider. We have no independent human comparison, held-out accuracy result or validated FMV from this test.
 

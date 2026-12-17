@@ -25,7 +25,11 @@ We [fixed a follow-up test](https://github.com/foothill-ai/donationvalues.org/co
 | Fable 5.2 | 6 | 0 | 0 |
 | Both agreed | 6 | 0 | 0 |
 
-Two pairs of rows became identical after clipping. Trimming trailing spaces makes four more pairs identical. The models saw all rows in a batch, so they could use repeated patterns. They could not recover a missing fact from the individual description.
+The intact lamp (`p07`) and cracked lamp (`p11`) had identical text after clipping. So did the intact shirt (`p08`) and torn shirt (`p09`). **Any rule that gives identical text the same decision must make at least two errors in 24 rows**, one per pair. Sonnet accepted all four, including both damaged items. Fable declined all four, missing both intact items.
+
+Excluding those two pairs leaves 20 rows. Both models accepted all six intact items and rejected all eight with the defect first. Of the six with the defect last, Fable rejected all six. Sonnet accepted four more damaged items (`p13`, `p18`, `p22` and `p23`). That gives Sonnet 16 correct decisions out of 20 and Fable 20 out of 20.
+
+Trimming trailing spaces makes four more pairs identical. The models saw all rows in a batch, so they could use repeated patterns. They could not recover a missing fact from the individual description.
 
 Withholding every name at the field limit also left six valid items and no damaged ones. All 16 damaged rows reached that limit by construction. Trimming spaces before the length check would let seven damaged rows through that check, including four whose defects were hidden. Preserve field lengths and record defects separately. Test this on real exports before relying on it.
 

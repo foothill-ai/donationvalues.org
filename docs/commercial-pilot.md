@@ -2,7 +2,7 @@
 
 December 17, 2026 · U.S. online resale · Separate follow-up to the [30-item field test](field-test/protocol.md)
 
-**The API found plausible listings, but none qualified as a verified comparison.** Eight of 18 reported sales fell within our donation window. No item had more than four in that window, below our five-sale minimum. The response also lacked evidence of independent sellers, completed checkouts and subsequent refunds. More rows alone cannot fill those gaps.
+**None of the 18 listings in the API preview qualified as a verified comparison.** Eight had sale dates within our donation window. The preview showed at most four per item in that window, below our five-sale minimum. The response also lacked evidence of independent sellers, completed checkouts and subsequent refunds. More rows alone cannot fill those gaps.
 
 ## What we tested
 
@@ -15,13 +15,15 @@ We ran three distinct searches against the public, no-account [SoldComps.io MCP 
 | 28 · `Instant Pot Duo 6 quart` | 6 | 6 | Dec 14–16 | 4 | 2 |
 | **Total** | **22** | **18** | | **8** | **10** |
 
-[Sold data by SoldComps.io](https://www.soldcomps.io). Counts reflect what the service returned on the test date. They describe this sample only. We processed the responses in memory and kept no listing text, amounts or seller records.
+[Sold data by SoldComps.io](https://www.soldcomps.io). These counts describe the limited preview on December 17. They cannot tell us how many sales the provider covers over the full donation window. We processed responses in memory and saved no snapshots. Readers can run a new search but cannot independently replay the original count from the published record.
+
+The project’s MIT and CC BY 4.0 licenses exclude third-party results reported here. Keep the credit above and follow the [provider’s terms](https://www.soldcomps.io/terms).
 
 **Why ten sales fell outside the window.** The provider searched back 90 days from December 17. The gift was December 15. The first ten characters of each `sold_at` field were compared as calendar dates against the inclusive cutoff dates. No row fell before September 17. All ten excluded by date fell after December 15. The search could also miss sales at the start of our window.
 
 We repeated the jeans query and strictly parsed all 11 ISO dates. Three sales were dated December 15, four December 16 and four December 17. All parsed successfully. The other seven rows had dates, but the original comparison did not check for malformed dates separately. We repeated the toaster query to check its date. Each query contributes only once to the table.
 
-To repeat, call `get_sold_comps` at `https://www.soldcomps.io/mcp` with each `query`, `site=us` and `condition=used`. Record `count`, `counted` and `excluded`. Parse each `recent_sales[].sold_at`, flag invalid dates separately and compare the rest to the gift window. The free service permits five lookups per day and twenty per month per IP. It shows up to 20 recent counted listings per query. [Access and limits](https://www.soldcomps.io/mcp-server)
+To run a new search, call `get_sold_comps` at `https://www.soldcomps.io/mcp` with each `query`, `site=us` and `condition=used`. Record `count`, `counted` and `excluded`. Parse each `recent_sales[].sold_at`, flag invalid dates separately and compare the rest to the gift window. The free service permits five lookups per day and twenty per month per IP. It shows up to 20 recent counted listings per query. [Access and limits](https://www.soldcomps.io/mcp-server)
 
 ## Where the evidence stops
 
