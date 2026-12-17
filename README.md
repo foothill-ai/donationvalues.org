@@ -1,12 +1,16 @@
 # DonationValues.org
 
-[Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
+[Item catalog](public/catalog.html) · [Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
 
 **What was your winter coat worth the day you donated it?** Your receipt might say “one bag of clothing.” A price list might give you a wide range for coats. How do you choose a figure you can explain on your tax return?
 
 U.S. taxpayers need a simple, trustworthy way to value donated clothing, furniture, appliances and other household goods. [DonationValues.org](https://donationvalues.org/) is an open-source project building a free fair market value guide. We want you to be able to check what buyers paid for comparable items, when and where they sold, and why those sales fit your donation.
 
-**The checklist and worksheet are live. No guide prices are available yet.** Use the [private worksheet](https://donationvalues.org/worksheet.html) to keep a purchase record, compare sales you found and explain your chosen value. You can print the record even if you have only one receipt. The site doesn’t save your entries or send them to an AI service.
+**The 2026 item catalog covers 2,000 kinds of donations in 20 categories. Guide prices are still in development.** Find a name for your item, see which details affect a comparison and check for wear. The catalog can start a worksheet with the item name filled in. You decide what value to record.
+
+[Download CSV](public/data/2026.1/catalog.csv) · [Download JSON](public/data/2026.1/catalog.json) · [Edition notes and data format](docs/catalog.md)
+
+Use the [private worksheet](https://donationvalues.org/worksheet.html) to keep a purchase record, compare sales you found and explain your chosen value. You can print the record even if you have only one receipt. The site doesn’t save your entries or send them to an AI service.
 
 Our goal is to have AI do the routine research for each donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and tested our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We have no release date for 2026 values.
 
@@ -43,11 +47,12 @@ Our first pilot covers T-shirts, jeans, winter coats, shoes, table lamps, dining
 From the repository root, run the offline demo and tests with Python 3.10 or later.
 
 ```sh
+python3 scripts/build_catalog.py --check
 python3 scripts/research.py --demo
 python3 -m unittest discover -s tests -v
 ```
 
-We plan to publish versioned JSON and CSV files by tax year for the website, DeductIt and other tools. Each release should preserve the evidence available for a particular donation date. A correction would get a new version so a donor can still explain an earlier estimate. [Pilot instructions](docs/research-pilot.md) · [Coverage and cost estimates](docs/guide-coverage-and-cost.md)
+The [catalog manifest](public/data/catalog.json) identifies the current edition and its file checksums. The website, DeductIt and other tools can use the same data. Amounts in this edition are empty. Each release should preserve the evidence available for a particular donation date. A correction would get a new version so a donor can still explain an earlier estimate. [Pilot instructions](docs/research-pilot.md) · [Coverage and cost estimates](docs/guide-coverage-and-cost.md)
 
 ## Licensing and attribution
 

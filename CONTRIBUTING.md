@@ -34,3 +34,7 @@ You keep your rights to your contributions. By submitting original work for incl
 Disclose any relevant commercial interest when proposing a source or rule. See [project governance](GOVERNANCE.md) for how maintainers handle decisions, equal access and corrections.
 
 Maintainers check the terms for collection, automated analysis, retention, attribution and downstream reuse, including extraction, adaptation and commercial redistribution. Keep private permission evidence outside Git. A public permission summary should cover the source, edition, authorized uses, attribution and any limits. [Dataset license notice](LICENSE-DATA)
+
+## Suggest a catalog item
+
+Search for the common name and alternate spellings first. For a missing item, suggest the name, useful search terms and details that distinguish it from similar goods. For a correction, include the catalog ID and edition. Keep donor information and third-party price tables out of issues. [Catalog files and validation](docs/catalog.md)

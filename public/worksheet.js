@@ -111,3 +111,33 @@ window.addEventListener('afterprint', () => {
   for (const copy of form.querySelectorAll('.print-value')) copy.remove();
 });
 addSale(false);
+
+// Only look up a fixed catalog file. Never send the fragment or any form field.
+async function useCatalogItem() {
+  const id = location.hash.slice(1);
+  if (!/^DV-[0-9]{5}$/.test(id)) return;
+  const item = document.querySelector('#item');
+  const note = document.querySelector('#item-note');
+  let changed = false;
+  form.addEventListener('input', () => { changed = true; }, {once: true});
+  form.addEventListener('reset', () => {
+    changed = true;
+    note.hidden = true;
+    note.textContent = '';
+    history.replaceState(null, '', location.pathname);
+  }, {once: true});
+  try {
+    const {items, prompts} = await import('./data/2026.1/worksheet-items.js');
+    if (changed || item.value) return;
+    if (!items[id]) throw Error('Unknown ID');
+    const [name, group] = items[id];
+    item.value = name;
+    note.textContent = prompts[group];
+    item.addEventListener('input', () => { note.hidden = true; }, {once: true});
+  } catch {
+    if (changed) return;
+    note.textContent = 'Enter your item below. The catalog entry could not be loaded.';
+  }
+  note.hidden = false;
+}
+useCatalogItem();

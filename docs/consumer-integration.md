@@ -2,6 +2,10 @@
 
 This non-normative design note describes one possible integration for DeductIt and other donor tools. It describes neither a live feature nor a required file format. The [public valuation method](donation-date-fmv.md#instructions-for-a-research-agent) defines the evidence rules. Under [equal access](../GOVERNANCE.md#equal-access), every app would use the same public releases and corrections at the same time.
 
+## Import the 2026 catalog separately
+
+The [2026.1 item catalog](catalog.md) supplies search terms and condition prompts. DeductIt’s 2025 importer expects two integer prices. Use a separate catalog reader keyed by edition and item ID, with optional valuation fields. Offer manual entry for unpriced items. Save a donor's own amount separately and preserve the original 2025 records. The catalog contains no conversion table for prior items.
+
 ## Capture a gift
 
 Use the [donation-time questions](donation-date-fmv.md#what-to-record-at-donation-time) while the donor still has the goods. Offer dated photos and ask the donor to confirm any AI observations. Include gifts outside the app. Recheck delivery and annual totals after edits, imports and before filing. Mark incomplete totals as provisional.

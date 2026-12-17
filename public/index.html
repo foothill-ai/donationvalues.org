@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DonationValues.org | Donor checklist and valuation research</title>
-  <meta name="description" content="Print a checklist for donated clothing and household goods. See how we’re testing AI to compare resale prices and build a free U.S. donation value guide.">
+  <title>DonationValues.org | Item catalog and donation worksheet</title>
+  <meta name="description" content="Search 2,000 donation items and print a worksheet for your records. See how we’re testing AI to compare resale prices and build a free U.S. donation value guide.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -16,10 +17,10 @@
       <a class="brand" href="#top"><img src="assets/mark.svg" width="35" height="35" alt="">DonationValues<span>.org</span></a>
       <button class="menu" hidden aria-expanded="false" aria-controls="navigation">Menu <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
       <nav id="navigation" aria-label="Main">
+        <a href="catalog.html">Item catalog</a>
         <a href="#method">Our method</a>
         <a href="#checklist">Donor checklist</a>
         <a href="#sources">Data sources</a>
-        <a href="#contribute">Contribute</a>
         <a class="github" href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/README.md">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.2-1.19 3.2-1.19.62 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.1 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
           GitHub <span aria-hidden="true">↗</span>
@@ -32,16 +33,16 @@
       <img class="still" src="assets/donation-box.webp" width="1536" height="1024" fetchpriority="high" alt="A donation box filled with folded clothes and books, with a mug beside it.">
       <div class="wrap">
         <div class="copy">
-          <p class="status">Research pilot · No prices yet</p>
+          <p class="status">2,000 items · No prices yet</p>
           <h1 id="intro">What’s your<br>donation <em>worth?</em></h1>
-          <p class="lead">A receipt for “one bag of clothing” leaves you to figure out what the coat inside was worth. We’re building a free guide to help U.S. taxpayers value donated clothing and household goods using actual resale prices.</p>
+          <p class="lead">A receipt for “one bag of clothing” leaves you to figure out what the coat inside was worth. Find your item, see what details matter and keep a record of the sales you compare.</p>
           <p class="today">Already donated? <a href="worksheet.html">Record your evidence</a> and print a copy for your tax records.</p>
           <div class="actions">
-            <a class="button" href="#checklist">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="m9 14 2 2 4-5"/></svg>
-              Donor checklist
+            <a class="button" href="catalog.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              Find an item
             </a>
-            <a class="tour" href="#method">Our method <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+            <a class="tour" href="#checklist">Donor checklist <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
           </div>
         </div>
       </div>
