@@ -43,3 +43,19 @@ These are proposed decisions for this small study. They are separate from IRS re
 | More than 2 of the first 100 consecutive matches accepted by both models are wrong on independent review | Fix classification or matching before relying on agreement. If there are fewer than 100, report the smaller sample and keep testing. |
 
 Compare the current rule that withholds an estimate after any disagreement with a second run that excludes disputed candidates. Measure coverage and error on real held-out sales before changing the rule. Compare with a simple local category median computed from earlier sales. Report whether the AI method improves on that baseline, including the direction of errors and the share of goods that never sold. These tests can reveal problems. A pass alone cannot establish nationwide accuracy.
+
+## How many catalog items have matching names?
+
+December 17, 2026 · [Item catalog 2026.2](catalog.md) · [Mustgo’s used resale price data](https://getmustgo.com/data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filtered the same file described above and counted label matches. This follow-up used no model calls.
+
+**24 of 2,011 catalog entries (1.2%) shared a primary name with at least one summary outside Mustgo’s children’s section.** These are places to start a search. None of these summaries verifies a specific donation value.
+
+We compared the publisher's item field with catalog names and aliases, ignoring case, punctuation, spacing and accents. We counted summaries, which may include multiple brands per item. We did not count individual sales. Of 286 summaries that passed the date and quality checks above, 196 had no matching label. The other 90 touched 28 catalog entries.
+
+- One matching row was in the children’s section. We set it aside because “leggings” alone cannot establish an age group.
+- Another 27 matched only alternate search terms. For example, “sweater” could refer to a cardigan as well as a pullover.
+- The remaining 62 matched primary names. Jeans led with 19 summaries, followed by leggings with ten and T-shirts with five.
+
+The report flag `publication_allowed: false` bars using these matches as published guide values. The aggregate research counts can be shared with attribution. This test measures vocabulary overlap only. It ignores brand, model, size, condition and location. It can miss specific names or count unrelated goods with the same label. Recheck the section names when the publisher changes the file. Start with jeans for a subsequent comparison against independently verified checkout records.
+
+Run `python3 scripts/catalog_coverage.py --as-of 2026-12-15 --fetch` or replace `--fetch` with `--csv /path/to/file.csv`. Compare the returned file hash with the December snapshot above. A different file or catalog edition can change the counts.
