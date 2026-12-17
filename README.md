@@ -1,41 +1,59 @@
 # DonationValues.org
 
-A free, community-maintained dataset of reference fair market value ranges for donated clothing and household goods, for donors, nonprofits, and tax preparers.
+[Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
 
-Our goal is to help people value donations accurately and encourage more giving. We plan to publish a free website at [donationvalues.org](https://donationvalues.org) and free mobile apps that use the same dataset.
+**What was your winter coat worth the day you donated it?** Your receipt might say “one bag of clothing.” A price list might give you a wide range for coats. How do you choose a figure you can explain on your tax return?
 
-## Status
+U.S. taxpayers need a simple, trustworthy way to value donated clothing, furniture, appliances and other household goods. [DonationValues.org](https://donationvalues.org/) is an open-source project building a free fair market value guide. We want you to be able to check what buyers paid for comparable items, when and where they sold, and why those sales fit your donation.
 
-Project setup and source-permission outreach. No donation values, website, or mobile apps have been published from this repository yet. No permission from Goodwill or any other third-party source has been obtained or is implied.
+**The checklist and worksheet are live. No guide prices are available yet.** Use the [private worksheet](https://donationvalues.org/worksheet.html) to keep a purchase record, compare sales you found and explain your chosen value. You can print the record even if you have only one receipt. The site doesn’t save your entries or send them to an AI service.
 
-## Data and attribution
+Our goal is to have AI do the routine research for each donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and tested our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We have no release date for 2026 values.
 
-The intended dataset license is [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), allowing reuse and adaptation, including commercial use, with appropriate attribution, a license link, and an indication of changes.
+## Our methodology
 
-Third-party data will be included only after its rights and compatibility with CC BY 4.0 have been confirmed. Permission to display a guide alone is not enough: permission must cover extraction, normalization, adaptation, and public redistribution of the data under CC BY 4.0, including reuse by others.
+Fair market value is what an informed buyer and seller would agree to on the date of the gift, with neither under pressure to act. A recent independent sale of the very item you donated can be strong evidence if its condition and market have stayed the same. Our pilot tackles the common case where you need sales of similar items.
 
-Each published value should identify:
+1. **Describe the donation.** Record the date, location, quantity, condition and features that affect resale value. For a coat, include the material, style, size and visible wear.
+2. **Find completed sales.** Use records we have permission to analyze and share. Match the market and sales channel. Start with the 90 days ending on the gift date. If sales are scarce, extend to 180 days only when the season and market still fit. Exclude later sales, asking prices, duplicates, returns and bundles.
+3. **Check the matches before seeing prices.** Software filters the records by date and item details. Two AI models from the same provider then assess the remaining descriptions separately. They see neither the prices nor each other's decisions. If they disagree or a material detail remains uncertain, withhold the estimate.
+4. **Check the sample.** Require at least five sales from at least three independent sellers. No seller can account for more than half the sales. If the evidence falls short, leave the item unpriced.
+5. **Show the calculation.** Use the amount paid after discounts, excluding separately stated taxes, shipping and fees. Report the median and the range covering the middle half of prices, along with the sale and seller counts, market, dates, sources and limitations.
 
-- The source organization, guide title, edition or publication date (or explicitly unknown), and source URL.
-- The original item name, low/high values, currency, and any condition, geographic, or unit assumptions supplied by the guide.
-- The date the source was accessed, permission reference, and any normalization or other changes.
+**Why a coat might go unpriced.** In the [fictional demo](scripts/pilot_demo.py), six coat sales look promising for a June 30 gift. One buyer got a refund and another coat sold on July 1. Only four qualify. For jeans, five sales from three sellers qualify after excluding a vintage pair. Sort those five prices from lowest to highest. The third is the estimate, and the second and fourth mark the range.
 
-Source organizations do not endorse or maintain this project unless they explicitly agree otherwise. Source names are used for attribution; logos are not included by default.
+**How we'll test accuracy.** Both models can make the same mistake. We'll check how well they identify items and condition against examples independently labeled by people. We'll also set aside real sales, estimate each item's value using only earlier sales, then compare our estimates with the prices buyers actually paid. We'll report coverage, typical errors and whether estimates tend to run high or low. Sold items alone tell us little about goods that never found a buyer.
 
-We can correct or remove data from future releases and the website on request. We cannot revoke CC BY 4.0 rights already granted to compliant recipients or recall previously distributed copies.
+These thresholds are our pilot rules. The IRS has neither approved this guide nor set these cutoffs. Donors remain responsible for the value they claim and the records they keep. A guide cannot replace a required qualified appraisal. [IRS Publication 561](https://www.irs.gov/publications/p561) · [Research rules, validation plan and IRS references](docs/donation-date-fmv.md#instructions-for-a-research-agent)
 
-## Contributing
+## Who maintains the guide?
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue to suggest a source, identify an error, or discuss the dataset structure before submitting values.
+[Foothill AI](https://foothill.ai), the team behind DeductIt, started and maintains DonationValues.org. DeductIt will get the same guide files and corrections at the same time and on the same terms as everyone else. Anyone can [question a comparison or propose a change](CONTRIBUTING.md). We discuss changes to the method in public and document our decisions. [Read the governance policy](GOVERNANCE.md).
 
-## Planned delivery
+## How to contribute
 
-Maintain the reviewed dataset in Git and publish versioned JSON/CSV downloads that the website and mobile apps can consume. Firebase Hosting is the current recommendation for the website, consistent with Foothill AI's existing website infrastructure. Hosting has not been provisioned; a live database is not required for the initial read-only dataset.
+- **Donating goods?** See [what to record at the handoff and keep for your return](docs/donation-date-fmv.md#checklist-for-a-donor).
+- **Run a thrift or consignment store?** [Check a sample locally](docs/partner-sample.md) without sharing transactions or prices. [Tell us which fields you have](CONTRIBUTING.md#retailers-and-data-providers).
+- **Building a tool?** [Try the research pilot](docs/research-pilot.md), [read the source assessment](docs/source-assessment.md) or [explore a sample integration](docs/consumer-integration.md).
 
-## Valuation context
+Our first pilot covers T-shirts, jeans, winter coats, shoes, table lamps, dining chairs, toasters and pressure cookers. We're looking for dated sales with enough detail to identify the item and its condition. Suggestions for data sources, corrections and tests are welcome. [Contribution guide](CONTRIBUTING.md) · [Open an issue](https://github.com/foothill-ai/donationvalues.org/issues/new)
 
-Guide ranges are estimates, not appraisals or guarantees of a tax deduction. An item's actual fair market value depends on its condition and relevant market. Donors remain responsible for their valuations and applicable tax requirements.
+## For developers
 
-## License
+From the repository root, run the offline demo and tests with Python 3.10 or later.
 
-See [LICENSE](LICENSE). The planned dataset license does not grant rights to source guides, trademarks, or other third-party material. A software license will be selected when application code is introduced.
+```sh
+python3 scripts/research.py --demo
+python3 -m unittest discover -s tests -v
+```
+
+We plan to publish versioned JSON and CSV files by tax year for the website, DeductIt and other tools. Each release should preserve the evidence available for a particular donation date. A correction would get a new version so a donor can still explain an earlier estimate. [Pilot instructions](docs/research-pilot.md) · [Coverage and cost estimates](docs/guide-coverage-and-cost.md)
+
+## Licensing and attribution
+
+- **Software and accompanying documentation** use the [MIT License](LICENSE). Keep the copyright and permission notices when redistributing copies or substantial portions.
+- **Original dataset contributions and designated releases** use [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). You can share and adapt covered data, including commercially, with attribution, a license link and a description of changes. Follow the release's source credits and [dataset notice](LICENSE-DATA).
+
+We verify permission for extraction, normalization, adaptation and public redistribution before accepting third-party data. Each estimate should link to its source, edition or export date, date accessed and public permission summary. We plan to preserve original item labels, prices, currency, units, condition and geographic assumptions alongside a record of any changes. We credit sources without implying endorsement.
+
+We can correct or remove entries in future releases. Copies already distributed under CC BY 4.0 remain available to recipients who follow its terms.
