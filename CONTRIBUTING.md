@@ -29,6 +29,8 @@ For software changes, include the relevant example and run the [pilot checks](RE
 
 ## Rights and attribution
 
-By submitting original dataset contributions for inclusion, you agree to make them available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Identify third-party material separately. You can grant only the rights you hold.
+You keep your rights to your contributions. By submitting original work for inclusion, you agree to license software and its associated documentation under the [MIT License](LICENSE) and original dataset contributions under [CC BY 4.0](LICENSE-DATA). Identify third-party material separately. Submit only material you have the right to share on those terms.
 
-Maintainers check the terms for collection, automated analysis, retention, attribution and downstream reuse, including extraction, adaptation and commercial redistribution. Keep private permission evidence outside Git. A public permission summary should cover the source, edition, authorized uses, attribution and any limits. [Project license notice](LICENSE)
+Disclose any relevant commercial interest when proposing a source or rule. See [project governance](GOVERNANCE.md) for how maintainers handle decisions, equal access and corrections.
+
+Maintainers check the terms for collection, automated analysis, retention, attribution and downstream reuse, including extraction, adaptation and commercial redistribution. Keep private permission evidence outside Git. A public permission summary should cover the source, edition, authorized uses, attribution and any limits. [Dataset license notice](LICENSE-DATA)
