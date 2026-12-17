@@ -59,3 +59,18 @@ class InventoryTest(unittest.TestCase):
         for bad in ['```json\n{"x":1,"x":2}\n```', 'Here: {"x":2}', '{} {}']:
             with self.assertRaises(ValueError):
                 parse_decisions(bad)
+
+    def test_offline_results(self):
+        for file, correct, false in [("predictions", 30, []), ("short", 0, ["r09"]),
+                                     ("position", 6, [])]:
+            targets, rows = bench.fixtures(file == "position")
+            path = bench.DOCS / "inventory-test" / (file + ".json")
+            reviews = json.loads(path.read_text(), object_pairs_hook=bench.unique_keys)
+            report = bench.evaluate(targets, rows, reviews, file != "predictions")
+            self.assertEqual(report["agreement"]["correct_matches"], correct)
+            self.assertEqual(report["agreement"]["false_matches"], false)
+            if file != "predictions":
+                self.assertEqual(report["agreement_below_limit"]["false_matches"], [])
+        short = bench.eligible(rows, True)
+        self.assertEqual(sum(len(v) == 32 for v in short.values()), 18)
+        self.assertEqual(sum(len(v.rstrip()) == 32 for v in short.values()), 11)

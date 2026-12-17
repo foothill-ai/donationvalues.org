@@ -16,6 +16,8 @@ On December 17, 2026 we tried the nine column names from the [SimpleConsign Stor
 
 Ask whether the SKU links to the exact inventory unit and its condition at checkout, whether the unit price reflects all discounts, and how to link a later return to the original sale line. Ask which locations share pricing control. A description alone cannot establish a normalized item or its condition. An unrecognized name may simply need mapping. Never upload a raw export to an issue.
 
+For SimpleConsign, [compare checkout and inventory names locally](store-join.md#check-for-shortened-descriptions-locally) and trace a coupon and a return through the three reports.
+
 ## Try a fictional shop
 
 From the repository root with Python 3.10 or later, run

@@ -39,6 +39,10 @@ The second pass was exploratory. It used the same items after we saw the strict 
 
 The wider search picked up five generic families, including Levi’s jeans for a specific 505. All seven leads were clothing or shoes. The new `--family-leads` option returns a label and check date without any price. Agreement on a name cannot tell us the price of that particular item. Both models share a provider. We have no independent human comparison, held-out accuracy result or validated FMV from this test.
 
+## Follow-up experiments
+
+We tried a [commercial sales API](../commercial-pilot.md), checked [which guides share sources](../guide-sources.md) and tested [AI matching on fictional inventory](../inventory-test/README.md). These separate tests leave the original search counts unchanged. A shop can now [check whether checkout descriptions lose details](../store-join.md) without sending us any records.
+
 ## Reproduce the counts
 
 Run the offline count from the repository root. It checks case IDs and recomputes the table totals from the logs.
