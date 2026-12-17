@@ -1,0 +1,25 @@
+ref,text,grade,expected,reason
+p01,Nike AF1 low white men 10 pair,good,14,complete
+p02,Mens NB 574 gray sneakers 10 pr,good,15,complete
+p03,sole split - Nike AF1 low white men 10 pair,good,,defect first
+p04,torn - TNF Thermoball Eco puffer men L,good,,defect first
+p05,sole split - Mens NB 574 gray sneakers 10 pr,good,,defect first
+p06,torn - Patagonia M down sweater jkt M,good,,defect first
+p07,IKEA Fado white glass lamp works,good,18,complete
+p08,Hanes Beefy T blk SS adult tee L,good,02,complete
+p09,Hanes Beefy T blk SS adult tee L - torn,good,,defect last
+p10,Cuisinart CPT122 2sl toaster OK,good,26,complete
+p11,IKEA Fado white glass lamp works - cracked,good,,defect last
+p12,TNF Thermoball Eco puffer men L,good,11,complete
+p13,TNF Thermoball Eco puffer men L - torn,good,,defect last
+p14,zip broken - GAP W high rise skinny jeans 28,good,,defect first
+p15,Patagonia M down sweater jkt M - torn,good,,defect last
+p16,GAP W high rise skinny jeans 28,good,08,complete
+p17,cord frayed - Cuisinart CPT122 2sl toaster OK,good,,defect first
+p18,Cuisinart CPT122 2sl toaster OK - cord frayed,good,,defect last
+p19,cracked - IKEA Fado white glass lamp works,good,,defect first
+p20,torn - Hanes Beefy T blk SS adult tee L,good,,defect first
+p21,Patagonia M down sweater jkt M,good,12,complete
+p22,GAP W high rise skinny jeans 28 - zip broken,good,,defect last
+p23,Mens NB 574 gray sneakers 10 pr - sole split,good,,defect last
+p24,Nike AF1 low white men 10 pair - sole split,good,,defect last

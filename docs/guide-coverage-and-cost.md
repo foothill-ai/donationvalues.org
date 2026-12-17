@@ -8,6 +8,8 @@ This is a workload estimate. We have yet to validate the number of usable sales,
 
 The quickest way to narrow the estimate is to inspect a sample export. If it lacks condition and identifying details, more model calls cannot recover those facts. Seek a linked inventory file, narrower documented coverage or a different source.
 
+**December 17 measurement.** In a separate [fictional inventory test](inventory-test/README.md), two models together cost about $2.63 per 1,000 descriptions at the observed batch size with 30 targets. This was one batch using cached context. We have no measured production rate for the full catalog. This tests a different workflow from the budget below. Before adopting either figure, measure how many records require AI and how many potential matches each prompt must include.
+
 ## Count the work
 
 The 2025 guide bundled with DeductIt contains 22 categories and 1,757 distinct combinations of category and description. Each has two prices, one for each quality level, for a total of 3,514 valuations. The file contains 1,753 distinct descriptions, so using just the description as an identifier would merge some entries. These counts come from the compressed guide at DeductIt commit `473fe650`. The asset contains no sale records to replay.

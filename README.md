@@ -10,6 +10,8 @@ U.S. taxpayers need a simple, trustworthy way to value donated clothing, furnitu
 
 Our goal is to have AI do the routine research for each donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and tested our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We have no release date for 2026 values.
 
+In our [field test](docs/field-test/README.md), AI agents ran two public searches for each of 30 hypothetical donations. They found two promising sold listings but could verify neither as a comparable sale. We kept search logs without page snapshots. No one independently checked the agents’ findings. We're now looking for a resale partner who can link checkout records to item condition and returns.
+
 ## Our methodology
 
 Fair market value is what an informed buyer and seller would agree to on the date of the gift, with neither under pressure to act. A recent independent sale of the very item you donated can be strong evidence if its condition and market have stayed the same. Our pilot tackles the common case where you need sales of similar items.

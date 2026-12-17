@@ -4,6 +4,20 @@ Start with the field list. Can a shop connect a sale to an inventory record show
 
 A store can run this check on its own computer with permission for local analysis. Keep the file outside Git. No AI account, connection or upload is needed. Leave out dollar amounts, receipt images, free text and information about customers, donors, staff or consignors. Agree on any sharing of aggregate counts separately, especially for small samples. [How to propose a source](../CONTRIBUTING.md#retailers-and-data-providers)
 
+## Check the column names first
+
+Even before preparing the sample, a store can check a UTF-8 CSV containing just the header. This command reads one header record locally. It prints only known field roles and flags. It never sends anything to the project or to an AI provider.
+
+```sh
+python3 scripts/assess_export.py --check-header /path/to/header.csv
+```
+
+On December 17, 2026 we tried the nine column names from the [SimpleConsign Store Split Sold Inventory example](https://help.simpleconsign.com/hc/en-us/articles/32836826034317-Sold-Inventory-Custom-Reports). The tool identified possible checkout, sale date and quantity fields. It also found a potential inventory join key, description and price to reconcile. We tested the published example only. A custom export may differ.
+
+Ask whether the SKU links to the exact inventory unit and its condition at checkout, whether the unit price reflects all discounts, and how to link a later return to the original sale line. Ask which locations share pricing control. A description alone cannot establish a normalized item or its condition. An unrecognized name may simply need mapping. Never upload a raw export to an issue.
+
+For SimpleConsign, [compare checkout and inventory names locally](store-join.md#check-for-shortened-descriptions-locally) and trace a coupon and a return through the three reports.
+
 ## Try a fictional shop
 
 From the repository root with Python 3.10 or later, run

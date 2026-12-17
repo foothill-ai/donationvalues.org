@@ -22,6 +22,39 @@ DEMO = HEADER + """
 """
 MISSING = {"", "unknown", "n/a", "unspecified", "null", "none", "-"}
 
+# Known column names, including the documented SimpleConsign sold-inventory report.
+# A header can establish that a field exists, never that its values are reliable.
+HEADER_HINTS = {
+    "line_id": ("line id", "sale line id"),
+    "checkout": ("checkout", "invoice #", "transaction id"),
+    "seller": ("seller", "pricing group"),
+    "sold_on": ("sold on", "sold date", "sale date"),
+    "status": ("status", "final sale status"),
+    "quantity": ("quantity", "quantity sold"),
+    "market": ("market",),
+    "channel": ("channel",),
+    "spec": ("spec", "item specification"),
+    "condition": ("condition", "item condition"),
+    "amount_known": ("amount known",),
+}
+
+
+def inspect_header(stream):
+    """Read one header record. Never echo unrecognized fields or any cell values."""
+    headings = next(csv.reader(stream, strict=True), [])
+    names = {" ".join(field.casefold().replace("_", " ").split()) for field in headings}
+    if not names or "" in names or len(names) != len(headings):
+        raise ValueError("Missing or ambiguous headers")
+    possible = [key for key, labels in HEADER_HINTS.items() if names.intersection(labels)]
+    return {
+        "header_only": True,
+        "possible_fields": possible,
+        "unrecognized_or_missing": [key for key in HEADER_HINTS if key not in possible],
+        "inventory_join_candidate": "sku" in names,
+        "description_candidate": "item name (at checkout)" in names,
+        "price_to_reconcile": "sold price" in names,
+    }
+
 
 def assess(stream, as_of):
     reader = csv.DictReader(stream, strict=True)
@@ -113,17 +146,19 @@ def main():
     parser.add_argument("input", nargs="?", type=Path)
     parser.add_argument("--as-of", type=date.fromisoformat, help="Last day of sample, YYYY-MM-DD")
     parser.add_argument("--demo", action="store_true", help="Check the fictional single-shop sample")
+    parser.add_argument("--check-header", action="store_true",
+                        help="Inspect only column names in a local CSV, without reading data rows")
     args = parser.parse_args()
     if args.demo:
-        if args.input or args.as_of:
+        if args.input or args.as_of or args.check_header:
             parser.error("Run --demo alone")
         result = assess(StringIO(DEMO), date(2026, 6, 30))
     else:
-        if not args.input or not args.as_of:
-            parser.error("Supply a local CSV and --as-of YYYY-MM-DD")
+        if not args.input or bool(args.as_of) == args.check_header:
+            parser.error("Supply a local CSV with either --check-header or --as-of YYYY-MM-DD")
         try:
             with args.input.open(encoding="utf-8-sig", newline="") as stream:
-                result = assess(stream, args.as_of)
+                result = inspect_header(stream) if args.check_header else assess(stream, args.as_of)
         except (csv.Error, OSError, ValueError):
             parser.error("Cannot read sample. Check the file, UTF-8 encoding, header and row lengths.")
     print(json.dumps(result, indent=2))

@@ -145,9 +145,15 @@ def model_review(model, prompt):
     result = json.loads(run.stdout)
     require(not result["is_error"] and set(result["modelUsage"]) == {model},
             "Incomplete model review or unexpected model")
-    decisions = json.loads(result["result"], object_pairs_hook=unique_keys)
+    decisions = parse_decisions(result["result"])
     return {"decisions": decisions, "cost_usd": result.get("total_cost_usd"),
             "usage": result.get("usage")}
+
+
+def parse_decisions(text):
+    # Some CLI responses wrap the entire JSON object in a Markdown code block.
+    block = re.fullmatch(r"```(?:json)?\s*\n(.*?)\n```", text.strip(), re.DOTALL)
+    return json.loads(block[1] if block else text, object_pairs_hook=unique_keys)
 
 
 def verify_reviews(candidates, reviews, demo):
