@@ -1,14 +1,14 @@
 # DonationValues.org
 
-[Donor checklist](https://donationvalues.org/#checklist) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
+[Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
 
 **What was your winter coat worth the day you donated it?** Your receipt might say “one bag of clothing.” A price list might give you a wide range for coats. How do you choose a figure you can explain on your tax return?
 
 U.S. taxpayers need a simple, trustworthy way to value donated clothing, furniture, appliances and other household goods. [DonationValues.org](https://donationvalues.org/) is an open-source project building a free fair market value guide. We want you to be able to check what buyers paid for comparable items, when and where they sold, and why those sales fit your donation.
 
-**The checklist is live. No prices are available yet.** We're testing the method with fictional sales. We have no approved sales sources or release date for 2026 values. If you're filing now, [document your items and keep the evidence you used](docs/donation-date-fmv.md#checklist-for-a-donor).
+**The checklist and worksheet are live. No guide prices are available yet.** Use the [private worksheet](https://donationvalues.org/worksheet.html) to keep a purchase record, compare sales you found and explain your chosen value. You can print the record even if you have only one receipt. The site doesn’t save your entries or send them to an AI service.
 
-Our goal is to have AI do the routine research for each donation. The current pilot starts with prepared records. It can use AI to check comparisons and software to calculate an estimate or explain why it withheld one. We still need to test the process on actual transactions.
+Our goal is to have AI do the routine research for each donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and tested our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We have no release date for 2026 values.
 
 ## Our methodology
 
@@ -33,8 +33,8 @@ These thresholds are our pilot rules. The IRS has neither approved this guide no
 ## How to contribute
 
 - **Donating goods?** See [what to record at the handoff and keep for your return](docs/donation-date-fmv.md#checklist-for-a-donor).
-- **Run a thrift or consignment store?** [Tell us what your sales records cover](CONTRIBUTING.md#retailers-and-data-providers). Start with a description. Keep transaction files and receipts private.
-- **Building a tool?** [Try the research pilot](docs/research-pilot.md) or [read the source assessment](docs/source-assessment.md).
+- **Run a thrift or consignment store?** [Check a sample locally](docs/partner-sample.md) without sharing transactions or prices. [Tell us which fields you have](CONTRIBUTING.md#retailers-and-data-providers).
+- **Building a tool?** [Try the research pilot](docs/research-pilot.md), [read the source assessment](docs/source-assessment.md) or [explore a sample integration](docs/consumer-integration.md).
 
 Our first pilot covers T-shirts, jeans, winter coats, shoes, table lamps, dining chairs, toasters and pressure cookers. We're looking for dated sales with enough detail to identify the item and its condition. Suggestions for data sources, corrections and tests are welcome. [Contribution guide](CONTRIBUTING.md) · [Open an issue](https://github.com/foothill-ai/donationvalues.org/issues/new)
 

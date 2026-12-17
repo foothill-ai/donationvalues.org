@@ -13,7 +13,7 @@ For our first study, we're looking for U.S. thrift and consignment sales from Ap
 - Can you distinguish completed sales from returns, cancellations and bundles?
 - Who can authorize use of the data, and what public terms apply?
 
-A list of available fields is enough to start. Wait for a maintainer to confirm permissions and arrange a suitable transfer before sharing records. Remove identifying details about buyers, donors, staff and consignors.
+A list of available fields is enough to start. You can also [check the coverage of your records locally](docs/partner-sample.md) without uploading anything or including prices. Wait for a maintainer to confirm permissions and arrange a suitable transfer before sharing records. Remove identifying details about buyers, donors, staff and consignors.
 
 ## Suggest a public source
 
