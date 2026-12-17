@@ -39,8 +39,9 @@ def fixtures():
     return targets, rows
 
 
-def eligible(rows):
-    return {r["ref"]: r["text"] for r in rows if r["grade"] == "good"}
+def eligible(rows, short=False):
+    return {r["ref"]: r["text"][:32] if short else r["text"]
+            for r in rows if r["grade"] == "good"}
 
 
 def prompt_for(targets, inputs):
@@ -74,8 +75,8 @@ def score(rows, choices):
     return {"correct_matches": correct, "false_matches": errors, "missed_targets": missed}
 
 
-def evaluate(targets, rows, reviews):
-    inputs = eligible(rows)
+def evaluate(targets, rows, reviews, short=False):
+    inputs = eligible(rows, short)
     require(isinstance(reviews, dict) and set(reviews) == set(MODELS), "Need both models")
     results = {"control": score(rows, baseline(targets, inputs))}
     for model, choices in reviews.items():
@@ -93,18 +94,20 @@ def evaluate(targets, rows, reviews):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ai", action="store_true", help="Pay for two Claude calls on fictional rows")
+    parser.add_argument("--short", action="store_true", help="Simulate a register with a 32-character limit")
     args = parser.parse_args()
     targets, rows = fixtures()
     if args.ai:
-        prompt = prompt_for(targets, eligible(rows))
+        prompt = prompt_for(targets, eligible(rows, args.short))
         runs = {m: model_review(m, prompt) for m in MODELS}
         reviews = {m: r["decisions"] for m, r in runs.items()}
         for m, r in runs.items():
             print(m, r["cost_usd"], {k: v for k, v in (r["usage"] or {}).items() if k.endswith("_tokens")})
     else:
-        path = DOCS / "inventory-test/predictions.json"
+        filename = "short.json" if args.short else "predictions.json"
+        path = DOCS / "inventory-test" / filename
         reviews = json.loads(path.read_text(), object_pairs_hook=unique_keys)
-    report = evaluate(targets, rows, reviews)
+    report = evaluate(targets, rows, reviews, args.short)
     print(json.dumps(report, indent=2))
     if args.ai:
         print(json.dumps(reviews, sort_keys=True))
