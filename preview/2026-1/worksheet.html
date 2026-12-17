@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview · Donation evidence worksheet | DonationValues.org</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="worksheet.css">
+  <script src="worksheet.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to worksheet</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt="">DonationValues<span>.org</span></a>
+      <a class="tour screen" href="index.html#checklist" target="_blank" rel="noopener">Donor checklist ↗</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="kicker">Private donor record</p>
+    <h1>Donation evidence <em>worksheet</em></h1>
+    <p class="lead screen">Describe one donated item, compare sales you found and record how you chose a value. This page doesn’t save or send your entries. Print or save a PDF before leaving.</p>
+    <noscript>Enable JavaScript to add sales, calculate a median and print your entries in full.</noscript>
+
+    <form id="worksheet" autocomplete="off">
+      <section>
+        <h2>Your donation</h2>
+        <p class="screen" id="item-note" role="status" hidden></p>
+        <div class="fields">
+          <label class="wide">Item and identifying features<input id="item" type="text" placeholder="Include brand, style, size or model"></label>
+          <label>Donation date<input id="gift" type="date"></label>
+          <label>Condition and wear<input id="condition" type="text"></label>
+          <label class="wide">Market and type of seller<input id="market" type="text" placeholder="City or region and resale channel"></label>
+        </div>
+        <h3>Receipt for this exact item <span>(optional)</span></h3>
+        <p>Keep this purchase separate from the comparison below. A recent sale of the same item may be especially useful if its condition and market haven’t changed.</p>
+        <div class="fields">
+          <label>Purchase date<input type="date"></label>
+          <label>Price paid (USD)<input type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label class="wide">Receipt reference, terms of sale and changes since purchase<textarea rows="2"></textarea></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Comparable sales</h2>
+        <p>Enter one completed sale per checkout. Give sellers that share pricing decisions the same group name. Use a unique reference for each sale so you can find the evidence again.</p>
+        <p>Only sales in the 90 days ending on the donation date count. A median requires at least five sales from three or more independent sellers, with no seller accounting for more than half.</p>
+        <div id="sales"></div>
+        <template id="sale-template">
+          <fieldset>
+            <legend>Sale <span class="number"></span></legend>
+            <div class="fields sale-fields">
+              <label>Sale date<input class="sold" type="date"></label>
+              <label>Price paid (USD)<input class="amount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+              <label>Seller or pricing group<input class="seller" type="text"></label>
+              <label>Source reference<input class="source" type="text"></label>
+              <label class="wide">Item, condition and market<input class="details" type="text"></label>
+            </div>
+            <label class="confirmation">
+              <input class="confirmed" type="checkbox">
+              I verified a completed sale of one comparable item in similar condition and the same market. The price reflects discounts and excludes tax, shipping and fees. I checked for refunds and duplicates and found none.
+            </label>
+            <div class="row-end">
+              <p class="reason"></p>
+              <button class="remove reset" type="button">Remove sale</button>
+            </div>
+          </fieldset>
+        </template>
+        <button id="add" class="screen" type="button">+ Add another sale</button>
+
+        <div class="result">
+          <h3>Comparison summary</h3>
+          <div role="status" aria-atomic="true">
+            <p id="outcome">No median yet</p>
+            <p id="summary">Enter a donation date and comparable sales to get started.</p>
+          </div>
+          <p class="small">A sample median doesn’t establish fair market value. No AI checks these entries, and DonationValues.org hasn’t verified or approved them.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Your decision</h2>
+        <div class="fields">
+          <label>Value you chose (USD)<input id="chosen" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label class="wide">How did you arrive at this value?<textarea rows="4" placeholder="Explain which evidence fits your item best and any differences you accounted for."></textarea></label>
+          <label class="wide">Sources and supporting records<textarea rows="3" placeholder="List the receipts, photos and sales records you’re keeping and where to find them."></textarea></label>
+        </div>
+        <p class="small">This is your own record. The worksheet provides no guide prices or tax advice.</p>
+        <div class="actions">
+          <button id="print" class="button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6Z"/></svg>
+            Print or save PDF
+          </button>
+          <button id="clear-worksheet" class="reset" type="button">Clear worksheet</button>
+        </div>
+      </section>
+    </form>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="index.html">DonationValues.org</a>
+      <a href="index.html#method" target="_blank" rel="noopener">Our research method ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "edition": "2026.1",
+  "tax_year": 2026,
+  "market": "US",
+  "kind": "item_catalog",
+  "valuation_count": 0,
+  "item_count": 2000,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "DonationValues.org, U.S. item catalog 2026.1",
+  "source": "https://donationvalues.org/",
+  "files": {
+    "2026.1/catalog.json": "51442b49b0f469b1838476d046f4b4878acf24a50d287673b5db927825db0f03",
+    "2026.1/catalog.csv": "c9cc298d4837b0a630321c561cda5b0e274feda84a0b098db7e41fd9651c9bb8"
+  }
+}
