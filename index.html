@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DonationValues.org | A fair market value guide for donated goods</title>
-  <meta name="description" content="Use a printable donor checklist, learn how to estimate fair market value from comparable sales, and help build a free U.S. donation value guide.">
+  <meta name="description" content="Help build a free guide to the fair market value of donated clothing and household goods. Explore our method for comparing resale prices and print a donor checklist.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
@@ -16,7 +16,7 @@
       <a class="brand" href="#top"><img src="assets/mark.svg" width="35" height="35" alt="">DonationValues<span>.org</span></a>
       <button class="menu" hidden aria-expanded="false" aria-controls="navigation">Menu <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
       <nav id="navigation" aria-label="Main">
-        <a href="#method">How it works</a>
+        <a href="#method">Our method</a>
         <a href="#checklist">Donor checklist</a>
         <a href="#sources">Data sources</a>
         <a href="#contribute">Contribute</a>
@@ -34,42 +34,57 @@
         <div class="copy">
           <p class="status">2026 guide in development</p>
           <h1 id="intro">What’s your<br>donation <em>worth?</em></h1>
-          <p class="lead">We’re building a free guide to the fair market value of donated clothing and household goods, based on what people actually pay for them.</p>
+          <p class="lead">A receipt for “one bag of clothing” leaves you to figure out what the coat inside was worth. We’re building a free guide to help U.S. taxpayers value donated clothing and household goods using actual resale prices.</p>
           <div class="actions">
             <a class="button" href="#checklist">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="m9 14 2 2 4-5"/></svg>
               Donor checklist
             </a>
-            <a class="tour" href="#method">How it works <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+            <a class="tour" href="#method">Our method <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
           </div>
         </div>
       </div>
     </section>
     <section class="wrap section" id="method">
-      <h2>How we estimate value</h2>
+      <p class="kicker">Our methodology</p>
+      <h2>From a donated coat to a fair value</h2>
+      <p>A price list might give you a wide range for winter coats. How do you choose a figure you can explain on your tax return? Our goal is a simple guide that lets you check the sales behind each estimate.</p>
+      <p>We’re testing a way to estimate <strong>fair market value</strong> — the price an informed buyer and seller would agree on the day you donated the item, with neither under pressure to act.</p>
       <div class="steps">
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 6-13 7 5 12 6-3v19h20V22l6 3 5-12-13-7c-2 9-14 9-16 0Z"/><path d="M16 6q8 3 16 0M15 37h18M28 20h6v6l-3 2-3-2Z"/></svg>
-          <h3>Identify the item</h3>
-          <p>A wool sweater and a cotton sweatshirt can sell for very different prices. We start with details like material, brand, age and wear.</p>
+          <h3>Describe the coat</h3>
+          <p>Is it wool or polyester? Does the zipper work? We start with details that affect resale value, including size, brand, condition and wear.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="m31 31 12 12M24 14h-5.5a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6H16m4-15v3m0 12v3"/></svg>
-          <h3>Compare actual sales</h3>
-          <p>We look for similar items sold in comparable condition, in the same market and close to the date of your donation.</p>
+          <h3>Find similar sales</h3>
+          <p>We look for comparable coats sold in the same market on or shortly before your donation date. We count what buyers paid after discounts and exclude asking prices, returns and duplicates.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5h21l9 9v9M8 5v37h16M28 5v11h10M15 21h10m-10 7h5m-5 7h4"/><circle cx="34" cy="34" r="10"/><path d="m29 34 3 3 7-7"/></svg>
-          <h3>Check the evidence</h3>
-          <p>Two AI models will check the matches independently. We’ll publish an estimate only when enough verified sales support it.</p>
+          <h3>Check the matches</h3>
+          <p>Two AI models compare descriptions independently, with prices hidden. If they disagree or a key detail is unclear, we leave the coat unpriced. Otherwise, software calculates the median if enough sales qualify.</p>
         </article>
       </div>
       <details>
-        <summary>How will the guide calculate a price?</summary>
-        <p>Our pilot looks for at least five qualifying sales from at least three independent sellers. It starts with the 90 days ending on the donation date. If the market is stable and the season still fits, it can look back up to 180 days.</p>
-        <p>We’ll show the median sale price, the middle half of the prices and a record of how we selected the sales. If the models disagree or the evidence is too thin, we’ll leave the item unpriced. These are our proposed research rules. The IRS has no fixed formula for valuing used clothing.</p>
+        <summary>How many sales are enough?</summary>
+        <p>Our pilot requires at least five qualifying sales from at least three independent sellers. No seller can account for more than half. We start with the 90 days ending on the donation date. If we need more evidence, we can look back up to 180 days when the season and market still fit.</p>
+        <p>In our fictional example, six sales turn up for a coat donated on June 30. One buyer got a refund and another coat sold on July 1. That leaves four sales, so we give no estimate.</p>
+      </details>
+      <details>
+        <summary>How would I check an estimate?</summary>
+        <p>Imagine five sales qualify. Put the prices in order from lowest to highest, excluding separately stated tax, shipping and fees. The third price is the median. The second and fourth prices mark the range covering the middle half of sales.</p>
+        <p>We plan to show which sales we used, their dates and market, how many sellers they represent and what we couldn’t verify. Keep the guide edition and comparisons you relied on with your donation records.</p>
+      </details>
+      <details>
+        <summary>Will the IRS accept a guide value?</summary>
+        <p>The IRS hasn’t approved this guide. Our sales thresholds are research choices. You’re responsible for supporting the value you claim, and a guide can’t replace a required qualified appraisal.</p>
+        <p>If you recently bought the same coat secondhand from an unrelated seller and its condition and market haven’t changed, your purchase receipt may be stronger evidence than a general estimate.</p>
         <p><a href="https://www.irs.gov/publications/p561">IRS Publication 561 · Determining the Value of Donated Property ↗</a></p>
       </details>
+      <p class="small">Our pilot uses fictional sales. Before publishing prices, we’ll secure permission to share the data and test how closely our estimates match real sales that we left out of the calculation.</p>
+      <p><a href="https://github.com/foothill-ai/donationvalues.org/blob/a467532ee10018759fda01de3da5028b941df1d6/docs/donation-date-fmv.md">Read the full pilot methodology on GitHub ↗</a></p>
     </section>
     <section id="checklist">
       <div class="wrap section split">
@@ -149,6 +164,8 @@
       <div>
         <p class="kicker">Contribute</p>
         <h2>Help build the guide</h2>
+        <p>Foothill AI, the team behind DeductIt, started this community project. We want donors, tax preparers and app developers to have access to the same free data.</p>
+        <p><a href="https://github.com/foothill-ai/donationvalues.org/issues">Join the discussion or suggest a correction ↗</a></p>
       </div>
       <div>
         <p>Run a resale shop or know a reliable source of used goods prices? Tell us what it covers, how sales are recorded and what the publisher allows others to share.</p>
