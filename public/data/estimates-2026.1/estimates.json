@@ -10,7 +10,7 @@
   "condition": "Good used, ordinary wear, clean, working and complete",
   "model": "claude-haiku-5-5",
   "method": "median_of_three_model_opinions",
-  "methodology": "https://github.com/foothill-ai/donationvalues.org/blob/main/docs/reference-estimates.md",
+  "methodology": "https://github.com/foothill-ai/donationvalues.org/blob/17bf89fe87df35ac8b11387b02b9eb062c551342/docs/reference-estimates.md",
   "sales_count": 0,
   "notice": "AI opinion only. No sales used. Check comparable local sales, condition and donation date. You choose and document the value. No IRS approval or appraisal.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
