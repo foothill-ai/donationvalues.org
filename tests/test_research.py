@@ -94,6 +94,36 @@ class TestResearch(unittest.TestCase):
         self.sales[-1]["sold_on"] = "2026-01-01"
         self.assertIsNone(self.result()["unit_fmv_cents"])
 
+    def test_later_checkout_row_does_not_remove_earlier_sale(self):
+        self.sales[-1].update(checkout=self.sales[0]["checkout"], sold_on="2026-07-01")
+        result = self.result()
+        self.assertEqual(result["unit_fmv_cents"], 102)
+        self.assertEqual(result["attempts"][0]["excluded"], {"shirt-5": "outside_window"})
+
+    def test_known_duplicate_disqualifies_even_when_one_row_is_stale(self):
+        self.sales.append(dict(self.sales[0], id="older-duplicate", sold_on="2026-04-01"))
+        result = self.result()
+        self.assertEqual(result["unit_fmv_cents"], 103)
+        self.assertEqual(len(result["attempts"]), 1)
+        self.assertEqual(result["attempts"][0]["excluded"], {
+            "older-duplicate": "outside_window", "shirt-0": "repeated_checkout",
+        })
+
+    def test_extended_attempt_excludes_both_duplicate_rows(self):
+        self.batch["items"][0]["extend_reason"] = "Equivalent market"
+        self.sales[-2]["sold_on"] = self.sales[-1]["sold_on"] = "2026-04-01"
+        self.sales.append(dict(self.sales[0], id="older-duplicate", sold_on="2026-04-01"))
+        report = research.research(self.batch, self.sources, ai=True)
+        result = report["results"][0]
+        self.assertEqual(result["unit_fmv_cents"], 103)
+        first, extended = result["attempts"]
+        self.assertEqual(first["excluded"]["shirt-0"], "repeated_checkout")
+        self.assertEqual(extended["excluded"], {
+            "older-duplicate": "repeated_checkout", "shirt-0": "repeated_checkout",
+        })
+        reviewed_sales = {row["sale_id"] for row in report["comparisons"].values()}
+        self.assertNotIn("older-duplicate", reviewed_sales)
+
     def test_minimum_sellers_and_concentration(self):
         for distribution in ("AAABBB", "AAAABC"):
             with self.subTest(distribution=distribution):

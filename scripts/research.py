@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 
-VERSION = "comparable-sales-pilot-1"
+VERSION = "comparable-sales-pilot-2"
 MODELS = ("claude-sonnet-5-5", "claude-fable-5-2")
 REQUIRED_USES = {"access", "extraction", "normalization", "external_ai", "retention",
                  "derivation", "donor_reporting", "cc_by_4.0_redistribution"}
@@ -102,7 +102,10 @@ def prepare(batch):
     groups = []
     for item in batch["items"]:
         sales = [sale for sale in batch["sales"] if sale["kind"] == item["kind"]]
-        checkouts = Counter(sale["checkout"] for sale in sales)
+        # A known conflict disqualifies a checkout even if one copy is stale.
+        # A future record must never change a historical decision.
+        checkouts = Counter(sale["checkout"] for sale in sales
+                            if date.fromisoformat(sale["sold_on"]) <= as_of)
         group = {"item": item, "eligible": [], "excluded": {}}
         for sale in sales:
             age = (as_of - date.fromisoformat(sale["sold_on"])).days
@@ -173,6 +176,20 @@ def verify_reviews(candidates, reviews, demo):
         require(set(choices.values()) <= {"match", "mismatch", "uncertain"}, "Unknown decision")
 
 
+def summarize(included):
+    """Apply identical support and rounding rules to any accepted comparison set."""
+    sellers = Counter(sale["seller"] for sale in included)
+    count = len(included)
+    if count < 5:
+        return len(sellers), "too_few_sales", None, None
+    if len(sellers) < 3 or max(sellers.values()) * 2 > count:
+        return len(sellers), "seller_concentration", None, None
+    prices = sorted(row["paid_cents"] for row in included)
+    middle_sum = prices[(count - 1) // 2] + prices[count // 2]
+    return (len(sellers), None, (middle_sum + 1) // 2,
+            [prices[(count - 1) // 4], prices[(3 * count - 1) // 4]])
+
+
 def evaluate(group, reviews):
     item = group["item"]
     attempts = []
@@ -192,23 +209,17 @@ def evaluate(group, reviews):
                 excluded[sale["id"]] = "mismatch"
             else:
                 unresolved.append(sale["id"])
-        sellers = Counter(sale["seller"] for sale in included)
-        count = len(included)
+        sellers, reason, estimate, middle = summarize(included)
         attempt = {"days": days, "matched": [row["id"] for row in included],
-                   "seller_count": len(sellers), "excluded": excluded, "unresolved": unresolved}
+                   "seller_count": sellers, "excluded": excluded, "unresolved": unresolved}
         attempts.append(attempt)
         if unresolved:
             return dict(result, status="review", reason="unresolved_comparisons")
-        if count < 5:
-            attempt["reason"] = "too_few_sales"
-        elif len(sellers) < 3 or max(sellers.values()) * 2 > count:
-            attempt["reason"] = "seller_concentration"
+        if reason:
+            attempt["reason"] = reason
         else:
-            prices = sorted(row["paid_cents"] for row in included)
-            middle_sum = prices[(count - 1) // 2] + prices[count // 2]
-            return dict(result, status="estimate", unit_fmv_cents=(middle_sum + 1) // 2,
-                        observed_middle_half_cents=[prices[(count - 1) // 4],
-                                                    prices[(3 * count - 1) // 4]])
+            return dict(result, status="estimate", unit_fmv_cents=estimate,
+                        observed_middle_half_cents=middle)
     return dict(result, status="insufficient_evidence", reason=attempts[-1]["reason"])
 
 
@@ -225,7 +236,10 @@ def research(batch, sources, *, demo=False, ai=False, replay=None):
     elif ai:
         reviews = {model: model_review(model, prompt) for model in MODELS}
     elif demo:
-        from pilot_demo import demo_decisions
+        if __package__:
+            from .pilot_demo import demo_decisions
+        else:
+            from pilot_demo import demo_decisions
         reviews = {"offline_labels": {"decisions": demo_decisions(candidates)}}
     else:
         raise ValueError("Real data requires --ai or --replay")
