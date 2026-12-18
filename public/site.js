@@ -37,7 +37,7 @@ Promise.resolve().then(() => loadEstimates()).then(estimates => {
     link.href = 'catalog.html#' + item.id;
     const price = document.createElement('strong');
     price.textContent = dollars.format(item.estimate_cents / 100);
-    link.append(name, price);
+    link.append(name + ' · ' + item.unit, price);
     samples.append(link);
   }
   document.querySelector('.samples').hidden = !samples.childElementCount;

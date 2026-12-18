@@ -1,4 +1,4 @@
-# Selection fixed before inference
+# Selection rules for edition 2026.1
 
 Start with 494 ordinary product types and their units in targets.csv. Run prompt.txt in three tool-free sessions per target with Claude Haiku 5.5. For each of a, b and c, sort ascending by SHA-256 of UTF-8 DV-2026.1|letter|item-ID with the actual letter and full ID substituted. Send consecutive batches of 40, last batch shorter, as CSV without header after a blank line. Retry malformed outputs as a whole. Save each run's integer cents in the matching column.
 

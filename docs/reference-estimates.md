@@ -16,7 +16,7 @@ You decide what value fits, keep the supporting records and obtain any required 
 ## Reproduce the calculation
 
 1. We chose [494 product examples](../estimates/2026.1/targets.csv) from the [2,011-item catalog](catalog.md). We focused on common, lower-priced goods we could describe by unit. This is an editorial selection. It does not measure how often people donate each item.
-2. We fixed the [instructions](../estimates/2026.1/prompt.txt) and [selection rules](../estimates/2026.1/rules.md) first. Every example assumes a clean, complete, working item in good used condition with ordinary wear. Exclude premium and collectible items, tax, shipping and special promotions.
+2. We used the [instructions](../estimates/2026.1/prompt.txt) and [selection rules](../estimates/2026.1/rules.md). Every example assumes a clean, complete, working item in good used condition with ordinary wear. Exclude premium and collectible items, tax, shipping and special promotions.
 3. Three separate runs of Claude Haiku 5.5 (`claude-haiku-5-5`) estimated the same examples in different orders. Each target appeared once per run in a batch of at most 40, with external tools disabled. No run saw another's answer. We required matching IDs and order, retried a malformed batch and retained the [three inputs per item](../estimates/2026.1/opinions.csv). These intermediate numbers include rejected items. Use only the published files above for display.
 4. Sort the three integer-cent inputs. Withhold the item if any answer is zero, the largest is more than 1.75 times the smallest, or the middle exceeds $50. Otherwise take the middle number unchanged. We apply no condition multiplier or inflation factor. Never interpret an absent item as $0.
 5. Run the [offline builder](../scripts/build_estimates.py) from the repository root using Python 3.10 or newer.
@@ -28,9 +28,13 @@ python3 -m unittest discover -s tests
 
 Run the builder without `--check` to regenerate the files. The calculation is reproducible from frozen answers. New model calls can differ. The same model generated all three answers and may repeat a shared bias or recall information from training. Three answers are not three sellers or a confidence interval.
 
+### Reconstructing the runs
+
+On December 18, 2026 we ran Claude Code in fresh temporary directories with `claude -p --model claude-haiku-5-5 --tools "" --no-session-persistence --output-format json`. We used CLI defaults for sampling and system instructions, with no custom system prompt or seed. We cannot reproduce the provider’s internal settings. For each batch we sent the UTF-8 prompt file, one extra LF, then the four target columns in file order as headerless CSV with minimal quoting and LF line endings. The [batch log](../estimates/2026.1/batches.json) records input hashes and response text. In each run batches are numbered 00 through 12. Batch a05 returned extra text on attempt 0. We retried it once and accepted attempt 1. The input hashes help verify reconstruction. They do not independently timestamp the design.
+
 ## Coverage and limitations
 
-339 of 494 attempted examples passed. The spread rule excluded 155. None were lost to abstention or the $50 ceiling. No manual price edits or overrides were applied. All three opinions agreed on 50 included items. On 204, two agreed. On 85, each differed. The thresholds limit disagreement and keep the project focused on lower-priced examples. They have no tax significance.
+339 of 494 attempted examples passed. The spread rule excluded 155. None were lost to abstention or the $50 ceiling. No manual price edits or overrides were applied. All three opinions agreed on 50 included items. On 204, two agreed. On 85, each differed. Other items in the same batch may influence each answer. The ratio rule is particularly sensitive to dollar rounding at the low end. A $1 to $2 spread fails while $5 to $6 passes. The thresholds limit disagreement and keep the project focused on lower-priced examples. They have no tax significance.
 
 | Category | Catalog | Attempted | Included |
 |---|---:|---:|---:|
@@ -56,7 +60,7 @@ Run the builder without `--check` to regenerate the files. The calculation is re
 | Toys & games | 100 | 29 | 25 |
 | **Total** | **2,011** | **494** | **339** |
 
-After freezing the estimates we compared 18 examples with the [Southern Piedmont standard store menu](https://goodwillsp.org/shop/price-list/). Fourteen estimates were higher and four lower. Fourteen differed by at most $1. This small, selected check compares broad posted categories at one operator. Actual prices paid, condition, markdowns, exceptions and unsold inventory are unknown. It cannot establish accuracy or national bias. No menu amounts entered the release.
+After freezing the estimates we selected 18 examples with recognizable store categories and compared them with the [Southern Piedmont standard store menu](https://goodwillsp.org/shop/price-list/). Fourteen estimates were higher and four lower. Fourteen differed by at most $1. This small, selected check compares broad posted categories at one operator. Actual prices paid, condition, markdowns, exceptions and unsold inventory are unknown. It cannot establish accuracy or national bias. No menu amounts entered the release.
 
 For that check we used catalog IDs ending in 101, 102, 181, 859, 830, 1205, 1222, 1231, 1281, 1402, 1421, 1441, 1490, 1520, 1620, 1806, 1828 and 2002. We used the men's knit category for a polo, adult shoes for sneakers, children's bottoms for kids' jeans and the utensil category for a teaspoon. The menu can change. We welcome independent checks in other markets. The [completed-sale research](donation-date-fmv.md) is a separate project and supplied no prices.
 

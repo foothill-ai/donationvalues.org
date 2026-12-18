@@ -1,6 +1,7 @@
 // The reference edition is separate from the descriptive catalog and private worksheet.
 const dollars = new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
+  style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
+  trailingZeroDisplay: 'stripIfInteger'
 });
 
 async function loadEstimates() {
