@@ -10,7 +10,7 @@
   "condition": "Good used, ordinary wear, clean, working and complete",
   "model": "claude-haiku-5-5",
   "method": "median_of_three_model_opinions",
-  "methodology": "https://github.com/foothill-ai/donationvalues.org/blob/17bf89fe87df35ac8b11387b02b9eb062c551342/docs/reference-estimates.md",
+  "methodology": "https://github.com/foothill-ai/donationvalues.org/blob/17bf89fe87df35ac8b11387b02b9eb062c551342/estimates/2026.1/rules.md",
   "sales_count": 0,
   "notice": "AI opinion only. No sales used. Check comparable local sales, condition and donation date. You choose and document the value. No IRS approval or appraisal.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -29,7 +29,7 @@
     "batches.json": "2f77167207190b628676e33350bde52014e5c3eddeeec11cf5e76a1f1a654c35"
   },
   "files": {
-    "estimates.json": "0f4c53c96e0faa090eb2b1212297fe5e91deebee3680fb9bc6877e5966d98470",
-    "estimates.csv": "54fa224eafb5e6d78f39bf355057da137d297bdd0e931a78861a74c18cdc6677"
+    "estimates.json": "dce01f25514bcc64dcd44eebb67e80c3cd2cecb1ae8fe59c4a4998aeb74c9751",
+    "estimates.csv": "7ab33550a5f078bc1dda2f79b41d223857b31172c2856981e969ed428bb2bb6f"
   }
 }

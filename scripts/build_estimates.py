@@ -14,7 +14,7 @@ OUTPUT = ROOT / "public" / "data" / ("estimates-" + EDITION)
 CATALOG = OUTPUT.parent / "2026.2/catalog.json"
 DATE = "2026-12-18"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-METHOD = "https://github.com/foothill-ai/donationvalues.org/blob/17bf89fe87df35ac8b11387b02b9eb062c551342/docs/reference-estimates.md"
+METHOD = "https://github.com/foothill-ai/donationvalues.org/blob/17bf89fe87df35ac8b11387b02b9eb062c551342/estimates/2026.1/rules.md"
 NOTICE = ("AI opinion only. No sales used. Check comparable local sales, condition and "
           "donation date. You choose and document the value. No IRS approval or appraisal.")
 CONDITION = "Good used, ordinary wear, clean, working and complete"

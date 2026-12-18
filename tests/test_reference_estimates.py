@@ -11,6 +11,45 @@ from scripts import build_estimates as builder
 
 
 class ReferenceEstimates(unittest.TestCase):
+    def test_batch_provenance(self):
+        def read(name):
+            return (builder.BASE / name).read_text(encoding="utf-8")
+
+        targets = list(csv.DictReader(io.StringIO(read("targets.csv"))))
+        opinions = list(csv.DictReader(io.StringIO(read("opinions.csv"))))
+        self.assertEqual([r["id"] for r in targets], [r["id"] for r in opinions])
+        batches = json.loads(read("batches.json"))
+        expected = {}
+        for run in "abc":
+            def order(row):
+                return hashlib.sha256(f"DV-2026.1|{run}|{row['id']}".encode()).digest()
+
+            rows = sorted(targets, key=order)
+            for i in range(0, len(rows), 40):
+                expected[f"{run}{i // 40:02}"] = rows[i:i + 40]
+
+        accepted = {}
+        rejected = []
+        for batch in batches:
+            self.assertEqual(set(batch), {"attempt", "prompt_sha256", "accepted", "response"})
+            key, attempt = batch["attempt"].split("-")
+            rows = expected[key]
+            payload = io.StringIO()
+            csv.writer(payload, lineterminator="\n").writerows(row.values() for row in rows)
+            prompt = read("prompt.txt") + "\n" + payload.getvalue()
+            self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(), batch["prompt_sha256"])
+            if not batch["accepted"]:
+                rejected.append(batch["attempt"])
+                continue
+            self.assertEqual(attempt, "1" if key == "a05" else "0")
+            self.assertNotIn(key, accepted)
+            prices = {r["id"]: r[key[0]] for r in opinions}
+            self.assertEqual(list(csv.reader(io.StringIO(batch["response"]))),
+                             [[r["id"], prices[r["id"]]] for r in rows])
+            accepted[key] = True
+        self.assertEqual(rejected, ["a05-0"])
+        self.assertEqual(set(accepted), set(expected))
+
     def test_limits_and_median(self):
         self.assertEqual(builder.select([175, 100, 143]), (143, "included"))
         self.assertEqual(builder.select([176, 100, 143]), (None, "spread"))
