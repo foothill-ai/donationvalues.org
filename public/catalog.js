@@ -2,6 +2,7 @@
 const byId = id => document.getElementById(id);
 const query = byId('query');
 const category = byId('category');
+const estimated = byId('estimated');
 const results = byId('results');
 const panel = byId('detail');
 const directory = document.querySelector('.directory');
@@ -39,6 +40,16 @@ function selectItem(item, opened) {
   byId('type').textContent = group.category + ' / ' + group.group;
   byId('permalink').href = '#' + item.id;
   byId('permalink').textContent = item.id;
+  const estimate = item.estimate;
+  byId('missing').hidden = Boolean(estimate);
+  byId('reference').hidden = !estimate;
+  if (estimate) {
+    byId('price').textContent = dollars.format(estimate.estimate_cents / 100);
+    byId('unit').textContent = 'for ' + estimate.unit;
+    byId('assumption').textContent = estimate.assumption;
+    byId('inputs').textContent = estimate.inputs_cents.map(n => dollars.format(n / 100)).join(', ');
+    panel.querySelector('details').open = false;
+  }
   byId('record').textContent = group.record;
   byId('inspect').textContent = group.inspect;
   const boat = ['DV-00461', 'DV-00462', 'DV-00463', 'DV-00477'].includes(item.id);
@@ -66,7 +77,7 @@ function render(chosen) {
   const visible = filtered.slice(start, start + pageSize);
   byId('count').textContent = n.toLocaleString('en-US') + (n === 1 ? ' item' : ' items');
   byId('empty').hidden = n > 0;
-  byId('reset-search').hidden = !category.value && !query.value;
+  byId('reset-search').hidden = !category.value && !query.value && !estimated.checked;
   byId('pages').hidden = n <= pageSize;
   byId('prev').disabled = !page;
   byId('next').disabled = start + pageSize >= n;
@@ -84,6 +95,15 @@ function render(chosen) {
     description.textContent = item.group.category + ' · ' + item.group.group;
     label.append(title, description);
     link.append(label);
+    if (item.estimate) {
+      const amount = document.createElement('span');
+      amount.className = 'quote';
+      amount.textContent = dollars.format(item.estimate.estimate_cents / 100);
+      const note = document.createElement('small');
+      note.textContent = 'AI · ' + item.estimate.unit;
+      amount.append(note);
+      link.append(amount);
+    }
     li.append(link);
     results.append(li);
   }
@@ -101,6 +121,7 @@ function search() {
   const term = words(query.value).replace(/^(?:mens?|womens?|ladies|adult) /, '');
   const parts = term.split(' ');
   filtered = items.filter(item => !category.value || category.value === item.group.category);
+  if (estimated.checked) filtered = filtered.filter(item => item.estimate);
   if (term) {
     const matches = filtered.map(item => ({item, rank: score(item, term, parts)}))
       .filter(match => match.rank).sort((a, b) => a.rank - b.rank);
@@ -112,6 +133,14 @@ function search() {
 
 function followLink() {
   const id = location.hash.slice(1);
+  if (id === 'estimates') {
+    category.value = query.value = '';
+    estimated.checked = !byId('limit').hidden;
+    filtered = estimated.checked ? items.filter(item => item.estimate) : items;
+    page = 0;
+    render();
+    return;
+  }
   if (!id || id === 'download' || id === 'main') return;
   const item = items.find(row => row.id === id);
   if (!item) {
@@ -121,6 +150,7 @@ function followLink() {
   }
   if (!filtered.includes(item)) {
     category.value = query.value = '';
+    estimated.checked = false;
     filtered = items;
   }
   page = Math.floor(filtered.indexOf(item) / pageSize);
@@ -135,7 +165,7 @@ function pageBy(amount) {
   byId('count').scrollIntoView({block: 'start'});
 }
 
-function init(data) {
+function init([data, estimates]) {
   if (data.edition !== '2026.2' || data.items.length !== data.item_count) throw Error('Bad catalog');
   const popular = ['Winter coat', 'Jeans', 'Table lamp', 'Toaster', 'T-shirt', 'Sofa',
     'Dining chair', 'Sneakers', 'Pressure cooker', 'Laptop'];
@@ -148,6 +178,20 @@ function init(data) {
     return {...item, group, names, direct, broad, order: order < 0 ? popular.length : order};
   }).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'en-US'));
 
+  const catalog = new Map(items.map(item => [item.id, item]));
+  if (estimates && [...estimates.values()].every(row => {
+    const item = catalog.get(row.id);
+    return item && row.name === item.name && row.category === item.group.category;
+  })) {
+    for (const item of items) item.estimate = estimates.get(item.id);
+    byId('coverage').textContent = estimates.size.toLocaleString('en-US');
+    byId('limit').hidden = false;
+  } else {
+    byId('unavailable').hidden = false;
+    byId('missing').textContent = 'AI estimates are temporarily unavailable.';
+  }
+  estimated.checked = false;
+  estimated.addEventListener('change', search);
   for (const name of [...new Set(items.map(item => item.group.category))].sort()) {
     category.add(new Option(name, name));
   }
@@ -157,6 +201,7 @@ function init(data) {
   for (const button of [...byId('examples').querySelectorAll('button'), byId('reset-search')]) {
     button.addEventListener('click', () => {
       category.value = '';
+      if (button.id) estimated.checked = false;
       query.value = button.id ? '' : button.textContent;
       search();
       query.focus();
@@ -178,9 +223,11 @@ function init(data) {
   followLink();
 }
 
-fetch('data/2026.2/catalog.json').then(response => {
+const catalogData = fetch('data/2026.2/catalog.json').then(response => {
   if (!response.ok) throw Error('Unavailable');
   return response.json();
-}).then(init).catch(() => {
+});
+const referenceData = typeof loadEstimates === 'function' ? loadEstimates().catch(() => null) : null;
+Promise.all([catalogData, referenceData]).then(init).catch(() => {
   byId('count').textContent = 'The catalog couldn’t load. Refresh or try the downloads below.';
 });

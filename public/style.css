@@ -230,3 +230,18 @@ footer .brand { font-size: 22px; margin-right: auto; }
   #records { break-before: page; }
   .split > div + div { margin-top: 10pt; }
 }
+.samples { margin-top: 24px; max-width: min(40vw, 500px); }
+.samples p { color: var(--muted); font-size: 14px; }
+#sample-items { display: flex; margin-top: 8px; gap: 10px 20px; flex-wrap: wrap; }
+#sample-items a { display: grid; color: var(--ink); text-decoration: none; font-size: 15px; }
+#sample-items a + a { border-left: 1px solid #cfbfa8; padding-left: 20px; }
+#sample-items a:hover { text-decoration: underline; }
+#sample-items strong { color: var(--rust); font: 32px/1.2 var(--serif); letter-spacing: -.04em; }
+@media (max-width: 980px) {
+  #sample-items { gap: 10px; }
+  #sample-items a + a { padding-left: 10px; }
+  #sample-items a { font-size: 14px; }
+}
+@media (max-width: 740px) {
+  .samples { max-width: none; }
+}

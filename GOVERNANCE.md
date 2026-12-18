@@ -4,7 +4,7 @@ DonationValues.org aims to help U.S. donors estimate the fair market value of ev
 
 ## Equal access
 
-Everyone gets the same guide files, supporting public evidence and corrections at the same time, on the same terms. DeductIt gets no early access, exclusive prices or private feed from the project. Other developers can use the same releases in commercial products. Donors can use the guide without a DeductIt account.
+Everyone gets the same catalog, AI reference estimates, sales research releases, supporting public evidence and corrections at the same time, on the same terms. DeductIt gets no early access, exclusive prices or private feed from the project. Other developers can use the same releases in commercial products. Donors can use the guide without a DeductIt account.
 
 Maintainers may need to inspect unpublished data to evaluate a source. That access is for project research and quality checks only. Private records and permission agreements stay out of Git and out of product feeds.
 
@@ -18,9 +18,11 @@ Anyone can [open an issue](https://github.com/foothill-ai/donationvalues.org/iss
 
 ## How AI fits into a release
 
-Our goal is to automate routine valuation research. AI can classify item descriptions and compare possible matches with prices hidden. Software checks the dates and evidence, calculates the result and records how to reproduce it. If the evidence falls short, the system withholds the estimate. The current [research pilot](docs/research-pilot.md) tests only part of this process and cannot publish prices.
+**AI reference estimates** offer starting amounts for specific examples of used goods. Publish the date, market, unit, condition assumptions, model, prompt, selection rules, answers and calculation. Label these amounts as AI estimates wherever we show them. [Edition 2026.1](docs/reference-estimates.md) uses three sessions of the same model and no observed sales. Agreement measures consistency. Error against actual paid prices remains unknown. These amounts cannot count as comparable sales or fill the donor’s chosen value.
 
-Maintainers verify source permissions, approve and test the method, audit samples and investigate errors. The design requires no individual sign-off on each routine estimate. Before releasing values, publish the validation criteria and results, including the share of items we can price, typical errors and whether estimates tend to run high or low. Report gaps by market, period and item type, including any limits on what we know about unsold items.
+**Estimates based on completed sales** require separate evidence and validation. AI can classify item descriptions and compare possible matches with prices hidden. Software checks the dates and evidence, calculates the result and records how to reproduce it. If the evidence falls short, the system withholds the estimate. The current [research pilot](docs/research-pilot.md) tests only part of this process and cannot publish prices.
+
+Maintainers verify source permissions, approve and test the method, audit samples and investigate errors. The design requires no individual sign-off on each routine estimate. Before releasing estimates based on sales, publish the validation criteria and results, including the share of items we can price, typical errors and whether estimates tend to run high or low. Report gaps by market, period and item type, including any limits on what we know about unsold items.
 
 Each release must identify the tax year, covered dates and markets, method version, sources, permissions, attribution, limitations and changes since the prior release. Publish enough evidence for others to check the calculation. A donor decides whether the comparison fits their property and keeps their own supporting records.
 

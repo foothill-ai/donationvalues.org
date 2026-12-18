@@ -6,11 +6,12 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Donation item catalog | DonationValues.org</title>
-  <meta name="description" content="Look up 2,011 kinds of donated items. Find details to record, wear to check and a printable worksheet. Guide prices are still in development.">
+  <meta name="description" content="Look up 2,011 kinds of donated items. Find details to record, wear to check and a printable worksheet. Explore AI estimates for selected items and check how we calculated them.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="catalog.css">
   <script src="menu.js" defer></script>
+  <script src="estimates.js" defer></script>
   <script src="catalog.js" defer></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
       <div class="wrap">
         <p class="kicker">U.S. item catalog · 2026</p>
         <h1>What did you <em>donate?</em></h1>
-        <p>Find the details to record for your gift. Guide prices aren’t available yet.</p>
+        <p>These AI estimates are starting points for ordinary U.S. thrift stores. They use no sales data. Compare similar items sold in your market around your donation date before choosing a value.</p>
         <div class="filters" role="search">
           <div class="search">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -41,7 +42,11 @@
           </div>
           <select id="category" aria-label="Filter by category" disabled><option value="">All categories</option></select>
         </div>
-        <div id="examples" hidden>Try <button>Winter coat</button><button>Jeans</button><button>Table lamp</button><button>Toaster</button></div>
+        <div class="options">
+          <label id="limit" hidden><input id="estimated" type="checkbox"> <span>Only items with AI estimates (<span id="coverage"></span>)</span></label>
+          <p class="small" role="status" id="unavailable" hidden>Estimates couldn’t load. You can still browse the catalog or <a href="#download">try the downloads</a>.</p>
+          <div id="examples" hidden>Try <button>Winter coat</button><button>Jeans</button><button>T-shirt</button><button>Toaster</button></div>
+        </div>
         <noscript>Enable JavaScript to search or <a href="#download">download the catalog</a>.</noscript>
       </div>
     </section>
@@ -53,7 +58,7 @@
         </div>
         <div id="empty" hidden>
           <h2>Can’t find it?</h2>
-          <p>Try a shorter name or a different category. You can also <a href="worksheet.html">describe it yourself</a>.</p>
+          <p>Try a shorter name or clear the filters. You can also <a href="worksheet.html">describe it yourself</a>.</p>
         </div>
         <ul id="results" aria-label="Items"></ul>
         <div id="pages" hidden>
@@ -69,6 +74,20 @@
           <a id="permalink" aria-label="Permanent link to this item" title="Permanent item link"></a>
         </div>
         <h2 id="selected" tabindex="-1"></h2>
+        <p class="small" id="missing">No AI estimate for this item. Use the details below to find similar sales.</p>
+        <div id="reference" hidden>
+          <p class="kicker">AI estimate · U.S. thrift store</p>
+          <p class="amount"><strong id="price"></strong> <span id="unit"></span></p>
+          <p id="assumption"></p>
+          <p>Assumes a clean, complete item in working order with ordinary wear.</p>
+          <p class="small">We used no sales or external data. You choose and support the fair market value for your donation date. This guide has no IRS approval and can’t replace an appraisal.</p>
+          <details>
+            <summary>How we got this figure</summary>
+            <p>We asked the same AI model in three independent sessions. The answers were <strong id="inputs"></strong>. We took the middle amount after sorting. All three answers can be wrong.</p>
+            <a href="method.html">See the jeans example →</a>
+          </details>
+          <p class="small">Edition 2026.1 · December 18, 2026</p>
+        </div>
         <div class="tip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h7M4 5v15h15v-7M9 15l1-4 9-9 3 3-9 9-4 1Zm8-11 3 3"/></svg>
           <div><h3>What to record</h3><p id="record"></p></div>
@@ -92,9 +111,18 @@
     </div>
     <section class="downloads" id="download">
       <div class="wrap">
-        <p class="kicker">Open data · Edition 2026.2</p>
-        <h2>Download the catalog</h2>
-        <p>Get all 2,011 items, alternate names and condition prompts. This edition contains no prices. Credit DonationValues.org and note changes under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p class="kicker">Open data</p>
+        <h2>Download the guide</h2>
+        <h3>AI estimates · 2026.1</h3>
+        <p>Get each estimate, its three model responses and the assumptions for one unit. Match the item ID to the catalog.</p>
+        <div class="files">
+          <a download href="data/estimates-2026.1/estimates.csv">Estimates CSV ↓</a>
+          <a download href="data/estimates-2026.1/estimates.json">Estimates JSON ↓</a>
+          <a href="data/estimates-2026.1/manifest.json">Version and checksums</a>
+          <a href="method.html">Method and limitations →</a>
+        </div>
+        <h3>Item catalog · 2026.2</h3>
+        <p>Get all 2,011 items, alternate names and condition prompts. These files contain no prices. For both releases, credit DonationValues.org and note changes under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
         <div class="files">
           <a download href="data/2026.2/catalog.csv">CSV ↓</a>
           <a download href="data/2026.2/catalog.json">JSON ↓</a>

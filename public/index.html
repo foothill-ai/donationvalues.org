@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DonationValues.org | Item catalog and donation worksheet</title>
-  <meta name="description" content="Search 2,011 donation items and print a worksheet for your records. See how we’re testing AI to compare resale prices and build a free U.S. donation value guide.">
+  <title>DonationValues.org | Donation value guide and worksheet</title>
+  <meta name="description" content="Look up AI estimates for everyday donations, check comparable sales and print a private worksheet. Search 2,011 items in the free U.S. catalog.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="menu.js" defer></script>
+  <script src="estimates.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -21,7 +22,7 @@
         <a href="#method">Our method</a>
         <a href="#checklist">Donor checklist</a>
         <a href="#sources">Data sources</a>
-        <a class="github" href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/README.md">
+        <a class="github" href="https://github.com/foothill-ai/donationvalues.org/blob/main/README.md">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.2-1.19 3.2-1.19.62 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.1 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
           GitHub <span aria-hidden="true">↗</span>
         </a>
@@ -33,54 +34,63 @@
       <img class="still" src="assets/donation-box.webp" width="1536" height="1024" fetchpriority="high" alt="A donation box filled with folded clothes and books, with a mug beside it.">
       <div class="wrap">
         <div class="copy">
-          <p class="status">2,011 items · No prices yet</p>
+          <p class="status">U.S. donation guide · 2026</p>
           <h1 id="intro">What’s your<br>donation <em>worth?</em></h1>
-          <p class="lead">A receipt for “one bag of clothing” leaves you to figure out what the coat inside was worth. Find your item, see what details matter and keep a record of the sales you compare.</p>
-          <p class="today">Already donated? <a href="worksheet.html">Record your evidence</a> and print a copy for your tax records.</p>
-          <div class="actions">
-            <a class="button" href="catalog.html">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              Find an item
-            </a>
-            <a class="tour" href="#checklist">Donor checklist <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <p class="lead">Start with an AI estimate for a common secondhand item. Then check what similar items in the same condition sold for near you when you donated.</p>
+          <div class="samples" hidden>
+            <p>AI estimates · No sales data</p>
+            <div id="sample-items"></div>
           </div>
+          <div class="actions">
+            <a class="button" href="catalog.html#estimates">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              Browse estimates
+            </a>
+            <a class="tour" href="catalog.html">All 2,011 items →</a>
+          </div>
+          <p class="today">Keep your comparisons in a <a href="worksheet.html">private worksheet</a>.</p>
         </div>
       </div>
     </section>
     <section class="wrap section" id="method">
       <p class="kicker">Our methodology</p>
       <h2>From a donated coat to a fair value</h2>
-      <p>A price list might give you a wide range for winter coats. How do you choose a figure you can explain on your tax return? Our goal is a simple guide that lets you check the sales behind each estimate.</p>
-      <p>We’re testing a way to estimate <strong>fair market value</strong> — the price an informed buyer and seller would agree on the day you donated the item, with neither under pressure to act.</p>
+      <p>Your receipt might say “one bag of clothing.” To value the winter coat inside, think about what an informed buyer and seller would agree to on the day you donated it, with neither under pressure to act. That’s <strong>fair market value</strong>.</p>
+      <p>Our estimates assume clean, complete items in working order with ordinary wear. You decide what fits your gift and keep the evidence for the value you choose.</p>
       <div class="steps">
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 6-13 7 5 12 6-3v19h20V22l6 3 5-12-13-7c-2 9-14 9-16 0Z"/><path d="M16 6q8 3 16 0M15 37h18M28 20h6v6l-3 2-3-2Z"/></svg>
           <h3>Describe the coat</h3>
-          <p>Is it wool or polyester? Does the zipper work? We start with details that affect resale value, including size, brand, condition and wear.</p>
+          <p>Is it wool or polyester? Does the zipper work? Note the size and brand. Photograph the label and any wear.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="m31 31 12 12M24 14h-5.5a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6H16m4-15v3m0 12v3"/></svg>
           <h3>Find similar sales</h3>
-          <p>We look for comparable coats sold in the same market on or shortly before your donation date. We count what buyers paid after discounts and exclude asking prices, returns and duplicates.</p>
+          <p>Look for coats sold in your market on or shortly before your donation date. Check what buyers paid after discounts. Leave out asking prices, returns and duplicates.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5h21l9 9v9M8 5v37h16M28 5v11h10M15 21h10m-10 7h5m-5 7h4"/><circle cx="34" cy="34" r="10"/><path d="m29 34 3 3 7-7"/></svg>
-          <h3>Check the matches</h3>
-          <p>Could a lightweight rain jacket slip in among the winter coats? AI checks the descriptions with prices hidden. If enough sales qualify, software calculates the median price.</p>
+          <h3>Explain your choice</h3>
+          <p>Which coat was closest to yours? A lightweight rain jacket may turn up alongside wool coats. Save the sales that fit and explain any differences in your <a href="worksheet.html">worksheet</a>.</p>
         </article>
       </div>
       <details>
-        <summary>What does AI do?</summary>
-        <p>We want AI to do the routine work of finding and comparing similar items. Our pilot starts with prepared records. Software filters them by date, market and item details. Two AI models from the same provider then review each remaining description separately, without seeing the price or each other’s answers.</p>
-        <p>If they disagree or a key detail is missing, the item stays unpriced. Both models can make the same mistake, so we’ll test their decisions against examples people have checked. The prices in a future estimate must come from documented sales.</p>
+        <summary>Where do the AI estimates come from?</summary>
+        <p>We asked the same AI model to estimate a U.S. secondhand price in three independent sessions. We sorted the answers and published the middle one. We used no outside data or sales records. Even if all three answers agree, the model can be wrong.</p>
+        <p>Open an item to see the unit, assumptions and three answers. <a href="method.html">How we chose the 339 estimates →</a></p>
       </details>
       <details>
-        <summary>How many sales are enough?</summary>
+        <summary>How does the separate sales research work?</summary>
+        <p>We want AI to do the routine work of finding and comparing similar items. Our pilot starts with prepared records. Software filters them by date, market and item details. Two AI models from the same provider then review each remaining description separately, without seeing the price or each other’s answers.</p>
+        <p>If they disagree or a key detail is missing, the item stays unpriced. Both models can make the same mistake, so we’ll test their decisions against examples people have checked. This pilot supplies none of the guide’s AI estimates.</p>
+      </details>
+      <details>
+        <summary>How many sales does the pilot require?</summary>
         <p>Our pilot requires at least five qualifying sales from at least three independent sellers. No seller can account for more than half. We start with the 90 days ending on the donation date. If we need more evidence, we can look back up to 180 days when the season and market still fit.</p>
         <p>In our fictional example, six sales turn up for a coat donated on June 30. One buyer got a refund and another coat sold on July 1. That leaves four sales, so we give no estimate.</p>
       </details>
       <details>
-        <summary>How would I check an estimate?</summary>
+        <summary>How would the pilot calculate a price?</summary>
         <p>Imagine five sales qualify. Put the prices in order from lowest to highest, excluding separately stated tax, shipping and fees. The third price is the median. The second and fourth prices mark the range covering the middle half of sales.</p>
         <p>We plan to show which sales we used, their dates and market, how many sellers they represent and what we couldn’t verify. Keep the guide edition and comparisons you relied on with your donation records.</p>
       </details>
@@ -90,7 +100,7 @@
         <p>If you recently bought the same coat secondhand from an unrelated seller and its condition and market haven’t changed, your purchase receipt may be stronger evidence than a general estimate.</p>
         <p><a href="https://www.irs.gov/publications/p561">IRS Publication 561 · Determining the Value of Donated Property ↗</a></p>
       </details>
-      <p class="small">We’ve tested <a href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/docs/market-context.md">AI matching on a real resale catalog</a>. We still use fictional sales to test the calculation. We need permission to share real transaction evidence and a way to measure accuracy before publishing prices.</p>
+      <p class="small">We’ve tested <a href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/docs/market-context.md">AI matching on a real resale catalog</a>. We still use fictional sales to test the calculation. We need permission to share real transaction evidence and a way to measure accuracy before publishing estimates based on sales.</p>
       <p><a href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/docs/donation-date-fmv.md">Read the full pilot methodology on GitHub ↗</a></p>
     </section>
     <section id="checklist">
@@ -155,9 +165,10 @@
     <section id="sources">
       <div class="wrap section split">
         <div>
-          <p class="kicker">Research in progress</p>
+          <p class="kicker">Open data · 2026</p>
           <h2>Data sources</h2>
-          <p>We have no approved sales sources or release date for 2026 values. If you’re preparing a return now, save the receipts, photos and comparable sales you used to support your estimate.</p>
+          <p>The guide includes original AI estimates for selected items and a catalog of 2,011 items. We’re looking for sales records to test our separate research method.</p>
+          <p><a href="catalog.html#download">Download estimates and catalog →</a></p>
         </div>
         <div>
           <h3>Thrift and consignment sales</h3>
@@ -165,7 +176,7 @@
           <h3>Online resale data</h3>
           <p>A listing tells us what a seller asked. We need the price the buyer actually paid and enough detail to check the match. A market average alone can’t tell us whether a coat was worn, new or missing its lining.</p>
           <h3>Open data</h3>
-          <p>We plan to publish free CSV and JSON files by tax year under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each release will document its sources, coverage and limitations.</p>
+          <p>The CSV and JSON files are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit DonationValues.org, link the license and describe your changes.</p>
         </div>
       </div>
     </section>
@@ -188,7 +199,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">DonationValues<span>.org</span></a>
       <p>Maintained by <a href="https://foothill.ai">Foothill AI</a></p>
-      <a href="https://github.com/foothill-ai/donationvalues.org/blob/9f526c1cd8d0c9eecfb0ba2a82f396dca67171fb/GOVERNANCE.md">Project governance ↗</a>
+      <a href="https://github.com/foothill-ai/donationvalues.org/blob/main/GOVERNANCE.md">Project governance ↗</a>
     </div>
   </footer>
 </body>

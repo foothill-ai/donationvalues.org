@@ -8,11 +8,13 @@ Proposal for [issue #3](https://github.com/foothill-ai/donationvalues.org/issues
 
 We propose starting with ordinary used clothing and household goods donated outright to qualifying organizations. The guide would give the donor an estimate and the evidence behind it. The donor decides what to claim and keeps records supporting the gift. Qualified appraisals require a qualified appraiser. Seek specialist guidance for vehicles, securities, art, antiques, collectibles, business inventory, unusual or high-value property and partial interests.
 
-This is a proposed public method. The [software pilot](research-pilot.md) compares one unit at a time against prepared records. It cannot search for sales or publish prices. The offline demo uses fixed labels for fictional sales. The optional AI run asks two models from the same provider to assess the matches separately.
+This proposal covers estimates based on completed sales. The [AI reference estimates](reference-estimates.md) use a separate method. The [software pilot](research-pilot.md) compares one unit at a time against prepared records. It cannot search for sales or publish prices. The offline demo uses fixed labels for fictional sales. The optional AI run asks two models from the same provider to assess the matches separately.
 
 [Governance](../GOVERNANCE.md) describes who approves sources, methods and releases. [Application integration](consumer-integration.md) is a separate design proposal for tools that use the public guide.
 
 ## What can I use today?
+
+The [catalog](https://donationvalues.org/catalog.html#estimates) shows AI starting amounts for selected items as of December 18, 2026. These are model opinions with no observed sales behind them. Check the unit and condition assumptions before comparing an example with your gift. Never count the amount or any of the three model answers as a sale.
 
 The [private worksheet](https://donationvalues.org/worksheet.html) lets you print your own evidence even if the guide has no price for your item. Keep the receipt for the exact item separate from other sales. With a few comparisons, keep each one and explain the differences. If enough sales you confirm pass the date, count and seller checks, the worksheet shows their sample median and middle half. It uses only the initial 90 days. It cannot verify transactions, run the AI checks or choose a value for you.
 

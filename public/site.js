@@ -25,3 +25,22 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => {
   closedSections.forEach(section => section.open = false);
 });
+
+Promise.resolve().then(() => loadEstimates()).then(estimates => {
+  document.querySelector('.status').textContent =
+    'U.S. guide · ' + estimates.size.toLocaleString('en-US') + ' AI estimates';
+  const samples = document.querySelector('#sample-items');
+  for (const name of ['Winter coat', 'Jeans', 'Toaster']) {
+    const item = [...estimates.values()].find(row => row.name === name);
+    if (!item) continue;
+    const link = document.createElement('a');
+    link.href = 'catalog.html#' + item.id;
+    const price = document.createElement('strong');
+    price.textContent = dollars.format(item.estimate_cents / 100);
+    link.append(name, price);
+    samples.append(link);
+  }
+  document.querySelector('.samples').hidden = !samples.childElementCount;
+}).catch(() => {
+  document.querySelector('.status').textContent = 'U.S. guide · Estimates unavailable';
+});

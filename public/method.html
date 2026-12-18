@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we estimate resale prices | DonationValues.org</title>
+  <meta name="description" content="See how three AI estimates for a pair of jeans became a $7 reference price, why we withheld 155 estimates and how to check your own donation.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="method.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt="">DonationValues<span>.org</span></a>
+      <button class="menu" hidden aria-expanded="false" aria-controls="navigation">Menu <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="catalog.html">Item catalog</a>
+        <a href="method.html" aria-current="page">Our method</a>
+        <a href="index.html#checklist">Donor checklist</a>
+        <a href="worksheet.html">Worksheet</a>
+        <a class="github" href="#download">Download <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <div class="wrap">
+        <p class="kicker">U.S. reference estimates · Edition 2026.1</p>
+        <h1>Where did the <em>$7</em> come from?</h1>
+        <p>We asked what a shopper might pay for a pair of jeans at an ordinary U.S. thrift store on December 18, 2026. The $7 in our guide is an AI estimate. We used no sales, price lists or other external data.</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="example">
+        <div>
+          <h2>One pair of jeans</h2>
+          <p>Picture an everyday adult brand with intact seams and fastenings. We gave that description to the same AI model, Claude Haiku 5.5, in three independent sessions.</p>
+          <p>The answers came back as $5, $8 and $7. We sorted them and took the middle amount, called the median. The model can make the same mistake all three times.</p>
+        </div>
+        <figure>
+          <figcaption>AI estimates, lowest to highest</figcaption>
+          <ol><li>$5</li><li><strong>$7</strong><span>Median</span></li><li>$8</li></ol>
+          <a href="catalog.html#DV-01421">See jeans in the catalog →</a>
+        </figure>
+      </section>
+      <section>
+        <h2>Which items made the cut?</h2>
+        <p>We chose 494 everyday items from the 2,011 in our catalog. Each estimate covers the unit shown, such as one pair or one set. We assumed clean, complete goods in working order with ordinary wear. We excluded collectibles, premium goods, sales tax, shipping and special promotions.</p>
+        <p>We set three rules in advance. We’d withhold an estimate if the model declined to answer, the highest answer exceeded 1.75 times the lowest or the median exceeded $50.</p>
+        <p><strong>We published 339 estimates.</strong> The other 155 had too much variation. No session declined to answer and no median exceeded $50. These limits keep the guide focused on lower prices. They can’t tell us how close the estimates are to real sales.</p>
+      </section>
+      <section>
+        <h2>How to check your donation</h2>
+        <p>Compare the description with what you gave. A broken zipper or a designer label could make the jeans example a poor fit. Look for similar items in similar condition that sold in your market around your donation date. Check what buyers actually paid.</p>
+        <p>You choose and support the fair market value on the day you donated. Save your evidence and explain your choice in the <a href="worksheet.html">private worksheet</a>. The IRS hasn’t approved this guide. An AI estimate can’t replace a required qualified appraisal.</p>
+        <p class="small">See <a href="https://www.irs.gov/publications/p561">IRS Publication 561 on valuing donated property ↗</a> and <a href="https://www.irs.gov/publications/p526">Publication 526 on contributions and records ↗</a>.</p>
+      </section>
+      <section id="download">
+        <h2>Check the numbers</h2>
+        <p>Each file includes the three answers in cents for every published item. Our <a href="index.html#method">separate study of comparable sales</a> supplied none of these amounts.</p>
+        <div class="files">
+          <a download href="data/estimates-2026.1/estimates.csv">Estimates CSV ↓</a>
+          <a download href="data/estimates-2026.1/estimates.json">Estimates JSON ↓</a>
+          <a href="data/estimates-2026.1/manifest.json">Manifest and checksums</a>
+          <a href="https://github.com/foothill-ai/donationvalues.org/blob/main/docs/reference-estimates.md">Technical notes ↗</a>
+        </div>
+        <p class="small">For reuse, credit DonationValues.org, U.S. reference estimates 2026.1, link to <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and describe any changes.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="index.html">DonationValues<span>.org</span></a>
+    <p>Maintained by <a href="https://foothill.ai">Foothill AI</a></p>
+    <a href="https://github.com/foothill-ai/donationvalues.org/issues/new">Suggest a correction ↗</a>
+  </div></footer>
+</body>
+</html>

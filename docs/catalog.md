@@ -4,6 +4,8 @@ Edition 2026.2 · December 17, 2026 · [CSV](../public/data/2026.2/catalog.csv) 
 
 **2,011 item types, 100 groups, 20 categories and no valuations.** This edition helps donors describe ordinary goods, identify wear and find comparable sales. It covers the U.S. and uses the 2026 tax year to identify the catalog edition. It contains no transaction dates, market samples or estimates for any donation date.
 
+The site displays [AI reference estimates 2026.1](reference-estimates.md) alongside selected entries in catalog 2026.2. The two datasets have separate edition numbers. The [catalog preview](../public/data/2026.1/catalog.json) also numbered 2026.1 is an earlier item list.
+
 For example, search for “couch” to find **Sofa**. Record its measurements, upholstery and frame material. Check the cushions for stains and the joints for movement. A sofa and a sleeper sofa have different entries. A label alone cannot establish that two sofas are comparable.
 
 ## Changes from the preview
@@ -23,7 +25,9 @@ Original catalog data is available under [CC BY 4.0](https://creativecommons.org
 1. Start with `data/catalog.json` relative to the site root. Check `kind` (`item_catalog`), `schema_version` (1), `tax_year`, `market` and `edition`. The `files` keys are paths relative to the manifest. Check each file's SHA-256 against its value before importing.
 2. Choose JSON for the structured catalog or CSV for a flat view. Both use UTF-8. In JSON, join each item's `group_id` to `groups` for its category, group name and prompts. The CSV repeats those fields and joins alternate names with a vertical bar. JSON also includes optional prompts for describing wear. They are descriptive language, independent of tax eligibility or any pricing tier.
 3. Keep the stable `id` and edition with a selection. The ID is independent of its position, wording or group. Link to `catalog.html#DV-01520` for the winter coat. The worksheet accepts the same fragment and looks up only known item names. Keep donor details out of URLs.
-4. Every item has `status: "unpriced"`. The `unit_fmv_cents` field is JSON null or a blank CSV cell. Leave the suggested value empty. Never convert missing values to zero, transfer a previous year's prices or infer condition tiers from a range. Donor decisions stay private. [Application integration](consumer-integration.md)
+4. Every item has `status: "unpriced"`. The `unit_fmv_cents` field is JSON null or a blank CSV cell. Keep those fields unchanged. Never convert missing values to zero, transfer a previous year's prices or infer condition tiers from a range. Donor decisions stay private. [Application integration](consumer-integration.md)
+
+To show an optional AI estimate, match the catalog `id` to the same `id` in the [estimate file](../public/data/estimates-2026.1/estimates.json). Preserve both editions. Show the date, unit and assumptions with the AI label. A missing match means no estimate. Keep the worksheet’s chosen value blank for the donor.
 
 ## Maintaining the files
 

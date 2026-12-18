@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "ai_reference_estimates",
+  "edition": "2026.1",
+  "catalog_edition": "2026.2",
+  "as_of": "2026-12-18",
+  "tax_year": 2026,
+  "market": "US thrift store",
+  "currency": "USD",
+  "condition": "Good used, ordinary wear, clean, working and complete",
+  "model": "claude-haiku-5-5",
+  "method": "median_of_three_model_opinions",
+  "methodology": "https://github.com/foothill-ai/donationvalues.org/blob/main/docs/reference-estimates.md",
+  "sales_count": 0,
+  "notice": "AI opinion only. No sales used. Check comparable local sales, condition and donation date. You choose and document the value. No IRS approval or appraisal.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "DonationValues.org, U.S. reference estimates 2026.1",
+  "source": "https://donationvalues.org/",
+  "item_count": 339,
+  "screening": {
+    "included": 339,
+    "spread": 155
+  },
+  "inputs": {
+    "targets.csv": "e69c84f9ec86c84f1b9818ceabb7d4269a9b2e2ee36efa43ae4d2163d1cd00bc",
+    "prompt.txt": "0599695a7c4214a091931727ecc9a92a1da4dbc08072576abb01af67e5fe78b8",
+    "rules.md": "2ea07edc16db8bff7283f9a635f0989e8102782384cc949dc274337324354c6a",
+    "opinions.csv": "fd508215f93f9fc7f10b30e24e4cdf2d8d85b7106b0f0c51b6275a6208cc5d51"
+  },
+  "files": {
+    "estimates.json": "3ad47b5fdbc0cfc1d1e7f632f77c1f8af169c0b88c4da08115542edbe31e54fa",
+    "estimates.csv": "433d2b2d1e4beb78aeb2e2fb4a8208a56d7adaf9d1a938c20730149bc95915ce"
+  }
+}
