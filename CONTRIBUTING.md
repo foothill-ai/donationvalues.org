@@ -25,7 +25,7 @@ Please wait for maintainers to confirm reuse rights before submitting any third-
 
 Identify the affected item, source and release or pilot version. Explain what went wrong, what you expected and how someone else could check it. Link to public evidence or use a small fictional example. Preserve the original source values and assumptions so any correction can be traced.
 
-For an [AI reference estimate](docs/reference-estimates.md), include the item ID, estimate edition, unit and assumption you checked. Explain whether the example is ambiguous, the calculation looks wrong or the amount seems implausible. A link to public evidence helps. Keep proposed changes to the selection rules separate from corrections to a published calculation.
+For a [guide value](docs/reference-estimates.md), include the item ID, guide edition, unit and assumption you checked. Explain whether the example is ambiguous, the calculation looks wrong or the amount seems implausible. A link to public evidence helps. Keep proposed changes to the selection rules separate from corrections to a published calculation.
 
 For software changes, include the relevant example and run the [offline checks](README.md#for-developers). Particularly helpful examples include accessories mistaken for whole items, refunded sales and items sold after the gift date.
 

@@ -2,22 +2,22 @@
 
 [Item catalog](https://donationvalues.org/catalog.html) · [Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Sales research](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
 
-[DonationValues.org](https://donationvalues.org/) is a free, open guide for U.S. donors. [Browse AI estimates](https://donationvalues.org/catalog.html#estimates) for selected everyday goods or search the full catalog of 2,011 item types in 20 categories.
+[DonationValues.org](https://donationvalues.org/) is a free, open guide for U.S. donors. [Browse guide values](https://donationvalues.org/catalog.html#estimates) for selected everyday goods or search the full catalog of 2,011 item types in 20 categories.
 
-## AI reference estimates · 2026.1
+## Guide values · 2026.1
 
-**What might a shopper pay at an ordinary U.S. thrift store on December 18, 2026?** We asked Claude Haiku 5.5 in three separate sessions, assuming clean, complete, working items in good used condition with ordinary wear. Each published entry shows the unit, assumptions, three answers and the middle amount.
+**What might a shopper pay at an ordinary U.S. thrift store on December 18, 2026?** We asked the AI model Claude Haiku 5.5 in three separate sessions, assuming clean, complete, working items in good used condition with ordinary wear. Each published entry shows the unit, assumptions, three answers and the middle amount.
 
 Use that amount as a starting point. We used no observed sales. Even three identical answers can be wrong, and we don’t know how far the estimates are from prices people actually paid. The IRS hasn’t approved these estimates. They don’t establish fair market value for your gift. Check comparable sales near you around the donation date and keep the evidence for the value you choose.
 
-- **AI estimates 2026.1** · [CSV](public/data/estimates-2026.1/estimates.csv) · [JSON](public/data/estimates-2026.1/estimates.json) · [Manifest](public/data/estimates-2026.1/manifest.json) · [Method and exclusions](docs/reference-estimates.md)
+- **Guide values 2026.1** · [CSV](public/data/estimates-2026.1/estimates.csv) · [JSON](public/data/estimates-2026.1/estimates.json) · [Manifest](public/data/estimates-2026.1/manifest.json) · [Method and exclusions](docs/reference-estimates.md)
 - **Item catalog 2026.2** · [Download CSV](https://donationvalues.org/data/2026.2/catalog.csv) · [Download JSON](https://donationvalues.org/data/2026.2/catalog.json) · [Edition notes and data format](docs/catalog.md)
 
 The catalog can fill in the item name on the [private worksheet](https://donationvalues.org/worksheet.html). You enter the value. Keep a purchase record, compare sales you found and explain your choice. You can print the record even if you have only one receipt. The site doesn’t save your entries or send them to an AI service.
 
 ## Research on completed sales
 
-Our separate research pilot compares sales for a specific donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and checked our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. The pilot supplies none of the AI reference amounts.
+Our separate research pilot compares sales for a specific donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and checked our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We used no pilot data to calculate the guide values.
 
 In our [field test](docs/field-test/README.md), AI agents ran two public searches for each of 30 hypothetical donations. They found two promising sold listings but could verify neither as a comparable sale. We kept search logs without page snapshots. No one independently checked the agents’ findings. We're now looking for a resale partner who can link checkout records to item condition and returns.
 
@@ -60,7 +60,7 @@ python3 scripts/research.py --demo
 python3 -m unittest discover -s tests -v
 ```
 
-The [catalog manifest](https://donationvalues.org/data/catalog.json) identifies the current edition and its file checksums. The website, DeductIt and other tools can use the same data. Catalog amounts remain empty. Join estimates by item ID and retain both edition numbers. Each release should preserve the evidence available for a particular donation date. A correction would get a new version so a donor can still explain an earlier estimate. [Pilot instructions](docs/research-pilot.md) · [Coverage and cost estimates](docs/guide-coverage-and-cost.md)
+The [catalog manifest](https://donationvalues.org/data/catalog.json) identifies the current edition and its file checksums. The website, DeductIt and other tools can use the same data. Catalog amounts remain empty. Join guide values by item ID and retain both edition numbers. Each release should preserve the evidence available for a particular donation date. A correction would get a new version so a donor can still explain an earlier estimate. [Pilot instructions](docs/research-pilot.md) · [Coverage and cost estimates](docs/guide-coverage-and-cost.md)
 
 ## Licensing and attribution
 

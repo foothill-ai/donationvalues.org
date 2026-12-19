@@ -4,7 +4,7 @@ Edition 2026.2 · December 17, 2026 · [CSV](../public/data/2026.2/catalog.csv) 
 
 **2,011 item types, 100 groups, 20 categories and no valuations.** This edition helps donors describe ordinary goods, identify wear and find comparable sales. It covers the U.S. and uses the 2026 tax year to identify the catalog edition. It contains no transaction dates, market samples or estimates for any donation date.
 
-The site displays [AI reference estimates 2026.1](reference-estimates.md) alongside selected entries in catalog 2026.2. The two datasets have separate edition numbers. The [catalog preview](../public/data/2026.1/catalog.json) also numbered 2026.1 is an earlier item list.
+The site displays [guide values from edition 2026.1](reference-estimates.md) alongside selected entries in catalog 2026.2. An AI model supplied the figures without observed sales. The two datasets have separate edition numbers. The [catalog preview](../public/data/2026.1/catalog.json) also numbered 2026.1 is an earlier item list.
 
 For example, search for “couch” to find **Sofa**. Record its measurements, upholstery and frame material. Check the cushions for stains and the joints for movement. A sofa and a sleeper sofa have different entries. A label alone cannot establish that two sofas are comparable.
 
@@ -27,7 +27,7 @@ Original catalog data is available under [CC BY 4.0](https://creativecommons.org
 3. Keep the stable `id` and edition with a selection. The ID is independent of its position, wording or group. Link to `catalog.html#DV-01520` for the winter coat. The worksheet accepts the same fragment and looks up only known item names. Keep donor details out of URLs.
 4. Every item has `status: "unpriced"`. The `unit_fmv_cents` field is JSON null or a blank CSV cell. Keep those fields unchanged. Never convert missing values to zero, transfer a previous year's prices or infer condition tiers from a range. Donor decisions stay private. [Application integration](consumer-integration.md)
 
-To show an optional AI estimate, match the catalog `id` to the same `id` in the [estimate file](../public/data/estimates-2026.1/estimates.json). Preserve both editions. Show the date, unit and assumptions with the AI label. A missing match means no estimate. Keep the worksheet’s chosen value blank for the donor.
+To show a guide value, match the catalog `id` to the same `id` in the [estimate file](../public/data/estimates-2026.1/estimates.json). Preserve both editions. Show the date, unit and assumptions beside the amount and explain that an AI model supplied the figures without observed sales. A missing match means no guide value. Keep the worksheet’s chosen value blank for the donor.
 
 ## Maintaining the files
 

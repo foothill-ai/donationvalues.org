@@ -3,7 +3,7 @@
 **U.S. reference edition 2026.1 · December 18, 2026**
 [Browse the guide](https://donationvalues.org/catalog.html#estimates) · [CSV](../public/data/estimates-2026.1/estimates.csv) · [JSON](../public/data/estimates-2026.1/estimates.json) · [Checksums](../public/data/estimates-2026.1/manifest.json)
 
-A donor with a box of clothes needs a place to start. Our guide offers one AI estimate for each example. The amount reflects what a model thinks a shopper might pay at an ordinary U.S. thrift store. **No sales, price lists, donor records or third-party guide values were supplied to the model.** We have no measured error against actual transactions. The model can be confidently wrong.
+A donor with a box of clothes needs a place to start. For each example, we asked an AI model three times what a shopper might pay at an ordinary U.S. thrift store. We use the middle answer as the guide value for items that pass our checks. **No sales, price lists, donor records or third-party guide values were supplied to the model.** We have no measured error against actual transactions. The model can be confidently wrong.
 
 ## Check your item first
 
