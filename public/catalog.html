@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Donation item catalog | DonationValues.org</title>
-  <meta name="description" content="Look up 2,011 kinds of donated items. Find details to record, wear to check and a printable worksheet. Explore AI estimates for selected items and check how we calculated them.">
+  <meta name="description" content="Look up 2,011 kinds of donated items. Find details to record, wear to check and a printable worksheet. Explore guide values for selected items and check how we calculated them.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="catalog.css">
@@ -34,7 +34,7 @@
       <div class="wrap">
         <p class="kicker">U.S. item catalog · 2026</p>
         <h1>What did you <em>donate?</em></h1>
-        <p>Where shown, AI estimates are starting points for ordinary U.S. thrift stores. They use no sales data. Compare similar items sold in your market around your donation date before choosing a value.</p>
+        <p>Our guide values suggest what a shopper might pay at a U.S. thrift store. We asked an AI model and used no sales data. Compare similar items sold in your market around your donation date before choosing a value.</p>
         <div class="filters" role="search">
           <div class="search">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -43,8 +43,8 @@
           <select id="category" aria-label="Filter by category" disabled><option value="">All categories</option></select>
         </div>
         <div class="options">
-          <label id="limit" hidden><input id="estimated" type="checkbox"> <span>Only items with AI estimates (<span id="coverage"></span>)</span></label>
-          <p class="small" role="status" id="unavailable" hidden>Estimates couldn’t load. You can still browse the catalog or <a href="#download">try the downloads</a>.</p>
+          <label id="limit" hidden><input id="estimated" type="checkbox"> <span>Only items with guide values (<span id="coverage"></span>)</span></label>
+          <p class="small" role="status" id="unavailable" hidden>Guide values couldn’t load. You can still browse the catalog or <a href="#download">try the downloads</a>.</p>
           <div id="examples" hidden>Try <button>Winter coat</button><button>Jeans</button><button>T-shirt</button><button>Toaster</button></div>
         </div>
         <noscript>Enable JavaScript to search or <a href="#download">download the catalog</a>.</noscript>
@@ -74,13 +74,13 @@
           <a id="permalink" aria-label="Permanent link to this item" title="Permanent item link"></a>
         </div>
         <h2 id="selected" tabindex="-1"></h2>
-        <p class="small" id="missing">No AI estimate for this item. Use the details below to find similar sales.</p>
+        <p class="small" id="missing">No guide value for this item. Use the details below to find similar sales.</p>
         <div id="reference" hidden>
-          <p class="kicker">AI estimate · U.S. thrift store</p>
+          <p class="kicker">Guide value · U.S. thrift store</p>
           <p class="amount"><strong id="price"></strong> <span id="unit"></span></p>
           <p id="assumption"></p>
           <p>Assumes a clean, complete item in working order with ordinary wear.</p>
-          <p class="small">We used no sales or external data. You choose and support the fair market value for your donation date. This guide has no IRS approval and can’t replace an appraisal.</p>
+          <p class="small">An AI model generated the amounts behind this value. We used no sales or external data. You choose and support the fair market value for your donation date. This guide has no IRS approval and can’t replace an appraisal.</p>
           <details>
             <summary>How we got this figure</summary>
             <p>We asked the same AI model in three separate sessions. The answers were <strong id="inputs"></strong>. We took the middle amount after sorting. All three answers can be wrong.</p>
@@ -113,11 +113,11 @@
       <div class="wrap">
         <p class="kicker">Open data</p>
         <h2>Download the guide</h2>
-        <h3>AI estimates · 2026.1</h3>
-        <p>Get each estimate, its three model responses and the assumptions for one unit. Match the item ID to the catalog.</p>
+        <h3>Guide values · 2026.1</h3>
+        <p>Get each guide value, the three AI responses behind it and the assumptions for one unit. Match the item ID to the catalog.</p>
         <div class="files">
-          <a download href="data/estimates-2026.1/estimates.csv">Estimates CSV ↓</a>
-          <a download href="data/estimates-2026.1/estimates.json">Estimates JSON ↓</a>
+          <a download href="data/estimates-2026.1/estimates.csv">Guide values CSV ↓</a>
+          <a download href="data/estimates-2026.1/estimates.json">Guide values JSON ↓</a>
           <a href="data/estimates-2026.1/manifest.json">Version and checksums</a>
           <a href="method.html">Method and limitations →</a>
         </div>

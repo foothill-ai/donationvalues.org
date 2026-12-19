@@ -188,7 +188,7 @@ function init([data, estimates]) {
     byId('limit').hidden = false;
   } else {
     byId('unavailable').hidden = false;
-    byId('missing').textContent = 'AI estimates are temporarily unavailable.';
+    byId('missing').textContent = 'Guide values are temporarily unavailable.';
   }
   estimated.checked = false;
   estimated.addEventListener('change', search);
