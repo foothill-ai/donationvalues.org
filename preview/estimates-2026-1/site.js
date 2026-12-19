@@ -28,7 +28,7 @@ window.addEventListener('afterprint', () => {
 
 Promise.resolve().then(() => loadEstimates()).then(estimates => {
   document.querySelector('.status').textContent =
-    'U.S. guide · ' + estimates.size.toLocaleString('en-US') + ' AI estimates';
+    'U.S. donations · ' + estimates.size.toLocaleString('en-US') + ' guide values';
   const samples = document.querySelector('#sample-items');
   for (const name of ['Winter coat', 'Jeans', 'Toaster']) {
     const item = [...estimates.values()].find(row => row.name === name);
@@ -42,5 +42,5 @@ Promise.resolve().then(() => loadEstimates()).then(estimates => {
   }
   document.querySelector('.samples').hidden = !samples.childElementCount;
 }).catch(() => {
-  document.querySelector('.status').textContent = 'U.S. guide · Estimates unavailable';
+  document.querySelector('.status').textContent = 'U.S. guide · Values unavailable';
 });
