@@ -1,22 +1,26 @@
 # DonationValues.org
 
-[Item catalog](https://donationvalues.org/catalog.html) · [Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
+[Resale prices](https://donationvalues.org/resale.html) · [Item catalog](https://donationvalues.org/catalog.html) · [Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
 
 **What was your winter coat worth the day you donated it?** Your receipt might say “one bag of clothing.” A price list might give you a wide range for coats. How do you choose a figure you can explain on your tax return?
 
 U.S. taxpayers need a simple, trustworthy way to value donated clothing, furniture, appliances and other household goods. [DonationValues.org](https://donationvalues.org/) is an open-source project building a free fair market value guide. We want you to be able to check what buyers paid for comparable items, when and where they sold, and why those sales fit your donation.
 
-**The 2026 item catalog covers 2,011 kinds of donations in 20 categories. Guide prices are still in development.** Find a name for your item, see which details affect a comparison and check for wear. The catalog can start a worksheet with the item name filled in. You decide what value to record.
+**[Search resale prices](https://donationvalues.org/resale.html)** for 286 brand and product combinations across 11 groups of clothing, shoes and bags. We selected final November 2026 summaries from [Mustgo](https://getmustgo.com/data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each shows the median and quartiles for at least 15 reported eBay sales of used items in the 90 days before Mustgo’s check. We can’t verify individual condition, location or shipping charges. These summaries don’t establish fair market value on your donation date. [Selection and attribution](docs/resale.md)
+
+**The separate [2026 item catalog](https://donationvalues.org/catalog.html) covers 2,011 kinds of donations in 20 categories.** Find a name for your item, see which details affect a comparison and check for wear. The catalog can start a worksheet with the item name filled in. You decide what value to record.
 
 [Download CSV](https://donationvalues.org/data/2026.2/catalog.csv) · [Download JSON](https://donationvalues.org/data/2026.2/catalog.json) · [Edition notes and data format](docs/catalog.md)
 
 Use the [private worksheet](https://donationvalues.org/worksheet.html) to keep a purchase record, compare sales you found and explain your chosen value. You can print the record even if you have only one receipt. The site doesn’t save your entries or send them to an AI service.
 
-Our goal is to have AI do the routine research for each donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and tested our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We have no release date for 2026 values.
+Our goal is to have AI do the routine research for each donation. We've tested [AI product matching against a real resale catalog](docs/market-context.md) and tested our price calculation on fictional individual sales. We still need individual sale records with confirmed permissions to test valuation accuracy. We have no release date for donation-date fair market value estimates.
 
 In our [field test](docs/field-test/README.md), AI agents ran two public searches for each of 30 hypothetical donations. They found two promising sold listings but could verify neither as a comparable sale. We kept search logs without page snapshots. No one independently checked the agents’ findings. We're now looking for a resale partner who can link checkout records to item condition and returns.
 
 ## Our methodology
+
+The following pilot rules apply to individual sales. The resale search displays Mustgo’s published summaries separately.
 
 Fair market value is what an informed buyer and seller would agree to on the date of the gift, with neither under pressure to act. A recent independent sale of the very item you donated can be strong evidence if its condition and market have stayed the same. Our pilot tackles the common case where you need sales of similar items.
 

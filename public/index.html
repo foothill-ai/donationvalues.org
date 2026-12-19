@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DonationValues.org | Item catalog and donation worksheet</title>
-  <meta name="description" content="Search 2,011 donation items and print a worksheet for your records. See how we’re testing AI to compare resale prices and build a free U.S. donation value guide.">
+  <title>DonationValues.org | Resale prices and donation worksheet</title>
+  <meta name="description" content="Search reported eBay sale prices for used clothing, shoes and bags. Browse 2,011 donation items and print a private worksheet for your records.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="menu.js" defer></script>
@@ -20,8 +20,8 @@
         <a href="catalog.html">Item catalog</a>
         <a href="#method">Our method</a>
         <a href="#checklist">Donor checklist</a>
-        <a href="#sources">Data sources</a>
-        <a class="github" href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/README.md">
+        <a href="resale.html">Resale prices</a>
+        <a class="github" href="https://github.com/foothill-ai/donationvalues.org/blob/5f9c0faaa8f94d1c2eed042b1b70598b3ff52bd9/README.md">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.2-1.19 3.2-1.19.62 1.6.23 2.78.11 3.08.74.81 1.19 1.84 1.19 3.1 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
           GitHub <span aria-hidden="true">↗</span>
         </a>
@@ -33,22 +33,22 @@
       <img class="still" src="assets/donation-box.webp" width="1536" height="1024" fetchpriority="high" alt="A donation box filled with folded clothes and books, with a mug beside it.">
       <div class="wrap">
         <div class="copy">
-          <p class="status">2,011 items · No prices yet</p>
+          <p class="status">Resale prices · November 2026</p>
           <h1 id="intro">What’s your<br>donation <em>worth?</em></h1>
-          <p class="lead">A receipt for “one bag of clothing” leaves you to figure out what the coat inside was worth. Find your item, see what details matter and keep a record of the sales you compare.</p>
-          <p class="today">Already donated? <a href="worksheet.html">Record your evidence</a> and print a copy for your tax records.</p>
+          <p class="lead">Search by brand to see what used clothing, shoes and bags sold for on eBay. These prices don’t establish your gift’s fair market value.</p>
           <div class="actions">
-            <a class="button" href="catalog.html">
+            <a class="button" href="resale.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              Find an item
+              Search resale prices
             </a>
-            <a class="tour" href="#checklist">Donor checklist <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+            <a class="tour" href="catalog.html">Item catalog →</a>
           </div>
+          <p class="today">Use the <a href="#checklist">donor checklist</a> or <a href="worksheet.html">print a private worksheet</a>.</p>
         </div>
       </div>
     </section>
     <section class="wrap section" id="method">
-      <p class="kicker">Our methodology</p>
+      <p class="kicker">Research pilot</p>
       <h2>From a donated coat to a fair value</h2>
       <p>A price list might give you a wide range for winter coats. How do you choose a figure you can explain on your tax return? Our goal is a simple guide that lets you check the sales behind each estimate.</p>
       <p>We’re testing a way to estimate <strong>fair market value</strong> — the price an informed buyer and seller would agree on the day you donated the item, with neither under pressure to act.</p>
@@ -90,8 +90,8 @@
         <p>If you recently bought the same coat secondhand from an unrelated seller and its condition and market haven’t changed, your purchase receipt may be stronger evidence than a general estimate.</p>
         <p><a href="https://www.irs.gov/publications/p561">IRS Publication 561 · Determining the Value of Donated Property ↗</a></p>
       </details>
-      <p class="small">We’ve tested <a href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/docs/market-context.md">AI matching on a real resale catalog</a>. We still use fictional sales to test the calculation. We need permission to share real transaction evidence and a way to measure accuracy before publishing prices.</p>
-      <p><a href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/docs/donation-date-fmv.md">Read the full pilot methodology on GitHub ↗</a></p>
+      <p class="small">We’ve tested <a href="https://github.com/foothill-ai/donationvalues.org/blob/5f9c0faaa8f94d1c2eed042b1b70598b3ff52bd9/docs/market-context.md">AI matching on a real resale catalog</a>. We still use fictional sales to test the calculation. We need permission to share real transaction evidence and a way to measure accuracy before publishing fair market value estimates.</p>
+      <p><a href="https://github.com/foothill-ai/donationvalues.org/blob/5f9c0faaa8f94d1c2eed042b1b70598b3ff52bd9/docs/donation-date-fmv.md">Read the full pilot methodology on GitHub ↗</a></p>
     </section>
     <section id="checklist">
       <div class="wrap section split">
@@ -155,17 +155,17 @@
     <section id="sources">
       <div class="wrap section split">
         <div>
-          <p class="kicker">Research in progress</p>
+          <p class="kicker">November 2026</p>
           <h2>Data sources</h2>
-          <p>We have no approved sales sources or release date for 2026 values. If you’re preparing a return now, save the receipts, photos and comparable sales you used to support your estimate.</p>
+          <p>Our <a href="resale.html">resale search</a> covers 286 brand and product combinations across 11 groups. We can’t verify each item’s condition, where it sold or whether the price includes shipping.</p>
         </div>
         <div>
           <h3>Thrift and consignment sales</h3>
           <p>We’re looking for completed sales that show what the buyer paid after discounts, when the item sold and what condition it was in.</p>
           <h3>Online resale data</h3>
-          <p>A listing tells us what a seller asked. We need the price the buyer actually paid and enough detail to check the match. A market average alone can’t tell us whether a coat was worn, new or missing its lining.</p>
+          <p>We selected final November 2026 summaries from <a href="https://getmustgo.com/data">Mustgo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each shows the median price and the range for the middle half of at least 15 reported eBay sales of used items in the 90 days before Mustgo’s check.</p>
           <h3>Open data</h3>
-          <p>We plan to publish free CSV and JSON files by tax year under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each release will document its sources, coverage and limitations.</p>
+          <p>The separate <a href="catalog.html#download">item catalog</a> includes names and condition prompts for 2,011 kinds of donations. Its CSV and JSON files contain no prices.</p>
         </div>
       </div>
     </section>
@@ -178,7 +178,7 @@
         <p><a href="https://github.com/foothill-ai/donationvalues.org/issues">Join the discussion or suggest a correction ↗</a></p>
       </div>
       <div>
-        <p>Run a resale shop? <a href="https://github.com/foothill-ai/donationvalues.org/blob/742ba18d7e3488391ed18acce1f4dd64ec33eca4/docs/partner-sample.md">Check your records locally</a> without sharing individual sales or prices. You can also suggest a public source and tell us what it covers.</p>
+        <p>Run a resale shop? <a href="https://github.com/foothill-ai/donationvalues.org/blob/5f9c0faaa8f94d1c2eed042b1b70598b3ff52bd9/docs/partner-sample.md">Check your records locally</a> without sharing individual sales or prices. You can also suggest a public source and tell us what it covers.</p>
         <p class="small">GitHub issues are public. Share a description and a public link only. Keep customer information, receipts and private correspondence out of the issue.</p>
         <a class="button" href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Source%20suggestion%3A%20&amp;body=Source%20name%20and%20public%20link%3A%0A%0AItems%2C%20dates%20and%20markets%20covered%3A%0A%0AHow%20sales%20are%20recorded%3A%0A%0APublished%20reuse%20terms%3A%0A">Suggest a source <span aria-hidden="true">↗</span></a>
       </div>

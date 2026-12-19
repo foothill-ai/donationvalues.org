@@ -4,3 +4,5 @@ public/data/*/worksheet-items.js linguist-generated=true
 
 catalog/*.csv text eol=lf
 public/data/** text eol=lf
+data/resale-*/*.csv text eol=lf
+public/data/resale-*/* linguist-generated=true

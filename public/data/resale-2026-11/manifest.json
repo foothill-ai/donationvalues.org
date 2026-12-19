@@ -1,0 +1,28 @@
+{
+  "edition": "resale-2026-11",
+  "source": "https://getmustgo.com/data/mustgo-resale-prices.csv",
+  "source_sha256": "9680f15d030b3db62516835f71cced1117f41d997cb57d73505adf5aeed60500",
+  "companion": "https://getmustgo.com/data/mustgo-resale-prices.json",
+  "companion_sha256": "56af55ef4135cde0b1c97a852de4fbf3f0b38ba38206e3cd87b50519f82b3969",
+  "snapshot_sha256": "26c6e1191ccfe365d54bb09c3a4f793253b86615a39c827cd4369c43d21e7d06",
+  "credit": "Mustgo, \"Mustgo open data: used resale prices\", checked 2026-12-18",
+  "documentation": "https://getmustgo.com/data",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Final November 2026 only, screened, reordered and converted to USD cents by DonationValues.org.",
+  "notice": "Used eBay sales summary, 90 days before check. No item-specific condition, location or shipping verification. Not donation FMV.",
+  "screening": {
+    "rows_read": 294,
+    "latest_final_items": 294,
+    "usable_summaries": 286,
+    "rejected": {
+      "below_source_minimum": 8
+    }
+  },
+  "download_rows": 584,
+  "provisional_rows_omitted": 290,
+  "prices": "USD cents. low = P25, median = P50, high = P75. No per-gift valuation.",
+  "files": {
+    "items.csv": "ca26e77999dbd1d5ca4d146833a191ce7b41d5c29013f83152fd8a83ca54aec8",
+    "items.json": "affc423b254c81175e98933ae3da471a1af70f0f96c2863d5329d2b663a108f7"
+  }
+}

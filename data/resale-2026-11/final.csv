@@ -1,0 +1,295 @@
+month,month_final,item_id,brand,item,type,median_usd,low_usd,high_usd,sales_count,date_checked
+2026-11,true,7-for-all-mankind-jeans,7 For All Mankind,jeans,Jeans,23.39,18.00,29.95,51,2026-11-27
+2026-11,true,abercrombie-jeans,Abercrombie,jeans,Jeans,19.00,12.24,23.00,51,2026-11-27
+2026-11,true,abercrombie-sweater,Abercrombie,sweater,Sweaters,20.00,10.50,29.91,45,2026-11-29
+2026-11,true,acne-studios-sweater,Acne Studios,sweater,Sweaters,65.00,41.98,97.50,36,2026-11-29
+2026-11,true,adidas-campus,Adidas,Campus 00s,Sneakers,25.00,21.49,39.72,13,2026-11-29
+2026-11,true,adidas-gazelle,Adidas,Gazelles,Sneakers,32.50,23.86,65.00,16,2026-11-29
+2026-11,true,adidas-samba,Adidas,Sambas,Sneakers,30.00,20.00,44.99,23,2026-11-27
+2026-11,true,adidas-track-jacket,Adidas,track jacket,Activewear,29.07,22.00,40.00,35,2026-11-29
+2026-11,true,adidas-ultraboost,Adidas,Ultraboosts,Sneakers,54.99,34.00,85.00,43,2026-11-29
+2026-11,true,affliction-t-shirt,Affliction,T-shirt,"Tops, shirts and hoodies",19.00,13.21,25.00,36,2026-11-29
+2026-11,true,agolde-jeans,AGOLDE,jeans,Jeans,30.00,23.19,40.26,45,2026-11-27
+2026-11,true,alice-olivia-dress,Alice + Olivia,dress,Dresses,37.60,20.00,61.50,40,2026-11-29
+2026-11,true,allsaints-leather-jacket,AllSaints,leather jacket,"Coats, jackets and fleece",150.00,101.88,200.00,26,2026-11-29
+2026-11,true,alo-leggings,Alo Yoga,leggings,Activewear,35.00,22.99,49.99,49,2026-11-27
+2026-11,true,alo-yoga-hoodie,Alo Yoga,hoodie,Activewear,38.50,30.00,56.00,46,2026-11-29
+2026-11,true,alpha-industries-ma-1,Alpha Industries,MA-1 jacket,"Coats, jackets and fleece",80.00,53.99,100.00,39,2026-11-29
+2026-11,true,apc-jeans,A.P.C.,jeans,Jeans,48.77,31.50,70.00,40,2026-11-29
+2026-11,true,arcteryx-atom,Arc'teryx,Atom jacket,"Coats, jackets and fleece",151.22,120.36,200.00,52,2026-11-29
+2026-11,true,arcteryx-jacket,Arc'teryx,jacket,"Coats, jackets and fleece",127.50,79.62,165.00,48,2026-11-27
+2026-11,true,ariat-boots,Ariat,boots,Boots and sandals,36.00,27.72,58.87,54,2026-11-27
+2026-11,true,aritzia-bodysuit,Aritzia,bodysuit,"Tops, shirts and hoodies",14.50,9.81,20.75,24,2026-11-29
+2026-11,true,aritzia-super-puff,Aritzia,Super Puff,"Coats, jackets and fleece",117.50,95.74,150.00,54,2026-11-27
+2026-11,true,aritzia-sweater,Aritzia,sweater,Sweaters,25.41,18.58,38.50,49,2026-11-29
+2026-11,true,asics-gel-1130,Asics,Gel-1130s,Sneakers,59.50,43.75,80.00,30,2026-11-29
+2026-11,true,asics-gel-kayano-14,Asics,Gel-Kayano 14s,Sneakers,80.00,56.34,117.50,32,2026-11-27
+2026-11,true,asics-gel-nyc,Asics,Gel-NYCs,Sneakers,70.00,55.00,115.00,21,2026-11-29
+2026-11,true,athleta-leggings,Athleta,leggings,Activewear,19.86,14.81,24.40,57,2026-11-27
+2026-11,true,away-suitcase,Away,suitcase,Bags and backpacks,66.25,25.00,126.25,52,2026-11-29
+2026-11,true,baggu-bag,Baggu,bag,Bags and backpacks,35.00,24.15,58.75,56,2026-11-29
+2026-11,true,banana-republic-sweater,Banana Republic,sweater,Sweaters,17.00,11.50,21.98,49,2026-11-29
+2026-11,true,bcbg-dress,BCBG,dress,Dresses,25.00,15.00,35.50,47,2026-11-29
+2026-11,true,betsey-johnson-dress,Betsey Johnson,dress,Dresses,52.00,21.50,136.38,48,2026-11-29
+2026-11,true,beyond-yoga-leggings,Beyond Yoga,leggings,Activewear,23.52,15.95,28.25,58,2026-11-29
+2026-11,true,birkenstock-sandals,Birkenstock,sandals,Boots and sandals,32.40,18.56,45.75,45,2026-11-27
+2026-11,true,blundstone-boots,Blundstone,boots,Boots and sandals,84.00,62.99,103.20,51,2026-11-27
+2026-11,true,bogs-boots,Bogs,boots,Boots and sandals,30.00,25.00,36.00,55,2026-11-29
+2026-11,true,bonobos-chinos,Bonobos,chinos,"Pants, shorts and skirts",16.49,12.17,22.00,59,2026-11-29
+2026-11,true,brahmin-bag,Brahmin,bag,Bags and backpacks,80.00,50.00,125.00,59,2026-11-29
+2026-11,true,brooks-brothers-shirt,Brooks Brothers,shirt,"Tops, shirts and hoodies",17.99,12.50,22.99,41,2026-11-29
+2026-11,true,brooks-brothers-sweater,Brooks Brothers,sweater,Sweaters,29.99,20.33,50.00,51,2026-11-29
+2026-11,true,brooks-ghost,Brooks,Ghosts,Sneakers,45.00,27.99,60.00,53,2026-11-29
+2026-11,true,brunello-cucinelli-sweater,Brunello Cucinelli,sweater,Sweaters,152.50,50.00,250.00,46,2026-11-29
+2026-11,true,burberry-trench-coat,Burberry,trench coat,"Coats, jackets and fleece",199.50,127.12,309.25,38,2026-11-27
+2026-11,true,burton-jacket,Burton,snowboard jacket,"Coats, jackets and fleece",38.94,27.00,63.75,52,2026-11-29
+2026-11,true,canada-goose-jacket,Canada Goose,jacket,"Coats, jackets and fleece",349.00,210.00,595.00,21,2026-11-27
+2026-11,true,carhartt-double-knee-pants,Carhartt,Double Knee pants,"Pants, shorts and skirts",45.00,33.74,70.50,54,2026-11-29
+2026-11,true,carhartt-hoodie,Carhartt,hoodie,"Tops, shirts and hoodies",24.00,15.50,33.50,45,2026-11-29
+2026-11,true,carhartt-jacket,Carhartt,jacket,"Coats, jackets and fleece",59.49,40.00,100.00,51,2026-11-27
+2026-11,true,carhartt-vest,Carhartt,vest,"Coats, jackets and fleece",40.00,32.50,50.98,49,2026-11-29
+2026-11,true,chaco-sandals,Chaco,sandals,Boots and sandals,19.99,15.00,27.75,56,2026-11-29
+2026-11,true,champion-reverse-weave,Champion,Reverse Weave,"Tops, shirts and hoodies",28.00,15.85,45.00,58,2026-11-29
+2026-11,true,chippewa-boots,Chippewa,boots,Boots and sandals,100.00,66.43,159.25,58,2026-11-29
+2026-11,true,christy-dawn-dress,Christy Dawn,dress,Dresses,90.00,61.20,115.00,35,2026-11-29
+2026-11,true,chubbies-shorts,Chubbies,shorts,"Pants, shorts and skirts",17.44,12.62,22.00,52,2026-11-29
+2026-11,true,cinq-a-sept-dress,Cinq a Sept,dress,Dresses,35.62,24.99,58.00,40,2026-11-29
+2026-11,true,citizens-of-humanity-jeans,Citizens of Humanity,jeans,Jeans,22.00,16.73,29.99,49,2026-11-27
+2026-11,true,clarks-wallabees,Clarks,Wallabees,Boots and sandals,36.50,25.12,45.00,40,2026-11-29
+2026-11,true,coach-bag,Coach,bag,Bags and backpacks,72.00,40.29,115.10,52,2026-11-27
+2026-11,true,columbia-jacket,Columbia,jacket,"Coats, jackets and fleece",21.60,15.62,33.50,45,2026-11-27
+2026-11,true,columbia-pfg-shirt,Columbia,PFG shirt,"Tops, shirts and hoodies",15.00,10.50,19.84,17,2026-11-29
+2026-11,true,common-projects-achilles,Common Projects,Achilles,Sneakers,113.75,58.75,132.50,50,2026-11-29
+2026-11,true,coogi-sweater,Coogi,sweater,Sweaters,55.00,40.00,127.50,53,2026-11-27
+2026-11,true,cotopaxi-backpack,Cotopaxi,backpack,Bags and backpacks,48.88,28.50,82.45,54,2026-11-29
+2026-11,true,cotopaxi-jacket,Cotopaxi,jacket,"Coats, jackets and fleece",50.00,30.00,89.00,59,2026-11-29
+2026-11,true,cuyana-bag,Cuyana,bag,Bags and backpacks,79.00,56.19,120.00,58,2026-11-29
+2026-11,true,dale-of-norway-sweater,Dale of Norway,sweater,Sweaters,99.50,67.50,141.21,50,2026-11-29
+2026-11,true,danner-boots,Danner,boots,Boots and sandals,67.15,50.00,98.91,57,2026-11-29
+2026-11,true,dansko-clogs,Dansko,clogs,Boots and sandals,28.19,19.00,45.00,59,2026-11-29
+2026-11,true,dickies-874,Dickies,874 pants,"Pants, shorts and skirts",14.00,9.00,19.24,42,2026-11-29
+2026-11,true,diesel-jeans,Diesel,jeans,Jeans,43.50,28.00,62.25,39,2026-11-29
+2026-11,true,doen-dress,Doen,dress,Dresses,100.00,86.00,150.00,31,2026-11-27
+2026-11,true,dooney-bourke-bag,Dooney & Bourke,bag,Bags and backpacks,50.00,27.49,83.00,58,2026-11-27
+2026-11,true,dr-martens-boots,Dr. Martens,boots,Boots and sandals,44.99,30.59,55.00,27,2026-11-27
+2026-11,true,duluth-trading-pants,Duluth Trading,pants,"Pants, shorts and skirts",20.00,15.99,24.00,59,2026-11-29
+2026-11,true,dvf-wrap-dress,Diane von Furstenberg,wrap dress,Dresses,50.00,30.00,70.00,39,2026-11-27
+2026-11,true,ed-hardy-t-shirt,Ed Hardy,T-shirt,"Tops, shirts and hoodies",20.58,17.50,39.25,28,2026-11-29
+2026-11,true,eddie-bauer-jacket,Eddie Bauer,jacket,"Coats, jackets and fleece",23.74,17.67,39.99,56,2026-11-29
+2026-11,true,eileen-fisher-sweater,Eileen Fisher,sweater,Sweaters,28.48,21.00,38.00,46,2026-11-27
+2026-11,true,everlane-sweater,Everlane,sweater,Sweaters,21.00,15.00,26.84,47,2026-11-29
+2026-11,true,fabletics-leggings,Fabletics,leggings,Activewear,12.00,7.20,18.88,51,2026-11-29
+2026-11,true,faherty-shirt,Faherty,shirt,"Tops, shirts and hoodies",29.00,19.75,36.25,18,2026-11-29
+2026-11,true,farm-rio-dress,Farm Rio,dress,Dresses,53.50,38.49,70.00,38,2026-11-29
+2026-11,true,filson-bag,Filson,bag,Bags and backpacks,270.00,175.00,349.99,55,2026-11-29
+2026-11,true,filson-jacket,Filson,jacket,"Coats, jackets and fleece",179.50,109.50,267.50,50,2026-11-29
+2026-11,true,fjallraven-jacket,Fjallraven,jacket,"Coats, jackets and fleece",69.99,49.50,151.99,27,2026-11-29
+2026-11,true,fjallraven-kanken,Fjallraven,Kanken,Bags and backpacks,24.00,15.50,32.75,49,2026-11-27
+2026-11,true,fossil-bag,Fossil,bag,Bags and backpacks,25.71,19.98,36.60,49,2026-11-29
+2026-11,true,fp-movement-leggings,FP Movement,leggings,Activewear,18.99,14.47,27.50,58,2026-11-29
+2026-11,true,free-people-dress,Free People,dress,Dresses,23.79,15.65,40.00,41,2026-11-27
+2026-11,true,free-people-sweater,Free People,sweater,Sweaters,25.00,18.00,43.65,50,2026-11-27
+2026-11,true,free-people-top,Free People,top,"Tops, shirts and hoodies",22.70,16.00,32.16,34,2026-11-29
+2026-11,true,frye-boots,Frye,boots,Boots and sandals,60.60,36.00,90.00,58,2026-11-27
+2026-11,true,furla-bag,Furla,bag,Bags and backpacks,50.00,31.25,69.89,32,2026-11-29
+2026-11,true,ganni-dress,Ganni,dress,Dresses,28.00,22.00,68.00,11,2026-11-29
+2026-11,true,girlfriend-collective-leggings,Girlfriend Collective,leggings,Activewear,16.71,10.31,21.03,52,2026-11-29
+2026-11,true,gunne-sax-dress,Gunne Sax,dress,Dresses,68.00,36.98,152.50,49,2026-11-29
+2026-11,true,gymboree-clothes,Gymboree,clothes,Kids' clothes and shoes,7.64,4.25,12.22,56,2026-11-29
+2026-11,true,gymshark-leggings,Gymshark,leggings,Activewear,12.89,9.98,18.46,21,2026-11-29
+2026-11,true,hanna-andersson-pajamas,Hanna Andersson,pajamas,Kids' clothes and shoes,14.12,10.00,19.28,50,2026-11-29
+2026-11,true,harley-davidson-t-shirt,Harley-Davidson,T-shirt,"Tops, shirts and hoodies",15.62,10.54,30.00,48,2026-11-29
+2026-11,true,helly-hansen-jacket,Helly Hansen,jacket,"Coats, jackets and fleece",56.00,32.90,95.88,37,2026-11-29
+2026-11,true,herschel-backpack,Herschel,backpack,Bags and backpacks,20.00,11.20,28.49,41,2026-11-29
+2026-11,true,hill-house-nap-dress,Hill House,Nap Dress,Dresses,47.99,32.23,62.47,49,2026-11-29
+2026-11,true,hobo-bag,HOBO,bag,Bags and backpacks,29.46,20.85,40.93,56,2026-11-29
+2026-11,true,hoka-bondi,Hoka,Bondis,Sneakers,54.31,35.00,73.72,44,2026-11-29
+2026-11,true,hoka-clifton,Hoka,Cliftons,Sneakers,49.76,36.50,70.24,46,2026-11-29
+2026-11,true,hudson-jeans,Hudson,jeans,Jeans,15.00,7.75,27.04,53,2026-11-29
+2026-11,true,hunter-rain-boots,Hunter,rain boots,Boots and sandals,40.00,25.00,49.99,55,2026-11-27
+2026-11,true,isabel-marant-sweater,Isabel Marant,sweater,Sweaters,70.50,27.25,92.25,26,2026-11-29
+2026-11,true,ivivva-leggings,Ivivva,leggings,Kids' clothes and shoes,12.00,9.36,15.50,57,2026-11-29
+2026-11,true,j-crew-coat,J.Crew,coat,"Coats, jackets and fleece",50.00,29.86,80.00,58,2026-11-29
+2026-11,true,j-crew-shirt,J.Crew,shirt,"Tops, shirts and hoodies",16.24,10.51,21.60,30,2026-11-29
+2026-11,true,j-crew-sweater,J.Crew,sweater,Sweaters,26.10,18.00,39.99,47,2026-11-27
+2026-11,true,janie-and-jack-dress,Janie and Jack,dress,Kids' clothes and shoes,15.50,10.00,20.00,38,2026-11-29
+2026-11,true,jenni-kayne-sweater,Jenni Kayne,sweater,Sweaters,79.00,42.50,94.39,57,2026-11-29
+2026-11,true,jenny-yoo-dress,Jenny Yoo,dress,Dresses,49.00,25.00,71.25,43,2026-11-29
+2026-11,true,joes-jeans,Joe's,jeans,Jeans,13.99,5.24,25.00,55,2026-11-29
+2026-11,true,johnny-was-blouse,Johnny Was,blouse,"Tops, shirts and hoodies",42.50,33.60,56.99,43,2026-11-29
+2026-11,true,johnny-was-dress,Johnny Was,dress,Dresses,39.99,24.26,61.50,41,2026-11-29
+2026-11,true,jordan-1,Jordan,1s,Sneakers,51.50,25.00,98.75,52,2026-11-27
+2026-11,true,jordan-11,Jordan,11s,Sneakers,90.00,50.00,120.00,55,2026-11-29
+2026-11,true,jordan-3,Jordan,3s,Sneakers,99.00,48.75,135.00,54,2026-11-29
+2026-11,true,jordan-4,Jordan,4s,Sneakers,99.00,45.25,141.00,53,2026-11-29
+2026-11,true,jordan-5,Jordan,5s,Sneakers,59.76,30.00,107.00,51,2026-11-29
+2026-11,true,jovani-dress,Jovani,dress,Dresses,60.00,39.00,100.00,47,2026-11-29
+2026-11,true,justin-boots,Justin,boots,Boots and sandals,46.80,29.95,65.00,59,2026-11-29
+2026-11,true,jw-pei-bag,JW Pei,bag,Bags and backpacks,33.50,21.50,51.25,38,2026-11-29
+2026-11,true,kahala-shirt,Kahala,shirt,"Tops, shirts and hoodies",23.00,14.22,29.95,43,2026-11-29
+2026-11,true,kate-spade-bag,Kate Spade,bag,Bags and backpacks,29.75,13.24,47.50,49,2026-11-27
+2026-11,true,kate-spade-dress,Kate Spade,dress,Dresses,25.00,18.90,45.00,43,2026-11-29
+2026-11,true,keen-boots,Keen,boots,Boots and sandals,42.49,30.00,58.00,55,2026-11-29
+2026-11,true,kipling-bag,Kipling,bag,Bags and backpacks,20.00,17.25,27.25,32,2026-11-29
+2026-11,true,ksubi-jeans,Ksubi,jeans,Jeans,38.99,28.75,61.06,50,2026-11-29
+2026-11,true,kuhl-pants,Kuhl,pants,"Pants, shorts and skirts",31.00,22.50,37.49,57,2026-11-29
+2026-11,true,kyte-baby-sleep-bag,Kyte Baby,sleep bag,Kids' clothes and shoes,18.00,15.00,25.00,52,2026-11-29
+2026-11,true,lacoste-polo-shirt,Lacoste,polo shirt,"Tops, shirts and hoodies",19.50,14.00,29.55,20,2026-11-29
+2026-11,true,lacoste-sweater,Lacoste,sweater,Sweaters,25.00,16.99,30.50,39,2026-11-29
+2026-11,true,lee-jeans,Lee,jeans,Jeans,12.00,7.88,20.25,46,2026-11-29
+2026-11,true,lesportsac-bag,LeSportsac,bag,Bags and backpacks,30.00,16.32,74.99,51,2026-11-29
+2026-11,true,levis-jeans,Levi's,jeans,Jeans,16.00,11.00,26.00,39,2026-11-27
+2026-11,true,levis-shorts,Levi's,shorts,"Pants, shorts and skirts",22.00,13.00,44.99,47,2026-11-29
+2026-11,true,levis-trucker-jacket,Levi's,trucker jacket,"Coats, jackets and fleece",40.00,29.49,55.07,49,2026-11-29
+2026-11,true,lilly-pulitzer-dress,Lilly Pulitzer,dress,Dresses,25.00,19.99,47.50,41,2026-11-27
+2026-11,true,lilly-pulitzer-skort,Lilly Pulitzer,skort,"Pants, shorts and skirts",25.00,17.48,32.25,58,2026-11-29
+2026-11,true,liquid-blue-t-shirt,Liquid Blue,T-shirt,"Tops, shirts and hoodies",26.87,15.00,36.00,55,2026-11-29
+2026-11,true,little-sleepies-pajamas,Little Sleepies,pajamas,Kids' clothes and shoes,15.00,12.38,21.25,46,2026-11-29
+2026-11,true,livie-luca-shoes,Livie & Luca,shoes,Kids' clothes and shoes,18.49,15.00,22.74,57,2026-11-29
+2026-11,true,ll-bean-boots,L.L.Bean,Bean Boots,Boots and sandals,42.07,30.00,55.00,58,2026-11-29
+2026-11,true,ll-bean-jacket,L.L.Bean,jacket,"Coats, jackets and fleece",33.00,21.24,44.00,55,2026-11-29
+2026-11,true,ll-bean-sweater,L.L.Bean,sweater,Sweaters,27.00,22.70,37.00,53,2026-11-29
+2026-11,true,lo-and-sons-bag,Lo & Sons,bag,Bags and backpacks,49.99,32.00,68.75,56,2026-11-29
+2026-11,true,london-fog-trench-coat,London Fog,trench coat,"Coats, jackets and fleece",30.00,23.30,46.30,56,2026-11-29
+2026-11,true,longchamp-bag,Longchamp,bag,Bags and backpacks,68.00,43.40,92.00,22,2026-11-27
+2026-11,true,loveshackfancy-dress,LoveShackFancy,dress,Dresses,50.00,21.31,95.40,49,2026-11-27
+2026-11,true,lucchese-boots,Lucchese,boots,Boots and sandals,181.24,107.49,250.00,58,2026-11-29
+2026-11,true,lululemon-abc-pants,Lululemon,ABC pants,"Pants, shorts and skirts",26.00,21.92,34.24,58,2026-11-29
+2026-11,true,lululemon-align-tank,Lululemon,Align tank,Activewear,15.00,12.09,20.83,52,2026-11-29
+2026-11,true,lululemon-belt-bag,Lululemon,belt bag,Bags and backpacks,17.00,11.60,21.99,57,2026-11-29
+2026-11,true,lululemon-dance-studio-pants,Lululemon,Dance Studio pants,"Pants, shorts and skirts",27.00,22.50,35.00,55,2026-11-29
+2026-11,true,lululemon-define-jacket,Lululemon,Define jacket,Activewear,40.00,29.87,51.50,57,2026-11-27
+2026-11,true,lululemon-leggings,Lululemon,leggings,Activewear,21.00,13.00,25.50,55,2026-11-27
+2026-11,true,lululemon-scuba-hoodie,Lululemon,Scuba hoodie,Activewear,30.00,21.74,43.25,54,2026-11-29
+2026-11,true,lululemon-shorts,Lululemon,shorts,Activewear,25.00,17.99,30.00,41,2026-11-29
+2026-11,true,lululemon-skirt,Lululemon,skirt,"Pants, shorts and skirts",22.50,17.50,29.00,57,2026-11-29
+2026-11,true,mackage-coat,Mackage,coat,"Coats, jackets and fleece",172.50,87.50,338.75,50,2026-11-29
+2026-11,true,madewell-jeans,Madewell,jeans,Jeans,22.00,16.22,27.50,53,2026-11-27
+2026-11,true,madewell-sweater,Madewell,sweater,Sweaters,19.34,11.45,25.08,44,2026-11-29
+2026-11,true,madewell-tote,Madewell,Transport Tote,Bags and backpacks,39.99,28.00,55.25,59,2026-11-29
+2026-11,true,mansur-gavriel-bag,Mansur Gavriel,bag,Bags and backpacks,83.50,66.25,149.75,44,2026-11-29
+2026-11,true,marc-jacobs-tote-bag,Marc Jacobs,Tote Bag,Bags and backpacks,50.00,34.00,115.00,39,2026-11-27
+2026-11,true,marmot-jacket,Marmot,jacket,"Coats, jackets and fleece",34.99,20.99,45.97,53,2026-11-29
+2026-11,true,matilda-jane-clothes,Matilda Jane,clothes,Kids' clothes and shoes,14.44,10.00,20.00,48,2026-11-29
+2026-11,true,max-mara-coat,Max Mara,coat,"Coats, jackets and fleece",215.50,110.25,305.38,24,2026-11-29
+2026-11,true,members-only-jacket,Members Only,jacket,"Coats, jackets and fleece",25.00,14.00,35.00,51,2026-11-29
+2026-11,true,michael-kors-bag,Michael Kors,bag,Bags and backpacks,38.00,25.00,49.50,36,2026-11-27
+2026-11,true,mini-boden-dress,Mini Boden,dress,Kids' clothes and shoes,19.99,14.57,26.00,26,2026-11-29
+2026-11,true,miss-me-jeans,Miss Me,jeans,Jeans,25.00,19.00,30.00,55,2026-11-29
+2026-11,true,missoni-sweater,Missoni,sweater,Sweaters,58.25,32.25,100.00,40,2026-11-29
+2026-11,true,mountain-hardwear-jacket,Mountain Hardwear,jacket,"Coats, jackets and fleece",38.56,24.47,69.75,52,2026-11-29
+2026-11,true,muck-boots,Muck,boots,Boots and sandals,46.03,31.04,60.00,53,2026-11-29
+2026-11,true,mulberry-bag,Mulberry,bag,Bags and backpacks,375.00,178.50,453.14,13,2026-11-29
+2026-11,true,naadam-sweater,Naadam,cashmere sweater,Sweaters,40.00,30.00,50.00,45,2026-11-29
+2026-11,true,naked-famous-jeans,Naked & Famous,jeans,Jeans,60.00,37.50,80.00,44,2026-11-29
+2026-11,true,native-kids-shoes,Native,kids shoes,Kids' clothes and shoes,15.00,10.00,18.00,50,2026-11-29
+2026-11,true,new-balance-2002r,New Balance,2002Rs,Sneakers,62.00,40.00,90.00,41,2026-11-29
+2026-11,true,new-balance-550,New Balance,550s,Sneakers,28.00,18.44,41.86,34,2026-11-27
+2026-11,true,new-balance-9060,New Balance,9060s,Sneakers,34.00,24.95,60.00,35,2026-11-29
+2026-11,true,new-balance-990,New Balance,990s,Sneakers,70.00,44.95,111.00,51,2026-11-27
+2026-11,true,nike-acg-jacket,Nike,ACG jacket,"Coats, jackets and fleece",49.98,31.49,80.00,42,2026-11-29
+2026-11,true,nike-air-force-1,Nike,Air Force 1s,Sneakers,45.50,27.10,79.88,26,2026-11-27
+2026-11,true,nike-air-max-90,Nike,Air Max 90s,Sneakers,41.99,24.20,85.00,41,2026-11-29
+2026-11,true,nike-air-max-95,Nike,Air Max 95s,Sneakers,67.00,39.00,100.00,26,2026-11-29
+2026-11,true,nike-air-max-97,Nike,Air Max 97s,Sneakers,38.00,25.00,65.24,42,2026-11-29
+2026-11,true,nike-air-max-plus,Nike,Air Max Plus,Sneakers,48.75,27.99,60.00,31,2026-11-29
+2026-11,true,nike-blazer,Nike,Blazers,Sneakers,30.00,20.00,49.46,48,2026-11-29
+2026-11,true,nike-cortez,Nike,Cortez,Sneakers,35.00,26.00,52.50,41,2026-11-29
+2026-11,true,nike-dunks,Nike,Dunks,Sneakers,66.50,30.00,125.00,48,2026-11-27
+2026-11,true,nike-sweatshirt,Nike,sweatshirt,"Tops, shirts and hoodies",20.39,13.50,27.50,51,2026-11-29
+2026-11,true,nike-tech-fleece,Nike,Tech Fleece,Activewear,34.00,21.50,40.00,43,2026-11-29
+2026-11,true,nike-vomero-5,Nike,Vomero 5s,Sneakers,55.00,36.72,73.74,48,2026-11-29
+2026-11,true,nike-windbreaker,Nike,windbreaker,Activewear,24.50,19.00,39.99,54,2026-11-29
+2026-11,true,north-face-jacket,North Face,jacket,"Coats, jackets and fleece",33.87,21.00,65.00,37,2026-11-27
+2026-11,true,north-face-kids-jacket,North Face,kids jacket,Kids' clothes and shoes,25.00,17.99,40.00,43,2026-11-29
+2026-11,true,on-cloudmonster,On,Cloudmonsters,Sneakers,55.00,41.00,76.50,41,2026-11-29
+2026-11,true,onitsuka-tiger-mexico-66,Onitsuka Tiger,Mexico 66s,Sneakers,67.50,49.06,85.45,36,2026-11-29
+2026-11,true,oshkosh-overalls,OshKosh,overalls,Kids' clothes and shoes,16.95,12.00,27.00,51,2026-11-29
+2026-11,true,osprey-backpack,Osprey,backpack,Bags and backpacks,76.00,50.00,100.00,41,2026-11-29
+2026-11,true,outdoor-voices-exercise-dress,Outdoor Voices,Exercise Dress,Activewear,23.96,15.28,28.25,22,2026-11-29
+2026-11,true,paige-jeans,Paige,jeans,Jeans,24.00,14.77,30.00,52,2026-11-29
+2026-11,true,patagonia-baggies,Patagonia,Baggies shorts,"Pants, shorts and skirts",21.99,15.00,30.00,57,2026-11-29
+2026-11,true,patagonia-black-hole-duffel,Patagonia,Black Hole duffel,Bags and backpacks,152.49,99.89,213.50,56,2026-11-29
+2026-11,true,patagonia-down-sweater,Patagonia,Down Sweater,"Coats, jackets and fleece",69.95,44.00,102.50,55,2026-11-29
+2026-11,true,patagonia-fleece,Patagonia,fleece,"Coats, jackets and fleece",35.00,25.38,59.96,50,2026-11-27
+2026-11,true,patagonia-kids-jacket,Patagonia,kids jacket,Kids' clothes and shoes,31.00,20.62,47.21,56,2026-11-29
+2026-11,true,patagonia-nano-puff,Patagonia,Nano Puff,"Coats, jackets and fleece",60.00,40.00,90.00,51,2026-11-27
+2026-11,true,patagonia-t-shirt,Patagonia,T-shirt,"Tops, shirts and hoodies",18.42,12.87,24.99,22,2026-11-29
+2026-11,true,patagonia-torrentshell,Patagonia,Torrentshell,"Coats, jackets and fleece",57.48,40.00,75.25,54,2026-11-29
+2026-11,true,patricia-nash-bag,Patricia Nash,bag,Bags and backpacks,40.00,30.00,55.62,53,2026-11-29
+2026-11,true,pendleton-westerley,Pendleton,Westerley cardigan,Sweaters,135.00,97.20,167.50,53,2026-11-29
+2026-11,true,pendleton-wool-shirt,Pendleton,wool shirt,"Tops, shirts and hoodies",38.12,27.56,61.60,46,2026-11-29
+2026-11,true,peter-millar-polo,Peter Millar,polo shirt,"Tops, shirts and hoodies",26.24,18.25,31.99,48,2026-11-29
+2026-11,true,peter-millar-quarter-zip,Peter Millar,quarter-zip,Sweaters,39.99,28.05,56.87,55,2026-11-29
+2026-11,true,polene-bag,Polene,bag,Bags and backpacks,250.00,149.72,307.50,36,2026-11-29
+2026-11,true,polo-ralph-lauren-polo-shirt,Polo Ralph Lauren,polo shirt,"Tops, shirts and hoodies",28.00,15.00,43.99,15,2026-11-29
+2026-11,true,polo-ralph-lauren-rugby-shirt,Polo Ralph Lauren,rugby shirt,"Tops, shirts and hoodies",39.99,22.38,55.00,29,2026-11-29
+2026-11,true,polo-ralph-lauren-sweater,Polo Ralph Lauren,sweater,Sweaters,25.00,18.75,50.00,50,2026-11-27
+2026-11,true,prana-pants,Prana,pants,"Pants, shorts and skirts",25.00,16.99,29.95,59,2026-11-29
+2026-11,true,puma-speedcat,Puma,Speedcats,Sneakers,45.74,22.50,65.36,32,2026-11-29
+2026-11,true,rag-and-bone-boots,Rag & Bone,boots,Boots and sandals,33.99,21.00,59.37,52,2026-11-29
+2026-11,true,rails-shirt,Rails,shirt,"Tops, shirts and hoodies",22.84,16.90,30.07,30,2026-11-29
+2026-11,true,rains-jacket,Rains,rain jacket,"Coats, jackets and fleece",39.50,27.99,97.40,38,2026-11-29
+2026-11,true,rebecca-minkoff-bag,Rebecca Minkoff,bag,Bags and backpacks,45.00,26.24,62.50,53,2026-11-29
+2026-11,true,red-wing-boots,Red Wing,boots,Boots and sandals,96.00,60.00,152.67,55,2026-11-27
+2026-11,true,reformation-dress,Reformation,dress,Dresses,34.51,22.26,52.50,32,2026-11-27
+2026-11,true,reyn-spooner-shirt,Reyn Spooner,shirt,"Tops, shirts and hoodies",33.50,24.99,50.00,52,2026-11-29
+2026-11,true,rhone-shorts,Rhone,shorts,Activewear,18.00,12.49,24.99,35,2026-11-29
+2026-11,true,rm-williams-boots,R.M. Williams,boots,Boots and sandals,160.00,85.56,193.24,14,2026-11-29
+2026-11,true,rock-revival-jeans,Rock Revival,jeans,Jeans,30.00,24.74,58.75,58,2026-11-29
+2026-11,true,salomon-xt-6,Salomon,XT-6s,Sneakers,91.00,70.00,145.00,35,2026-11-29
+2026-11,true,sam-edelman-boots,Sam Edelman,boots,Boots and sandals,34.07,25.00,46.25,58,2026-11-29
+2026-11,true,schott-leather-jacket,Schott,leather jacket,"Coats, jackets and fleece",315.00,199.99,406.05,44,2026-11-29
+2026-11,true,see-by-chloe-bag,See by Chloe,bag,Bags and backpacks,100.00,42.00,130.00,29,2026-11-29
+2026-11,true,self-portrait-dress,Self-Portrait,dress,Dresses,130.88,72.38,175.00,10,2026-11-29
+2026-11,true,senreve-bag,Senreve,bag,Bags and backpacks,102.50,51.18,149.75,20,2026-11-29
+2026-11,true,sezane-cardigan,Sezane,cardigan,Sweaters,52.62,39.00,77.00,26,2026-11-29
+2026-11,true,sezane-dress,Sezane,dress,Dresses,55.00,37.34,86.50,29,2026-11-29
+2026-11,true,sherri-hill-dress,Sherri Hill,dress,Dresses,62.50,36.00,121.25,54,2026-11-29
+2026-11,true,show-me-your-mumu-dress,Show Me Your Mumu,dress,Dresses,25.25,13.20,35.49,49,2026-11-29
+2026-11,true,silver-jeans,Silver Jeans,jeans,Jeans,25.00,13.94,34.96,54,2026-11-29
+2026-11,true,skims-bodysuit,Skims,bodysuit,"Tops, shirts and hoodies",16.14,14.76,30.00,34,2026-11-29
+2026-11,true,soia-kyo-coat,Soia & Kyo,coat,"Coats, jackets and fleece",60.00,32.24,90.00,54,2026-11-29
+2026-11,true,sorel-boots,Sorel,boots,Boots and sandals,34.50,22.00,43.30,54,2026-11-29
+2026-11,true,spanx-leggings,Spanx,leggings,Activewear,16.47,10.86,23.75,57,2026-11-29
+2026-11,true,spyder-jacket,Spyder,ski jacket,"Coats, jackets and fleece",30.00,17.00,64.99,47,2026-11-29
+2026-11,true,staud-dress,Staud,dress,Dresses,50.00,31.25,74.00,36,2026-11-29
+2026-11,true,stuart-weitzman-boots,Stuart Weitzman,boots,Boots and sandals,50.00,33.00,89.00,51,2026-11-29
+2026-11,true,stussy-hoodie,Stussy,hoodie,"Tops, shirts and hoodies",47.00,29.50,57.71,34,2026-11-29
+2026-11,true,sweaty-betty-leggings,Sweaty Betty,leggings,Activewear,19.00,14.09,30.37,12,2026-11-29
+2026-11,true,tadashi-shoji-dress,Tadashi Shoji,dress,Dresses,51.20,37.94,80.50,41,2026-11-29
+2026-11,true,tea-collection-dress,Tea Collection,dress,Kids' clothes and shoes,11.20,7.12,16.30,32,2026-11-29
+2026-11,true,tecovas-boots,Tecovas,boots,Boots and sandals,179.50,100.00,249.96,58,2026-11-29
+2026-11,true,ted-baker-dress,Ted Baker,dress,Dresses,22.77,16.00,39.55,13,2026-11-29
+2026-11,true,telfar-bag,Telfar,bag,Bags and backpacks,55.20,35.30,80.00,53,2026-11-27
+2026-11,true,ten-thousand-shorts,Ten Thousand,shorts,Activewear,6.99,6.99,6.99,54,2026-11-29
+2026-11,true,theory-pants,Theory,pants,"Pants, shorts and skirts",21.12,15.00,30.00,58,2026-11-29
+2026-11,true,thorogood-boots,Thorogood,boots,Boots and sandals,88.79,57.75,121.50,58,2026-11-29
+2026-11,true,timberland-boots,Timberland,boots,Boots and sandals,50.00,41.24,80.53,17,2026-11-27
+2026-11,true,tommy-bahama-shirt,Tommy Bahama,shirt,"Tops, shirts and hoodies",20.69,12.03,25.00,33,2026-11-29
+2026-11,true,tommy-hilfiger-shirt,Tommy Hilfiger,shirt,"Tops, shirts and hoodies",13.92,8.88,22.32,24,2026-11-29
+2026-11,true,tommy-hilfiger-sweater,Tommy Hilfiger,sweater,Sweaters,15.00,9.43,20.32,33,2026-11-29
+2026-11,true,tony-lama-boots,Tony Lama,boots,Boots and sandals,60.00,39.45,114.74,58,2026-11-29
+2026-11,true,torrid-dress,Torrid,dress,Dresses,15.00,12.00,20.00,28,2026-11-29
+2026-11,true,tory-burch-bag,Tory Burch,bag,Bags and backpacks,80.00,42.00,150.00,47,2026-11-27
+2026-11,true,true-religion-jeans,True Religion,jeans,Jeans,25.00,14.25,40.00,48,2026-11-27
+2026-11,true,tumi-bag,Tumi,bag,Bags and backpacks,67.00,40.00,144.08,52,2026-11-29
+2026-11,true,ugg-boots,UGG,boots,Boots and sandals,35.00,25.00,60.00,39,2026-11-27
+2026-11,true,ugg-tasman,UGG,Tasman slippers,Boots and sandals,32.00,22.10,50.00,39,2026-11-29
+2026-11,true,ulla-johnson-dress,Ulla Johnson,dress,Dresses,72.00,45.00,107.70,32,2026-11-29
+2026-11,true,varley-leggings,Varley,leggings,Activewear,22.00,12.00,40.00,43,2026-11-29
+2026-11,true,veja-sneakers,Veja,sneakers,Sneakers,35.00,25.00,49.95,43,2026-11-29
+2026-11,true,vera-bradley-bag,Vera Bradley,bag,Bags and backpacks,20.00,15.00,27.99,59,2026-11-29
+2026-11,true,vince-cashmere-sweater,Vince,cashmere sweater,Sweaters,36.70,26.89,47.87,48,2026-11-27
+2026-11,true,vineyard-vines-shirt,Vineyard Vines,shirt,"Tops, shirts and hoodies",17.49,11.50,22.00,25,2026-11-29
+2026-11,true,vineyard-vines-sweater,Vineyard Vines,sweater,Sweaters,20.12,16.00,26.75,52,2026-11-29
+2026-11,true,vuori-joggers,Vuori,joggers,Activewear,30.00,25.00,36.50,57,2026-11-27
+2026-11,true,vuori-shorts,Vuori,shorts,Activewear,22.00,19.99,28.00,39,2026-11-29
+2026-11,true,white-warren-sweater,White + Warren,sweater,Sweaters,35.00,21.00,59.99,47,2026-11-29
+2026-11,true,wilsons-leather-jacket,Wilsons Leather,jacket,"Coats, jackets and fleece",50.50,35.75,75.60,54,2026-11-29
+2026-11,true,wolverine-1000-mile-boots,Wolverine,1000 Mile boots,Boots and sandals,80.00,54.00,122.50,53,2026-11-29
+2026-11,true,woolrich-jacket,Woolrich,jacket,"Coats, jackets and fleece",45.00,31.49,69.00,51,2026-11-29
+2026-11,true,wrangler-denim-jacket,Wrangler,denim jacket,"Coats, jackets and fleece",36.22,19.99,57.00,53,2026-11-29
+2026-11,true,wrangler-jeans,Wrangler,jeans,Jeans,17.38,10.21,22.49,48,2026-11-29
+2026-11,true,wrangler-pearl-snap-shirt,Wrangler,pearl snap shirt,"Tops, shirts and hoodies",19.99,14.49,26.24,33,2026-11-29
+2026-11,true,zimmermann-dress,Zimmermann,dress,Dresses,166.25,100.00,212.00,10,2026-11-27

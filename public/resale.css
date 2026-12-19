@@ -1,0 +1,57 @@
+.intro h1 + p, .market p { max-width: 78ch; }
+.market { padding-block: 25px 56px; }
+.market p { color: var(--muted); font-size: 16px; }
+.market details { margin-block: 18px; }
+.market summary { font-size: 17px; padding-block: 14px; }
+.market p + p { margin-top: 10px; }
+#results li {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  padding: 17px 12px;
+  border-bottom: 1px solid var(--rule);
+  gap: 14px;
+  break-inside: avoid;
+}
+#results li:hover { background: var(--tint); }
+#results a { font-weight: 600; overflow-wrap: anywhere; }
+#results small, dt { display: block; color: var(--muted); font-size: 14px; }
+dl { display: grid; grid-template-columns: 1fr 1.65fr .75fr 1.15fr; gap: 10px; }
+dl, dd { margin: 0; }
+dd { font-variant-numeric: tabular-nums; }
+dl div:first-child dd { font-weight: 700; }
+@media (min-width: 781px) {
+  select { width: 25%; }
+}
+@media (max-width: 950px) {
+  #results li { grid-template-columns: 1fr; padding-inline: 0; gap: 8px; }
+}
+@media (max-width: 590px) {
+  dl { grid-template-columns: 2fr 3fr; gap: 6px; }
+}
+@media print {
+  #pages, #reset-search { display: none; }
+  .market { padding: 0; }
+  #results li { grid-template-columns: 30% 1fr; }
+}
+.timing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; padding: 12px 0; }
+.timing label { font-weight: 600; }
+.timing span { font-weight: 400; color: var(--muted); }
+.timing input { width: 11rem; max-width: 100%; height: auto; min-height: 44px; padding: 7px; border: 1px solid var(--rule); background: white; color: inherit; font: inherit; border-radius: 7px; }
+.timing p, #timing-note { font-size: 14px; }
+#timing-note { margin-bottom: 12px; }
+.print-source { display: none; }
+@media print {
+  .timing, .files, .filters, .downloads { display: none; }
+  .print-source { display: block; margin-top: 15px; }
+}
+
+#print-one { margin-top: 15px; }
+@media print {
+  #print-one, #back-results, .market details, .intro h1 + p, .results-bar { display: none; }
+  .intro { padding: 10pt 0; background: white; }
+  .intro h1 { font-size: 24pt; }
+  .market { font-size: 10pt; }
+  #results li { display: block; }
+  dl { margin-top: 12pt; grid-template-columns: 1fr 1.6fr .7fr 1.1fr; }
+}
