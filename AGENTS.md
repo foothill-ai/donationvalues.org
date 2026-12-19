@@ -2,7 +2,7 @@
 
 Free donation value project maintained by Foothill AI with a static donor site and a research pilot. Read README.md, CONTRIBUTING.md and GOVERNANCE.md before making changes.
 
-- This is a new project. No third-party values or source permissions have been accepted yet.
+- The November 2026 resale comparison uses licensed Mustgo summaries only. See docs/resale.md for attribution and limits. Run python3 scripts/build_resale.py --check. These summaries never supply donation values.
 - Original software and accompanying documentation use MIT (LICENSE). Original dataset contributions use CC BY 4.0 (LICENSE-DATA). Confirm redistribution rights before adding third-party data. Publish the same releases to everyone at the same time.
 - Keep each value traceable to its original source, edition, condition assumptions, and permission record. Do not invent or silently combine source values.
 - Do not commit private correspondence, personal information, or secrets.

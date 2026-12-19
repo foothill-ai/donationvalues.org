@@ -6,7 +6,7 @@ For example, the catalog had a match for Levi’s jeans. When we asked for a spe
 
 ## What the test used
 
-[Mustgo, “Open data: used resale prices”](https://getmustgo.com/data), downloaded December 17, 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filtered and counted the published rows and matched product labels. Mustgo reports summaries of used eBay sales in the 90 days before each check. Individual transaction records are unavailable in the file. This repository contains no copy of the prices.
+[Mustgo, “Open data: used resale prices”](https://getmustgo.com/data), downloaded December 17, 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filtered and counted the published rows and matched product labels. Mustgo reports summaries of used eBay sales in the 90 days before each check. Individual transaction records are unavailable in the file. That experiment did not archive prices. The [separate November release](resale.md) includes licensed summaries from a later download.
 
 - [CSV](https://getmustgo.com/data/mustgo-resale-prices.csv) SHA-256 at test time was `59d445ad8a9eb4fa7feef5a822ab71e6df0405a6f371c735d736bc0b243bb74f`. The publisher updates this URL.
 - For a December 15 research example, we skipped all 290 provisional December rows. Of 294 final November rows, eight reported 10 to 14 sales despite the stated minimum of 15. That left 286 summaries.
