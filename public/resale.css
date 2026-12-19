@@ -37,11 +37,21 @@ dl div:first-child dd { font-weight: 700; }
 .timing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; padding: 12px 0; }
 .timing label { font-weight: 600; }
 .timing span { font-weight: 400; color: var(--muted); }
-.timing input { padding: 7px; border: 1px solid var(--rule); background: white; color: inherit; font: inherit; border-radius: 7px; }
+.timing input { width: 11rem; max-width: 100%; height: auto; min-height: 44px; padding: 7px; border: 1px solid var(--rule); background: white; color: inherit; font: inherit; border-radius: 7px; }
 .timing p, #timing-note { font-size: 14px; }
 #timing-note { margin-bottom: 12px; }
 .print-source { display: none; }
 @media print {
   .timing, .files, .filters, .downloads { display: none; }
   .print-source { display: block; margin-top: 15px; }
+}
+
+#print-one { margin-top: 15px; }
+@media print {
+  #print-one, #back-results, .market details, .intro h1 + p, .results-bar { display: none; }
+  .intro { padding: 10pt 0; background: white; }
+  .intro h1 { font-size: 24pt; }
+  .market { font-size: 10pt; }
+  #results li { display: block; }
+  dl { margin-top: 12pt; grid-template-columns: 1fr 1.6fr .7fr 1.1fr; }
 }

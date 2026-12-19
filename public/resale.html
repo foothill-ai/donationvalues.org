@@ -47,7 +47,7 @@
       </div>
     </section>
     <div class="wrap market">
-      <p><a href="https://getmustgo.com/data">Mustgo</a> reports used eBay sales in US dollars for the 90 days before each check. The median is the middle price. The range covers the middle 50% of prices.</p>
+      <p><a href="https://getmustgo.com/data">Mustgo</a> reports used eBay sales in US dollars for the 90 days before each check. The median is the middle price. The range covers the middle 50% of prices. Online prices may exceed local thrift prices, especially if shipping is included. Select a product to print its comparison.</p>
       <details>
         <summary>How closely does a product match your gift?</summary>
         <p>A summary for Levi’s jeans can include several styles. If you donated a pair of 501s, look for individual sales of 501s with similar wear in your market on or shortly before your donation date.</p>
@@ -56,7 +56,7 @@
       <div class="timing">
         <label for="gift-date">Donation date <span>(optional)</span></label>
         <input id="gift-date" type="date" aria-describedby="period" disabled>
-        <p id="period">Show checks made on or up to 89 days before your gift. The date stays in this tab. It doesn’t change the downloads.</p>
+        <p id="period">Only gifts from Nov 27, 2026 to Feb 26, 2027 can match these checks. Leave blank to browse all dates. The date stays in this tab. It doesn’t change the downloads.</p>
       </div>
       <div class="results-bar">
         <p id="count" role="status" tabindex="-1"></p>
@@ -64,6 +64,7 @@
       </div>
       <p id="empty" hidden>No matches. Try a shorter name or clear the filters.</p>
       <p id="timing-note" role="status" hidden></p>
+      <button id="back-results" class="reset" hidden>Back to search results</button>
       <ul id="results" aria-label="Resale summaries"></ul>
       <template id="product">
         <li>
@@ -76,6 +77,9 @@
           </dl>
         </li>
       </template>
+      <button id="print-one" class="button" hidden>Print this comparison</button>
+      <p class="print-source" id="print-id"></p>
+      <p class="print-source">Market context only. This summary does not establish your donation’s fair market value.</p>
       <p class="print-source">Source: Mustgo · getmustgo.com/data · CC BY 4.0 · November 2026. Selected by DonationValues.org. Individual sale dates, wear, shipping and location are unverified. You choose and document the value.</p>
       <div id="pages" hidden>
         <button id="prev">← Previous</button>
@@ -87,7 +91,7 @@
       <div class="wrap">
         <p class="kicker">Open data · November 2026</p>
         <h2>Download the summaries</h2>
-        <p>Source data from <a href="https://getmustgo.com/data">Mustgo, “Open data: used resale prices”</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. DonationValues.org selected final November summaries with at least 15 reported sales and converted dollar amounts to cents for download. Credit the source, link to the license and describe any changes.</p>
+        <p>Source data from <a href="https://getmustgo.com/data">Mustgo, “Mustgo open data: used resale prices”</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. DonationValues.org selected final November summaries with at least 15 reported sales and converted dollar amounts to cents for download. Credit the source, link to the license and describe any changes.</p>
         <div class="files">
           <a download href="data/resale-2026-11/items.csv">CSV ↓</a>
           <a download href="data/resale-2026-11/items.json">JSON ↓</a>

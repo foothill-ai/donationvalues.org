@@ -63,7 +63,14 @@ def check_source(raw, companion):
     payload = json.loads(companion)
     if payload["license"] != LICENSE or payload["documentation"] != SOURCE:
         raise ValueError("Check source permission")
-    alt = table([dict(r, month_final=str(r["month_final"]).lower()) for r in payload["rows"]])
+    for r in payload["rows"]:
+        r["month_final"] = str(r["month_final"]).lower()
+        for field in ("low_usd", "median_usd", "high_usd"):
+            value = Decimal(str(r[field]))
+            if value != value.quantize(Decimal("0.01")):
+                raise ValueError("Unexpected precision")
+            r[field] = format(value, ".2f")
+    alt = table(payload["rows"])
     if normalize(raw) != normalize(alt) or normalize(raw) != SNAPSHOT.read_bytes():
         raise ValueError("Source mismatch")
 
@@ -87,6 +94,7 @@ def exports():
                     companion=CSV_URL.replace(".csv", ".json"), companion_sha256=JSON_HASH,
                     snapshot_sha256=digest(raw), credit=CREDIT, documentation=SOURCE,
                     license=LICENSE, changes=CHANGES, notice=NOTICE, screening=stats,
+                    download_rows=584, provisional_rows_omitted=290,
                     prices="USD cents. low = P25, median = P50, high = P75. No per-gift valuation.",
                     files={name: digest(data) for name, data in files.items()})
     files["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()

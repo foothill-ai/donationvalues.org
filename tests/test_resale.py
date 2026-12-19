@@ -33,6 +33,21 @@ class ResaleTests(unittest.TestCase):
             self.assertEqual(row["source"], b.SOURCE)
             self.assertNotIn("unit_fmv_cents", row)
 
+    def test_source_exports(self):
+        raw = b.SNAPSHOT.read_bytes()
+        rows = list(csv.DictReader(io.StringIO(raw.decode())))
+        for row in rows:
+            row["month_final"] = True
+            row["median_usd"] = float(row["median_usd"])
+        payload = dict(license=b.LICENSE, documentation=b.SOURCE, rows=rows)
+        b.check_source(raw, json.dumps(payload))
+        rows[0]["median_usd"] = 1
+        with self.assertRaises(ValueError):
+            b.check_source(raw, json.dumps(payload))
+        payload["license"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "permission"):
+            b.check_source(raw, json.dumps(payload))
+
     def test_reject_bad_snapshot(self):
         raw = b.SNAPSHOT.read_bytes()
         for bad in (raw + raw.splitlines(keepends=True)[1], raw.replace(b"23.39", b"23.391", 1),

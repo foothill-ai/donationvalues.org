@@ -18,6 +18,8 @@
       "below_source_minimum": 8
     }
   },
+  "download_rows": 584,
+  "provisional_rows_omitted": 290,
   "prices": "USD cents. low = P25, median = P50, high = P75. No per-gift valuation.",
   "files": {
     "items.csv": "ca26e77999dbd1d5ca4d146833a191ce7b41d5c29013f83152fd8a83ca54aec8",

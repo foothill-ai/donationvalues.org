@@ -25,6 +25,9 @@ function product(row) {
   link.href = '#' + encodeURIComponent(row.item_id);
   link.textContent = row.brand + ' ' + row.item;
   li.querySelector('small').textContent = row.type;
+  const windowNote = document.createElement('small');
+  windowNote.textContent = 'Sales window starts ' + dates.format(Date.parse(row.date_checked) - 90 * 86400000);
+  link.parentElement.append(windowNote);
   const fields = li.querySelectorAll('dd');
   fields[0].textContent = price(row.median_cents);
   fields[1].textContent = price(row.low_cents) + '–' + price(row.high_cents);
@@ -49,17 +52,20 @@ function render() {
   const excluded = candidates.length - matches.length;
   timing.hidden = !giftDate.value;
   timing.textContent = giftDate.value
-    ? 'Gift on ' + dates.format(day) + ' · ' + excluded + ' excluded by date. ' +
-      'The check date is when Mustgo looked up sales. Individual sales can be up to 90 days earlier.'
+    ? 'Gift on ' + dates.format(day) + ' · ' + excluded + ' excluded by date. Checks must fall in the 90 days ending on your gift date. ' +
+      'Sales can precede a check by 90 days and your gift by up to 179 days.'
     : '';
   byId('empty').textContent = candidates.length
-    ? 'No check for this selection falls in the 90 days ending on your gift date. Look for sales closer to your donation.'
+    ? 'No matching check. This report can only cover gifts from Nov 27, 2026 to Feb 26, 2027. Look for sales closer to your donation.'
     : 'No matches. Try a shorter name or clear the filters.';
   const start = selected ? 0 : page * pageSize;
   const n = matches.length;
+  byId('print-one').hidden = n !== 1;
+  byId('print-id').textContent = n === 1 ? 'Product ID · ' + matches[0].item_id : '';
   count.textContent = n + (n === 1 ? ' product' : ' products');
-  reset.hidden = !selected && !category.value && !maker.value && !query.value;
-  reset.textContent = selected ? 'Show all products' : 'Clear filters';
+  reset.hidden = !selected && !category.value && !maker.value && !query.value && !giftDate.value;
+  byId('back-results').hidden = !selected;
+  reset.textContent = 'Clear filters';
   byId('empty').hidden = n > 0;
   byId('pages').hidden = n <= pageSize;
   byId('prev').disabled = !start;
@@ -105,6 +111,7 @@ async function load() {
     select.addEventListener('change', filter);
     select.disabled = false;
   }
+  byId('print-one').addEventListener('click', () => window.print());
   giftDate.disabled = false;
   giftDate.addEventListener('input', () => {
     page = 0;
@@ -112,7 +119,13 @@ async function load() {
   });
   query.disabled = false;
   query.addEventListener('input', filter);
+  byId('back-results').addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    render();
+    count.focus();
+  });
   reset.addEventListener('click', () => {
+    giftDate.value = '';
     query.value = category.value = maker.value = '';
     filter();
     query.focus();

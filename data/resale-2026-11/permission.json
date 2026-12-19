@@ -1,0 +1,11 @@
+{
+  "retrieved": "2026-12-18",
+  "url": "https://getmustgo.com/data/mustgo-resale-prices.json",
+  "sha256": "56af55ef4135cde0b1c97a852de4fbf3f0b38ba38206e3cd87b50519f82b3969",
+  "publisher_fields": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "license_name": "CC BY 4.0",
+    "citation": "Mustgo, \"Mustgo open data: used resale prices\", https://getmustgo.com/data. Licensed under CC BY 4.0.",
+    "documentation": "https://getmustgo.com/data"
+  }
+}
