@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "edition": "evidence-2026.1-rc1",
+  "tax_year": 2026,
+  "catalog": "2026.2",
+  "kind": "search_examples",
+  "status": "no_verified_comparisons",
+  "valuation_count": 0,
+  "gift_date": "2026-12-15",
+  "window_start": "2026-09-17",
+  "condition": "good used",
+  "example_count": 30,
+  "distinct_items": 11,
+  "source": "https://github.com/foothill-ai/donationvalues.org/tree/84d2a1ab7e44204335e206c9db814ba5f3f03ce6/docs/field-test",
+  "case_file_sha256": "6f08e295453dfc9af28a1231c1464d32e04c79cf0868a8055e14439e3bdafb9b",
+  "attribution": "DonationValues.org, 2026 comparison examples",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "examples": [
+    {
+      "case_id": "01",
+      "item_id": "DV-01401",
+      "description": "Unbranded adult plain white cotton crew neck T-shirt size M",
+      "market": "US online",
+      "comparison": "Compare the fabric weight, sleeve length and print. Separate plain shirts from performance fabrics and collectible designs."
+    },
+    {
+      "case_id": "02",
+      "item_id": "DV-01401",
+      "description": "Hanes Beefy-T adult black short sleeve T-shirt size L",
+      "market": "US online",
+      "comparison": "Compare the fabric weight, sleeve length and print. Separate plain shirts from performance fabrics and collectible designs."
+    },
+    {
+      "case_id": "03",
+      "item_id": "DV-01401",
+      "description": "Patagonia P-6 Logo Responsibili-Tee short sleeve T-shirt adult M",
+      "market": "US online",
+      "comparison": "Compare the fabric weight, sleeve length and print. Separate plain shirts from performance fabrics and collectible designs."
+    },
+    {
+      "case_id": "04",
+      "item_id": "DV-01401",
+      "description": "Nike Dri-FIT men's short sleeve training T-shirt size L",
+      "market": "US online",
+      "comparison": "Compare the fabric weight, sleeve length and print. Separate plain shirts from performance fabrics and collectible designs."
+    },
+    {
+      "case_id": "05",
+      "item_id": "DV-01421",
+      "description": "Unbranded women's straight leg blue jeans size 8",
+      "market": "US online",
+      "comparison": "Match the cut, waist and inseam. Check the hems and knees. Vintage pairs and modern reissues can look alike."
+    },
+    {
+      "case_id": "06",
+      "item_id": "DV-01421",
+      "description": "Levi's 505 regular fit blue jeans men's 34x32 modern",
+      "market": "US online",
+      "comparison": "Match the cut, waist and inseam. Check the hems and knees. Vintage pairs and modern reissues can look alike."
+    },
+    {
+      "case_id": "07",
+      "item_id": "DV-01421",
+      "description": "Wrangler 13MWZ original cowboy cut blue jeans men's 34x32",
+      "market": "US online",
+      "comparison": "Match the cut, waist and inseam. Check the hems and knees. Vintage pairs and modern reissues can look alike."
+    },
+    {
+      "case_id": "08",
+      "item_id": "DV-01421",
+      "description": "Gap women's high rise skinny jeans size 28",
+      "market": "US online",
+      "comparison": "Match the cut, waist and inseam. Check the hems and knees. Vintage pairs and modern reissues can look alike."
+    },
+    {
+      "case_id": "09",
+      "item_id": "DV-01520",
+      "description": "Unbranded adult insulated winter coat size L",
+      "market": "US online",
+      "comparison": "Match the fill, insulation weight and style. Check the zipper and look for flattened or missing fill."
+    },
+    {
+      "case_id": "10",
+      "item_id": "DV-01520",
+      "description": "Columbia women's Heavenly hooded insulated jacket M",
+      "market": "US online",
+      "comparison": "Match the fill, insulation weight and style. Check the zipper and look for flattened or missing fill."
+    },
+    {
+      "case_id": "11",
+      "item_id": "DV-01520",
+      "description": "The North Face men's ThermoBall Eco insulated jacket L",
+      "market": "US online",
+      "comparison": "Match the fill, insulation weight and style. Check the zipper and look for flattened or missing fill."
+    },
+    {
+      "case_id": "12",
+      "item_id": "DV-01520",
+      "description": "Patagonia men's Down Sweater jacket M",
+      "market": "US online",
+      "comparison": "Match the fill, insulation weight and style. Check the zipper and look for flattened or missing fill."
+    },
+    {
+      "case_id": "13",
+      "item_id": "DV-01611",
+      "description": "Unbranded women's flat black ballet shoes pair size 8",
+      "market": "US online",
+      "comparison": "Look for a complete pair in the same size. Check the lining and sole wear. Exclude dance slippers."
+    },
+    {
+      "case_id": "14",
+      "item_id": "DV-01620",
+      "description": "Nike Air Force 1 Low white sneakers pair men's size 10",
+      "market": "US online",
+      "comparison": "Match the model, size and color. Compare tread wear on both shoes. Exclude single shoes and unworn collector pairs."
+    },
+    {
+      "case_id": "15",
+      "item_id": "DV-01620",
+      "description": "New Balance 574 grey sneakers pair men's size 10",
+      "market": "US online",
+      "comparison": "Match the model, size and color. Compare tread wear on both shoes. Exclude single shoes and unworn collector pairs."
+    },
+    {
+      "case_id": "16",
+      "item_id": "DV-01620",
+      "description": "Converse Chuck Taylor All Star low top black sneakers pair women's size 8",
+      "market": "US online",
+      "comparison": "Match the model, size and color. Compare tread wear on both shoes. Exclude single shoes and unworn collector pairs."
+    },
+    {
+      "case_id": "17",
+      "item_id": "DV-01101",
+      "description": "Unbranded working ceramic table lamp with fabric shade",
+      "market": "San Francisco Bay Area",
+      "comparison": "Check whether the lamp works and includes the same shade or glass. Compare local pickup prices with other local sales."
+    },
+    {
+      "case_id": "18",
+      "item_id": "DV-01101",
+      "description": "IKEA FADO white glass table lamp working",
+      "market": "San Francisco Bay Area",
+      "comparison": "Check whether the lamp works and includes the same shade or glass. Compare local pickup prices with other local sales."
+    },
+    {
+      "case_id": "19",
+      "item_id": "DV-01103",
+      "description": "Unbranded adjustable metal desk lamp working",
+      "market": "San Francisco Bay Area",
+      "comparison": "Check the switch and adjustable joints. Compare local sales of working lamps with the same type of base."
+    },
+    {
+      "case_id": "20",
+      "item_id": "DV-01101",
+      "description": "Target Threshold ceramic table lamp with shade working",
+      "market": "San Francisco Bay Area",
+      "comparison": "Check whether the lamp works and includes the same shade or glass. Compare local pickup prices with other local sales."
+    },
+    {
+      "case_id": "21",
+      "item_id": "DV-01083",
+      "description": "Unbranded solid oak dining chair single sturdy",
+      "market": "San Francisco Bay Area",
+      "comparison": "Look for one sturdy chair of similar material. A set can sell for a different amount per chair."
+    },
+    {
+      "case_id": "22",
+      "item_id": "DV-01083",
+      "description": "IKEA STEFAN wooden dining chair single sturdy",
+      "market": "San Francisco Bay Area",
+      "comparison": "Look for one sturdy chair of similar material. A set can sell for a different amount per chair."
+    },
+    {
+      "case_id": "23",
+      "item_id": "DV-01094",
+      "description": "Unbranded black metal folding chair single sturdy",
+      "market": "San Francisco Bay Area",
+      "comparison": "Check the hinges and locks. Compare one chair with another sold individually in the same area."
+    },
+    {
+      "case_id": "24",
+      "item_id": "DV-01083",
+      "description": "West Elm Mid Century dining chair single sturdy",
+      "market": "San Francisco Bay Area",
+      "comparison": "Look for one sturdy chair of similar material. A set can sell for a different amount per chair."
+    },
+    {
+      "case_id": "25",
+      "item_id": "DV-00901",
+      "description": "Unbranded two slice pop up toaster working",
+      "market": "US online",
+      "comparison": "Confirm the model and slot count. Check that both slots heat and the lever releases. Exclude parts and toaster ovens."
+    },
+    {
+      "case_id": "26",
+      "item_id": "DV-00901",
+      "description": "Cuisinart CPT-122 two slice toaster working",
+      "market": "US online",
+      "comparison": "Confirm the model and slot count. Check that both slots heat and the lever releases. Exclude parts and toaster ovens."
+    },
+    {
+      "case_id": "27",
+      "item_id": "DV-00901",
+      "description": "KitchenAid KMT2115 two slice toaster working",
+      "market": "US online",
+      "comparison": "Confirm the model and slot count. Check that both slots heat and the lever releases. Exclude parts and toaster ovens."
+    },
+    {
+      "case_id": "28",
+      "item_id": "DV-00921",
+      "description": "Instant Pot Duo 6 quart electric pressure cooker working with lid and inner pot",
+      "market": "US online",
+      "comparison": "Match the model, capacity and heat source. Verify the lid, seal, valve and pot. Exclude listings for a lid alone."
+    },
+    {
+      "case_id": "29",
+      "item_id": "DV-00921",
+      "description": "Presto 01362 stainless steel 6 quart pressure cooker working with lid regulator and gasket",
+      "market": "US online",
+      "comparison": "Match the model, capacity and heat source. Verify the lid, seal, valve and pot. Exclude listings for a lid alone."
+    },
+    {
+      "case_id": "30",
+      "item_id": "DV-00921",
+      "description": "Instant Pot Duo Mini 3 quart pressure cooker working with lid and inner pot",
+      "market": "US online",
+      "comparison": "Match the model, capacity and heat source. Verify the lid, seal, valve and pot. Exclude listings for a lid alone."
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 # DonationValues.org
 
-[Resale prices](https://donationvalues.org/resale.html) · [Item catalog](https://donationvalues.org/catalog.html) · [Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Full methodology](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
+**2026 pre-release 03 · December 23, 2026** · [Open the comparison guide](https://donationvalues.org/guide.html) · [How we evaluate prices](https://donationvalues.org/methodology.html)
+
+Donors can compare evidence, enter their own estimates for multiple items and print their reasoning. Entries stay in the tab and disappear on reload. Taxpayers are responsible for choosing and supporting their fair market values. We publish no recommended dollar amounts in this edition. The guide shows online summaries only for eligible 2026 gifts from November 27 or 29 onward. Local shopping links help donors find evidence. We do not publish local prices.
+
+The [current method](public/methodology.html) separates two experiments. One tests whether independent local asking prices can help donors decide. The other checks evidence of payments. Both need validation. A store schedule and an online median cannot substitute for individual transactions. The sales thresholds below are research choices. Neither experiment sets taxpayer requirements.
+
+
+[Resale prices](https://donationvalues.org/resale.html) · [Item catalog](https://donationvalues.org/catalog.html) · [Donor checklist](https://donationvalues.org/#checklist) · [Private worksheet](https://donationvalues.org/worksheet.html) · [Completed-sale pilot](docs/donation-date-fmv.md) · [Run the pilot](docs/research-pilot.md) · [Governance](GOVERNANCE.md)
 
 **What was your winter coat worth the day you donated it?** Your receipt might say “one bag of clothing.” A price list might give you a wide range for coats. How do you choose a figure you can explain on your tax return?
 
@@ -49,6 +56,9 @@ These thresholds are our pilot rules. The IRS has neither approved this guide no
 Our first pilot covers T-shirts, jeans, winter coats, shoes, table lamps, dining chairs, toasters and pressure cookers. We're looking for dated sales with enough detail to identify the item and its condition. Suggestions for data sources, corrections and tests are welcome. [Contribution guide](CONTRIBUTING.md) · [Open an issue](https://github.com/foothill-ai/donationvalues.org/issues/new)
 
 ## For developers
+
+The guide loads a same-origin static bundle and disables network connections from scripts. Rebuild it with `python3 scripts/build_guide.py` after checking the licensed catalog, November resale summaries and 30 descriptive search examples. The examples are project-authored under CC BY 4.0 and carry no prices. See [their manifest](public/data/evidence-2026.1-rc1/manifest.json). Run `python3 scripts/build_guide.py --check` to verify the bundle. With the local site running on port 8000 and Playwright available, run `node scripts/check_guide.cjs` for browser checks.
+
 
 From the repository root, run the offline demo and tests with Python 3.10 or later.
 
