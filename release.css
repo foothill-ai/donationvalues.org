@@ -1,0 +1,44 @@
+.release {
+  background: #1c4439;
+  color: #fffdf8;
+  padding: 11px 5vw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 17px;
+  font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.release strong {
+  font-size: 11px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  background: #ffe1aa;
+  color: #33280f;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+.release a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.release a:focus-visible { outline: 2px solid white; }
+@media(max-width: 740px) {
+  .release { justify-content: space-between; font-size: 13px; padding-block: 10px; }
+  .release span { order: 3; width: 100%; }
+}
+@media print {
+  .release { color: black; background: none; font-size: 10pt; padding: 6pt 0; }
+  .release a { display: none; }
+}
+.method-page { max-width: 750px; margin: auto; padding: 60px 6vw; box-sizing: content-box; }
+.method-page h1 { font-size: clamp(42px, 6vw, 68px); line-height: 1.04; }
+.method-page h2 { margin: 1.2em 0 .45em; font-size: clamp(30px, 4vw, 40px); }
+.method-page h3 { margin-top: 1.4em; }
+.method-page p, .method-page li { margin: .8em 0; }
+.method-page li::marker { color: var(--rust); font-weight: bold; }
+.method-page ol { padding-left: 1.3em; }
+.method-page .example { padding: 8px 24px; background: var(--tint); border-left: 4px solid var(--rust); margin: 24px 0; }
+.method-page h2, .method-page h3 { break-after: avoid; scroll-margin-top: 20px; }
+@media print {
+  .method-page { padding: 0; }
+  .method-page h1 { font-size: 24pt; }
+  .method-page h2 { font-size: 16pt; }
+}

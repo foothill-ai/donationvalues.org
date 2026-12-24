@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "edition": "evidence-2026.1-rc1",
+  "tax_year": 2026,
+  "catalog": "2026.2",
+  "kind": "search_examples",
+  "status": "no_verified_comparisons",
+  "valuation_count": 0,
+  "gift_date": "2026-12-15",
+  "window_start": "2026-09-17",
+  "condition": "good used",
+  "example_count": 30,
+  "distinct_items": 11,
+  "source": "https://github.com/foothill-ai/donationvalues.org/tree/84d2a1ab7e44204335e206c9db814ba5f3f03ce6/docs/field-test",
+  "case_file_sha256": "6f08e295453dfc9af28a1231c1464d32e04c79cf0868a8055e14439e3bdafb9b",
+  "attribution": "DonationValues.org, 2026 comparison examples",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "files": {
+    "examples.json": "e7dc8de716e37e8e2df4c72c2aacce1c9ba07b0e89335627f270b3c7e7b04472",
+    "examples.csv": "b0c4230a7d03f96bd33737f8974af48e1bf3dc7d13743da6d95becdc977e7c9a"
+  }
+}

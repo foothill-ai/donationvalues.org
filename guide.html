@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>DonationValues.org · 2026 comparison guide</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="guide.css" />
+    <link rel="stylesheet" href="release.css" />
+    <script defer src="data/guide-2026-p03.js"></script>
+    <script defer src="guide.js"></script>
+  </head>
+  <body>
+    <div class="release" role="note">
+      <strong>Pre-release</strong
+      ><span>You choose and must justify your estimate. No recommended values yet.</span
+      ><a href="methodology.html" target="_blank" rel="noopener noreferrer">How it works ↗</a>
+    </div>
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" target="_blank" rel="noopener" class="brand"
+          ><img src="assets/mark.svg" alt="" width="30" height="30" />DonationValues<span>.org</span></a
+        >
+        <nav>
+          <button class="plain" id="about">Method &amp; sources</button
+          ><button class="primary" id="list">My record <b id="size">0</b></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">2026 guide &nbsp; / &nbsp; Pre-release 03</div>
+          <h1>What would a buyer pay?</h1>
+          <p>Compare similar goods and explain your estimate. Print before closing or reloading this tab.</p>
+        </div>
+        <button class="example" id="demo">Try a Levi’s jeans example <span>↗</span></button>
+      </div>
+      <noscript
+        >Enable JavaScript for the guide, or
+        <a href="methodology.html">read the steps and example</a>.</noscript
+      >
+      <div class="layout">
+        <aside id="finder">
+          <label class="big" for="search">Find an item</label>
+          <div class="search">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15L22 22" /></svg
+            ><input type="search" id="search" placeholder="Jeans, Nike, stand mixer…" autocomplete="off" />
+          </div>
+          <label class="sr" for="filter">Browse collection</label
+          ><select id="filter">
+            <option value="">All items and brands</option>
+            <option value="brand">Online brand summaries · 286</option>
+          </select>
+          <div class="between">
+            <small id="found" aria-live="polite"></small><button class="text" id="reset">Reset</button>
+          </div>
+          <div id="matches"></div>
+          <div class="between">
+            <button class="text" id="prev">‹ Previous</button><small id="pages"></small
+            ><button class="text" id="next">Next ›</button>
+          </div>
+        </aside>
+        <article id="choose" hidden>
+          <div class="eyebrow">Search the guide</div>
+          <h2>Which item fits?</h2>
+          <p id="choice"></p>
+          <p class="small">
+            2,011 catalog entries · 286 online brand summaries. Product names can appear in both collections.
+          </p>
+        </article>
+        <article id="detail" tabindex="-1">
+          <div id="exampleNote" class="warn" hidden>
+            Example only · Raleigh, Dec 23. Start your own comparison to make a record.
+            <button id="leaveDemo" class="text">End example</button>
+          </div>
+          <div class="between">
+            <div id="crumb" class="eyebrow"></div>
+            <button id="mobileSearch" class="text">Find another</button>
+          </div>
+          <h2 id="name"></h2>
+          <p id="inspect"></p>
+          <div id="context">
+            <div class="three">
+              <label
+                >Gift date<input id="day" type="date" min="2026-01-01" max="2026-12-31" required
+              /></label>
+              <label
+                >Local market<select id="market">
+                  <option value="">Choose place</option>
+                  <option>Raleigh, NC</option>
+                  <option>Charlotte, NC</option>
+                  <option>Honolulu, HI</option>
+                  <option>Peoria, IL</option>
+                  <option>Anchorage, AK</option>
+                  <option>Phoenix, AZ</option>
+                  <option>Other US location</option>
+                </select></label
+              >
+              <label
+                >Condition<select id="grade">
+                  <option value="">Choose condition</option>
+                  <option>Good used · complete</option>
+                  <option>Very good · minimal wear</option>
+                  <option>Damaged or incomplete</option>
+                  <option>Unknown or untested</option>
+                  <option>New or unused</option>
+                </select></label
+              >
+            </div>
+            <label id="otherLine" hidden
+              >City and state<input id="other" maxlength="80" placeholder="City, ST" autocomplete="off"
+            /></label>
+            <label class="check"
+              ><input type="checkbox" id="special" />Vintage, collectible or specially priced item</label
+            >
+          </div>
+          <div id="tip"></div>
+          <div class="tabs" role="group" aria-label="Market to explore">
+            <button id="local" aria-pressed="true">Local thrift</button
+            ><button id="online" aria-pressed="false">Online resale</button>
+          </div>
+          <p id="coverage" class="small" hidden>
+            Online comparisons cover only November 27 or 29 through December 31, 2026, depending on the
+            product. A median is background information, not a suggested value.
+          </p>
+          <div id="panel" aria-live="polite"></div>
+          <div class="action between">
+            <span id="progress"></span><button class="primary" id="add">Record my estimate</button>
+          </div>
+        </article>
+      </div>
+      <footer>
+        <div>DonationValues.org · Maintained by Foothill AI, maker of DeductIt</div>
+        <div>Entries stay in this tab. Print before closing or reloading.</div>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="between">
+        <h2 id="modalTitle"></h2>
+        <button class="plain" id="close" aria-label="Close window">Close ×</button>
+      </div>
+      <div id="info" hidden>
+        <h3>Three questions to ask</h3>
+        <p>
+          What was the item like on the gift date? Where would someone have bought it? Do the examples match
+          its features, wear, completeness and season? A recent purchase of the very same used item may be
+          more useful than a broad comparison.
+        </p>
+        <p>
+          <a href="methodology.html" target="_blank" rel="noopener"
+            >Read the full method and a worked example ↗</a
+          >
+        </p>
+        <h3>Local thrift</h3>
+        <p>
+          Check regular prices in your area and save a dated source. Verify when a price applied. A posted
+          rate doesn’t confirm availability, wear, discounts or what someone paid. We apply no location or
+          season multiplier.
+        </p>
+        <h3>Online resale</h3>
+        <p>
+          <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer"
+            >Mustgo, “Mustgo open data: used resale prices”</a
+          >, checked December 18, 2026. Used eBay sales summarized over the 90 days before each check. We
+          selected 286 final November summaries with at least 15 reported sales across 11 groups. We sorted
+          the data, stored money in cents and added navigation. Figures retain their original meaning. Counts
+          may overlap. Do not add them together.
+        </p>
+        <p>
+          Online comparisons cover only gifts from November 27 or 29 through December 31, 2026. This project
+          rule cannot verify when a summary became available or how comparable individual sales were. No
+          current national or local market adjustment. No summary supplies a donation value.
+        </p>
+        <h3>Scope and credits</h3>
+        <p>
+          DonationValues.org U.S. catalog 2026.2, 2,011 item types. Label aliases and matching tips support
+          search. The 30 search examples describe possible matches only. The catalog and Mustgo summaries are
+          credited under
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a
+          >. Source lists have separate terms.
+        </p>
+        <p>
+          You select and support your own value. This guide does not calculate a deduction or replace a
+          required appraisal. See
+          <a href="https://www.irs.gov/publications/p561" rel="noreferrer" target="_blank"
+            >IRS Publication 561</a
+          >
+          and
+          <a href="https://www.irs.gov/instructions/i8283" target="_blank" rel="noreferrer"
+            >Form 8283 instructions</a
+          >. No IRS approval or store endorsement is implied.
+        </p>
+        <p>
+          For corrections, note the item ID, source, date and pre-release number for the maintainer. Keep
+          personal details private. Links open external sites only when selected. We collect no form entries.
+          No account is required.
+          <a
+            href="https://github.com/foothill-ai/donationvalues.org/issues/new"
+            target="_blank"
+            rel="noreferrer"
+            >Report a problem publicly ↗</a
+          >
+        </p>
+        <p>
+          <a
+            href="https://github.com/foothill-ai/donationvalues.org/tree/release/2026-prerelease-03"
+            target="_blank"
+            rel="noreferrer"
+            >Source code and licenses ↗</a
+          >
+        </p>
+      </div>
+      <form id="edit" hidden autocomplete="off">
+        <p id="identity"></p>
+        <label
+          >Describe the item and its condition<textarea
+            required
+            maxlength="450"
+            rows="2"
+            id="wear"
+            placeholder="Brand, size or model, working parts, wear…"
+          ></textarea>
+        </label>
+        <label
+          >Source and observed price<input
+            id="source"
+            maxlength="300"
+            required
+            placeholder="Shop or receipt, reference and amount paid or asked"
+        /></label>
+        <div class="three">
+          <label>Evidence date<input type="date" id="when" required /></label>
+          <label>Like units<input id="qty" type="number" min="1" max="999" value="1" required /></label>
+          <label
+            >My USD per unit<input
+              id="price"
+              type="text"
+              inputmode="decimal"
+              maxlength="11"
+              placeholder="Enter amount"
+              required
+          /></label>
+        </div>
+        <label
+          >Why I chose this amount<textarea
+            required
+            id="reason"
+            maxlength="650"
+            rows="2"
+            placeholder="What fits? What is different?"
+          ></textarea>
+        </label>
+        <label class="check"
+          ><input type="checkbox" required id="agree" />I chose this amount and am responsible for supporting
+          it. If I listed several units, they are equivalent.</label
+        >
+        <p class="small">Enter your own facts only. Keep receipts separately. No guide numbers transfer.</p>
+        <button class="primary" type="submit">Save to this tab</button>
+      </form>
+      <div id="record" hidden>
+        <div id="rows"></div>
+        <div class="between" id="actions">
+          <button id="clear" class="plain">Clear all</button
+          ><button class="primary" id="print">Print / Save PDF</button>
+        </div>
+        <p class="small">
+          Print before closing. This page keeps no copy when the page reloads. Check saved PDFs and printer
+          privacy.
+        </p>
+      </div>
+    </dialog>
+    <div id="paper"></div>
+  </body>
+</html>
