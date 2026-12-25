@@ -1,6 +1,8 @@
 # DonationValues.org
 
-**2026 pre-release 11 · December 25, 2026** · [Open the comparison guide](https://donationvalues.org/guide.html) · [How we evaluate prices](https://donationvalues.org/methodology.html)
+**2026 pre-release 12 · December 25, 2026** · [Open the comparison guide](https://donationvalues.org/guide.html) · [How we evaluate prices](https://donationvalues.org/methodology.html)
+
+[Browse 22 categories](https://donationvalues.org/guide.html#browse) across 2,404 item types. The [index and supplement](public/data/browse-2026-p12.json) add 393 original, unpriced descriptions to the 2,011-item catalog. Build with `python3 scripts/build_browse.py` and verify with `python3 scripts/build_browse.py --check`. Category counts measure navigation coverage. A link to a sold search or store price list supplies no valuation.
 
 The [searchable guide](https://donationvalues.org/guide.html) shows licensed price ranges first. The [detailed comparison form](https://donationvalues.org/comparison.html) remains available. Donors can record condition, compare evidence, enter their own estimates for multiple items and print their reasoning. Entries stay in the tab and disappear on reload. Taxpayers are responsible for choosing and supporting their fair market values. We publish no recommended dollar amounts in this edition. The guide shows online summaries only for eligible 2026 gifts from November 27 or 29 onward. Local shopping links help donors find evidence. We do not publish local prices.
 

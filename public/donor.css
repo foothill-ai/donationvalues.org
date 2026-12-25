@@ -2157,3 +2157,103 @@ footer a,
   font-size: 16px;
   color: var(--pine);
 }
+
+#browse {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: 12px;
+}
+#browse summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 14px;
+  padding: 13px 17px;
+  font-weight: 650;
+  color: var(--pine);
+  background: var(--leaf);
+  list-style: none;
+}
+#browse summary::-webkit-details-marker {
+  display: none;
+}
+#browse summary::after {
+  content: '+';
+  font: 24px/1 Arial, sans-serif;
+}
+#browse[open] summary::after {
+  content: '−';
+}
+#browse p {
+  margin: 12px 0;
+  color: var(--sub);
+  font-size: 15px;
+}
+#departments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 268px), 1fr));
+  gap: 8px;
+}
+#departments button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: white;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+}
+#departments span {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 400;
+}
+#departments button:hover,
+#departments button:focus-visible {
+  border-color: var(--pine);
+  color: var(--pine);
+}
+#selection:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#browse[open] ~ #priceFilters,
+#browse[open] ~ #selection,
+#browse[open] ~ #feedHead,
+#browse[open] ~ #introNote,
+#browse[open] ~ #results,
+#browse[open] ~ #load,
+#browse[open] ~ #notes,
+#browse[open] ~ #end {
+  display: none;
+}
+#notes .prodName {
+  overflow-wrap: anywhere;
+}
+#selection span {
+  color: var(--sub);
+  font-size: 15px;
+  align-self: center;
+}
+.storeLinks {
+  padding: 14px;
+  background: var(--leaf);
+  border-radius: 12px;
+  line-height: 1.7;
+}
+.storeLinks p {
+  color: #405248;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.symbols {
+  position: absolute;
+}

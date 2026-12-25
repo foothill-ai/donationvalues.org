@@ -1,0 +1,35 @@
+group_id,department,group,record,inspect
+XAA,auto,Vehicle organizers,Match the vehicle or cargo dimensions and mounting style.,Look for intact fasteners and compare complete sets with the same number of pieces.
+XAB,auto,Car electronics,Match model and vehicle compatibility including the connector.,Check that the unit worked and include only accessories you donated.
+XAC,auto,Garage and car care,Match the tool size and power source.,Compare working units with the same hoses or attachments. Check for leaks and wear.
+XAD,auto,Travel by car,Match vehicle fit and carrying capacity.,Compare the same mounting system and check for missing clamps or keys.
+XPA,pets,Pet carriers and enclosures,Match dimensions and the size of pet it fits.,Check doors and latches. Look for rust or chew marks and compare sets with similar trays and dividers.
+XPB,pets,Pet furniture,Compare size and materials with similar washable or fixed covers.,Check the frame and padding for wear. Odors or deep scratches can matter more than age.
+XPC,pets,Pet feeding and grooming,Compare capacity and whether the item needs power.,Check for cracks or corrosion and note which bowls or attachments came with it.
+XPD,pets,Pet outings,Compare the fit and size range.,Check the seams and clasps for damage and compare similar materials.
+XPE,pets,Aquarium supplies,Match tank capacity and dimensions.,Check seals or connections and distinguish a single part from a complete setup.
+XBA,care,Hair and grooming tools,Match model and power source.,Check for working controls and note any missing guards or attachments.
+XBB,care,Personal care,Compare the same size and features.,Check surfaces and moving parts. For powered items check the battery and controls.
+XBC,care,Mobility aids,Match dimensions and weight rating where shown.,Look for worn grips or feet and check the adjustment hardware. Compare similar accessories.
+XCA,phones,Telephone equipment,Match the model and number of handsets.,Compare working units with the same base or charger. For mobile phones match storage and carrier status.
+XCB,phones,Communication accessories,Check model compatibility and connector type.,Match included parts and look for cracks or worn cables.
+XCC,phones,Two-way communication,Match the model and number of units.,Compare sets with the same battery packs and chargers. Check the antenna and controls.
+XDA,portable,Personal audio and video,Match the model and media format.,Check playback and battery life. Look for a charger and distinguish working units from parts.
+XEA,home-av,Home entertainment,Match the model and inputs to the same generation of equipment.,Compare working units and check that you included the remote and power supply.
+XEB,home-av,Home speakers,Compare the model and cabinet size.,Check for torn cones and rattles. Compare one speaker with one or a pair with a pair.
+XEC,home-av,Home theater accessories,Match dimensions and compatible equipment.,Check hardware and cables. Compare like quantities and lengths.
+XFA,baby,Nursery and travel,Compare the same model and size with all needed parts.,Note fabric wear and missing hardware. Check the charity’s acceptance rules and any recalls first.
+XGA,sports,Cycling,Match frame size and type of riding.,Check tires and moving parts. Separate working bikes from repair projects.
+XGB,sports,Recreation equipment,Match size and playing surface.,Check handles or fasteners and compare sets with the same pieces.
+XHA,tools,Hardware,Match size and material.,Check finish and fasteners. Compare the same number of pieces.
+XIA,appliances,Laundry and kitchen appliances,Compare model year and capacity with nearby used units.,Check working controls and seals. Compare pickup prices separately from installed or delivered prices.
+XJA,instruments,Music accessories,Match the instrument and size the accessory fits.,Check hinges or hardware and note any missing parts.
+XKA,media,Book formats,Match format and edition with ordinary used copies.,Check the cover and pages for stains or markings. Set signed and collectible copies aside.
+XLA,garden,Patio furniture,Compare dimensions and frame material with local pickup listings.,Check for rust or loose joints. Include the cushions only if they went with the item.
+XLB,garden,Garden supplies,Match capacity and material.,Check for weather damage and verify that handles and moving parts work.
+XLC,garden,Outdoor cooking,Compare fuel type and cooking area.,Check the grates and lid for corrosion and match accessories.
+XMA,toys,Play sets,Compare the same scale and number of pieces.,Check for missing parts and worn battery contacts. Set collectible editions aside.
+XMB,toys,Hobby equipment,Match the brand and scale.,Note missing controls or parts and compare working sets separately from projects.
+XNA,home-av,Televisions,Match screen size and model year with nearby working sets.,Check for display defects and missing stands or remotes. Compare local pickup with local pickup.
+XNB,home-av,Audio components,Compare model number and compatible connections.,Check the controls and both channels and distinguish tested equipment from parts.
+XNC,home-av,Video accessories,Match signal format and model compatibility.,Check that the cables and adapters needed for use were included.

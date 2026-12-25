@@ -9,6 +9,9 @@ const { chromium, webkit } = require('playwright'),
         errors = [],
         out = [];
       p.setDefaultTimeout(4500);
+      p.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text());
+      });
       p.on('pageerror', (e) => errors.push(e.message));
       p.on('request', (r) => {
         if (!r.url().startsWith('file:')) out.push(r.url());
@@ -30,6 +33,54 @@ const { chromium, webkit } = require('playwright'),
       out.length = 0;
       await wide();
       assert.match(await txt('resultCount'), /286/);
+      await p.click('#browse summary');
+      await wide();
+      assert.equal(await p.locator('#departments button').count(), 22);
+      await p.click('[data-section="pets"]');
+      await wide();
+      assert.match(await txt('resultTitle'), /Pet supplies/);
+      await click('moreNotes');
+      await p.click('#notes .openItem');
+      assert.match(await txt('detailContent'), /No resale prices/);
+      await click('dismiss');
+      await click('allPrices');
+      await set('q', 'dog crate');
+      assert.match(await txt('notes'), /Wire dog crate/);
+      await click('clearQuery');
+      const indexCheck = await p.evaluate(() => {
+        const seen = new Set(),
+          priced = new Set(),
+          stores = new Set();
+        for (const button of document.querySelectorAll('#departments button')) {
+          button.click();
+          noteLimit = priceLimit = 3000;
+          render();
+          const cards = document.querySelectorAll('#notes .openItem');
+          if (cards.length !== browseData.counts[button.dataset.section]) throw Error(button.dataset.section);
+          for (const el of cards) {
+            const i = byId.get(el.dataset.open);
+            if (i.section !== button.dataset.section || seen.has(i.id) || !tip(i)) throw Error(i.id);
+            const link = new URL(soldSearch(i).replaceAll('&amp;', '&'));
+            if (
+              link.hostname !== 'www.ebay.com' ||
+              link.searchParams.get('_nkw') !== i.name ||
+              link.searchParams.get('LH_Sold') !== '1' ||
+              link.searchParams.get('LH_Complete') !== '1'
+            )
+              throw Error(i.name);
+            if (storeLinks(i)) stores.add(i.id);
+            seen.add(i.id);
+          }
+          for (const el of document.querySelectorAll('#results .openItem')) {
+            if (priced.has(el.dataset.open)) throw Error(el.dataset.open);
+            priced.add(el.dataset.open);
+          }
+        }
+        selectCategory('');
+        return [seen.size, priced.size, stores.size];
+      });
+      console.log('Category audit [items, comparisons, store links on items]', indexCheck);
+      assert.deepEqual(indexCheck, [2404, 286, 86]);
       await click('how');
       assert.match(await txt('info'), /fair market value/);
       await click('close');
@@ -133,7 +184,12 @@ const { chromium, webkit } = require('playwright'),
       assert.equal(await p.locator('#results .product').count(), 0);
       assert.match(await txt('notes'), /Toaster/);
       await p.click('[data-open="DV-00901"]');
-      assert.match(await txt('detailContent'), /No resale price/);
+      assert.match(await txt('detailContent'), /regional asking prices/);
+      assert.equal(
+        await p.locator('#detail .storeLinks a').getAttribute('href'),
+        'https://www.staugustineskohala.com/household-items.html',
+      );
+      assert.doesNotMatch(await txt('detailContent'), /\$[0-9]/);
       assert.equal(await p.locator('#studyLink').count(), 0);
       await click('estimate');
       await p.click('#optional summary');
