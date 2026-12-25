@@ -1,6 +1,10 @@
 'use strict';
 const $ = (id) => document.getElementById(id),
-  [items, groups, brands, hints] = guideData;
+  [baseItems, baseGroups, brands, hints] = guideData;
+const items = [...baseItems, ...browseData.extraItems],
+  groups = { ...baseGroups, ...browseData.extraGroups };
+const sectionFor = (x) => browseData.exceptions[x.id] || browseData.groupSections[x.group_id || x.group];
+let section = '';
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -47,11 +51,26 @@ for (const i of items) {
       ...hints.filter((x) => x.item_id === i.id).map((x) => x.description),
     ].join(' '),
   );
-  byId.set(i.id, { id: i.id, name: i.name, group: groups[i.group_id], words, brands: [] });
+  byId.set(i.id, {
+    id: i.id,
+    name: i.name,
+    group: groups[i.group_id],
+    section: sectionFor(i),
+    words,
+    brands: [],
+  });
 }
 for (const b of brands) {
   b.name = cleanLabel(b);
-  const i = { id: b.item_id, name: b.name, words: norm(b.name), group: groups[b.group], b, brands: [] };
+  const i = {
+    id: b.item_id,
+    name: b.name,
+    words: norm(b.name),
+    group: groups[b.group],
+    section: sectionFor(b),
+    b,
+    brands: [],
+  };
   byId.set(i.id, i);
   if (b.related) byId.get(b.related).brands.push(b);
   else standalone.push(i);
@@ -156,6 +175,7 @@ function icon(i) {
 }
 function card(i) {
   const b = i.b;
+  const store = !b && storesById.has(i.id);
   return (
     '<div class="product"><button class="openItem" data-open="' +
     esc(i.id) +
@@ -164,9 +184,9 @@ function card(i) {
     '<span class="prodName">' +
     esc(i.name) +
     '<small>' +
-    (b ? b.sales_count + ' eBay sales' : esc(i.group.category || 'Your description')) +
+    (b ? b.sales_count + ' eBay sales' : esc(i.group.group || i.group.category || 'Your description')) +
     '</small></span><span class="priceText">' +
-    (b ? priceRange(b) : 'No price') +
+    (b ? priceRange(b) : store ? 'Price list ↗' : 'View →') +
     '</span></button><button class="mark" data-mark="' +
     esc(i.id) +
     '" aria-pressed="' +
@@ -178,7 +198,27 @@ function card(i) {
     '</button></div>'
   );
 }
+for (const [key, label] of Object.entries(browseData.sections)) {
+  const button = document.createElement('button');
+  button.dataset.section = key;
+  button.innerHTML = esc(label) + '<span>' + browseData.counts[key] + '</span>';
+  button.onclick = () => {
+    section = key;
+    filter = '';
+    $('q').value = '';
+    $('browse').open = false;
+    search();
+    $('resultTitle').focus({ preventScroll: true });
+    $('browse').scrollIntoView();
+  };
+  $('departments').append(button);
+}
+$('allPrices').onclick = () => selectCategory('');
 function render() {
+  $('selection').hidden = !section;
+  $('priceFilters').hidden = !!section;
+  $('browse').querySelector('summary').textContent = section ? 'Change category' : 'Browse 22 categories';
+
   const q = norm($('q').value),
     buttons = [...document.querySelectorAll('[data-filter]')];
   $('clearQuery').hidden = !$('q').value;
@@ -187,7 +227,7 @@ function render() {
   $('category').value = picked ? '' : filter;
   $('category').classList.toggle('selected', !picked);
   const scores = sorted
-    .filter((b) => !filter || b.type === filter)
+    .filter((b) => (!section || sectionFor(b) === section) && (!filter || b.type === filter))
     .map((b) => {
       const exact = matchScore(b.name, q);
       const general = matchScore(
@@ -205,37 +245,50 @@ function render() {
     .sort((a, b) => a[1] - b[1]);
   const prices = scores.map(([b]) => byId.get(b.item_id));
   const notes =
-    q && !filter
+    (q || section) && !filter
       ? items
+          .filter((x) => !section || sectionFor(x) === section)
           .map((x) => byId.get(x.id))
           .map((x) => [x, matchScore(x.name, q), matchScore(x.words, q)])
           .filter((x) => x[1] < 99 || x[2] < 99)
-          .sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[0].name.length - b[0].name.length)
+          .sort(
+            (a, b) =>
+              a[1] - b[1] ||
+              a[2] - b[2] ||
+              (section && Number(storesById.has(b[0].id)) - Number(storesById.has(a[0].id))) ||
+              (section ? a[0].name.localeCompare(b[0].name) : a[0].name.length - b[0].name.length),
+          )
           .map((x) => x[0])
       : [];
   const n = prices.length;
-  $('resultTitle').textContent = n
-    ? filter
-      ? tags[filter][0]
-      : 'Used eBay prices'
-    : filter
-      ? 'No matches here'
-      : 'No resale prices found';
-  $('resultCount').textContent = n ? n + ' ' + (n === 1 ? 'item' : 'items') : '';
+  $('resultTitle').textContent = section
+    ? browseData.sections[section]
+    : n
+      ? filter
+        ? tags[filter][0]
+        : 'Used eBay prices'
+      : notes.length
+        ? 'Item guide'
+        : filter
+          ? 'No matches here'
+          : 'No resale prices found';
+  $('resultCount').textContent = section
+    ? notes.length + ' item types' + (n ? ' · ' + n + ' eBay comparisons' : '')
+    : n
+      ? n + ' ' + (n === 1 ? 'item' : 'items')
+      : '';
   $('introNote').hidden = !n;
   $('results').innerHTML = prices.slice(0, priceLimit).map(card).join('');
   $('load').hidden = n <= priceLimit;
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
-  $('resetBrowse').hidden = !filter && !q;
+  $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
   $('notes').innerHTML =
     filter && !n
       ? '<p>Try searching across all categories.</p>'
       : notes.length
-        ? '<h3>' +
-          (n ? 'More items without prices' : 'Item guide') +
-          '</h3>' +
-          (n ? '' : '<p>We have no close price here. Save the item or enter your own estimate.</p>') +
+        ? (n ? '<h3>Item guide</h3>' : '') +
+          '<p class="context">Choose an item for tips and sold listings. We don’t have verified sale prices for these items.</p>' +
           '<div class="unpriced">' +
           notes.slice(0, noteLimit).map(card).join('') +
           '</div>' +
@@ -253,10 +306,12 @@ function render() {
 }
 function search() {
   priceLimit = perPage;
-  noteLimit = 5;
+  noteLimit = section ? 18 : 5;
   render();
 }
 function selectCategory(key) {
+  section = '';
+  $('browse').open = false;
   filter = key;
   $('q').value = '';
   search();
@@ -266,6 +321,8 @@ document
   .forEach((btn) => (btn.onclick = () => selectCategory(btn.dataset.filter)));
 $('category').onchange = (e) => selectCategory(e.target.value);
 $('q').oninput = () => {
+  section = '';
+  $('browse').open = false;
   filter = '';
   search();
 };
@@ -319,6 +376,94 @@ function tip(i) {
     }[id] || i.group.record + ' ' + i.group.inspect
   );
 }
+// Public links only. These regional schedules contain asking prices and may change.
+const priceLists = [
+  [
+    'St. Augustine’s, Hawaiʻi',
+    'https://www.staugustineskohala.com/household-items.html',
+    [
+      701, 706, 707, 752, 801, 802, 806, 821, 822, 823, 825, 841, 848, 849, 850, 857, 859, 860, 901, 902, 903,
+      906, 907, 913, 914, 915, 916, 926, 929, 933, 956, 1161, 1201, 1202, 1203, 1212, 1221, 1222, 1223, 1225,
+      1261, 2005,
+    ],
+  ],
+  [
+    'Goodwill, Eastern North Carolina',
+    'https://www.gienc.org/price-list',
+    [
+      'DVX-00286',
+      'DVX-00287',
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      164,
+      165,
+      181,
+      188,
+      1201,
+      1202,
+      1203,
+      1405,
+      1421,
+      1441,
+      1442,
+      1443,
+      1444,
+      1445,
+      1446,
+      1447,
+      1448,
+      1449,
+      1450,
+      1481,
+      1482,
+      1483,
+      1484,
+      1485,
+      1486,
+    ],
+  ],
+  [
+    'Goodwill, Southern Piedmont',
+    'https://goodwillsp.org/shop/price-list/',
+    [
+      1401, 1402, 1405, 1409, 1421, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1481, 1482,
+      1483, 1484, 1485, 1486, 1490, 1491, 1492,
+    ],
+  ],
+];
+const storesById = new Map();
+for (const [name, url, ids] of priceLists) {
+  for (const key of ids) {
+    const id = typeof key === 'number' ? 'DV-' + String(key).padStart(5, '0') : key;
+    if (!storesById.has(id)) storesById.set(id, []);
+    storesById.get(id).push({ name, url });
+  }
+}
+function storeLinks(i) {
+  const links = (storesById.get(i.id) || []).map(
+    ({ name, url }) => '<a href="' + url + '" target="_blank" rel="noreferrer">' + name + ' ↗</a>',
+  );
+  if (!links.length) return '';
+  return (
+    '<div class="storeLinks"><strong>Thrift store price ' +
+    (links.length === 1 ? 'list' : 'lists') +
+    '</strong><br>' +
+    links.join('<br>') +
+    '<p>Look for the same type and size. These are regional asking prices. Actual sales may differ.</p></div>'
+  );
+}
 function openDetail(i) {
   shown = i;
   const b = i.b;
@@ -326,14 +471,18 @@ function openDetail(i) {
   const pair = b?.type === 'Jeans' || i.id === 'DV-01421';
   $('keep').textContent = booked.has(i.id) ? 'Remove bookmark' : 'Save for later';
   $('estimate').textContent = drafts.has(i.id) ? 'Continue estimate →' : 'Set my estimate →';
+  const stores = storeLinks(i);
   $('detailContent').innerHTML = `
     <div class="detailTitle">${icon(i)}<h2 id="detailName">${esc(i.name)}</h2></div>
     ${
       b
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
     <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>`
-        : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
+        : stores
+          ? ''
+          : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
+    ${stores}
     <p><a href="${soldSearch(i)}" rel="noopener noreferrer" target="_blank">Check sold listings for ${esc(i.name)} ↗</a></p>
     <h3>How to value ${pair ? 'your pair' : 'yours'}</h3>
     <p>${esc(tip(i))}</p>
@@ -976,4 +1125,8 @@ window.addEventListener('beforeunload', (e) => {
 });
 
 render();
+if (location.hash === '#browse') {
+  $('browse').open = true;
+  $('browse').scrollIntoView();
+}
 if (location.hash === '#practice') start(byId.get('DV-00901'), true);
