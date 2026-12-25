@@ -26,7 +26,7 @@ const base = process.argv.includes('--live') ? 'https://donationvalues.org/' : '
       };
       const checkWidth = async () =>
         assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      await p.goto(base + 'guide.html');
+      await p.goto(base + 'comparison.html');
       assert.match(await txt('coverage'), /November 27/);
       const connections = [];
       p.on('request', (r) => connections.push(r.url()));

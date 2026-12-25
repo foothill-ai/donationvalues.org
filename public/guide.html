@@ -3,287 +3,457 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
-    <meta name="referrer" content="no-referrer" />
-    <title>DonationValues.org · 2026 comparison guide</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="guide.css" />
-    <link rel="stylesheet" href="release.css" />
+    <link rel="stylesheet" href="donor.css" />
     <script defer src="data/guide-2026-p03.js"></script>
-    <script defer src="guide.js"></script>
+    <script defer src="donor.js"></script>
+    <title>DonationValues.org · Estimate the value of donated items</title>
   </head>
   <body>
-    <div class="release" role="note">
-      <strong>Pre-release</strong
-      ><span>You choose and must justify your estimate. No recommended values yet.</span
-      ><a href="methodology.html" target="_blank" rel="noopener noreferrer">How it works ↗</a>
-    </div>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="art-book" viewBox="0 0 56 56">
+          <path fill="#fff3da" d="M9 12 37 6l10 37-29 7-7-3z" />
+          <path fill="#719b87" d="M5 8 36 4l9 35-32 6z" />
+          <path d="m11 8 8 35M18 17l14-2m-13 7 11-2" fill="none" stroke-width="2" stroke="#fff7d9" />
+        </symbol>
+        <symbol id="art-toast" viewBox="0 0 56 56">
+          <path fill="#d99c53" d="M12 24V13Q6 3 21 4Q36 4 30 13V24" />
+          <rect x="6" y="19" width="40" height="29" rx="9" fill="#dc8866" />
+          <path stroke-width="3" d="M38 25v13m0-9h13M12 49v3m27-3v3" />
+          <circle cx="17" cy="35" r="5" fill="#fff9db" />
+        </symbol>
+        <symbol id="art-linen" viewBox="0 0 56 56">
+          <path fill="#d6a986" d="M6 29h40q8 8 0 16H7Q1 36 6 29Z" />
+          <rect x="8" y="13" width="40" height="16" rx="5" fill="#92b6ae" />
+          <path d="M16 13v16m5-16v16m12 0v16m5-16v16" fill="none" stroke="white" stroke-width="2" />
+        </symbol>
+        <symbol id="art-cup" viewBox="0 0 56 56">
+          <path d="M32 14q29-5 14 16l-12 6" stroke-width="4" fill="none" />
+          <path d="M5 12h32l-3 30q-13 9-25 0Z" fill="#ecbd68" />
+          <ellipse cx="21" cy="12" rx="16" ry="5" fill="#fff8e6" />
+          <path d="M12 20l2 15" stroke="white" stroke-width="3" />
+        </symbol>
+        <symbol id="art-lamp" viewBox="0 0 56 56">
+          <path d="M28 15v32M13 48h30" stroke-width="4" />
+          <path d="M16 6h24l8 22H8Z" fill="#e4b166" />
+          <path d="M40 28v9" />
+          <circle cx="40" cy="39" r="2" fill="#f2a247" />
+        </symbol>
+
+        <symbol id="art-denim" viewBox="0 0 56 56">
+          <path d="M16 6h24l1 12 6 31-13 2-6-26-6 26-13-2 6-31Z" fill="#7399b6" />
+          <path d="M16 11h24M15 20q8-2 8-9m18 9q-8-2-8-9M27 11v11l4-3v-8M10 45l12 2m12 0 12-2" fill="none" />
+          <path d="M20 7v3m15-3v3m-7-2h1" stroke="#ffe4a0" />
+        </symbol>
+        <symbol id="art-coat" viewBox="0 0 56 56">
+          <path d="M19 11V5h18v6l9 5 6 25-8 3-5-17 2 23H15l2-23-5 17-8-3 6-25Z" fill="#8cae94" />
+          <path
+            d="M19 11l9 4 9-4M28 15v35M17 26l-4-11m26 11 4-11M19 35l-2 6m20-6 2 6M17 29h22M16 44h24M16 21h25M7 34l7 2m28 0 7-2"
+            fill="none"
+          />
+          <path d="M32 23h4" stroke="#f9eed5" />
+        </symbol>
+        <symbol id="art-bag" viewBox="0 0 56 56">
+          <path d="M23 10q0-12 10 0" fill="none" stroke-width="3.8" />
+          <path d="M12 25Q12 9 28 9q16 0 16 16l2 19q0 6-6 6H16q-6 0-6-6Z" fill="#d59b4e" />
+          <path d="M15 25q1-13 13-13t13 13M17 36h22" fill="none" />
+          <rect x="16" y="29" width="24" height="16" rx="4" fill="#edbf7e" />
+          <path d="M16 34h23m-4 0v4" />
+          <path d="M28 16l5 5-5 5-5-5Z" fill="#fdf4d9" />
+        </symbol>
+        <symbol id="art-shoe" viewBox="0 0 56 56">
+          <path d="M4 37l2-17q1-4 5 0l6 3 9-9 9 11 13 5q5 2 4 9l-18 4H7q-4 0-3-6Z" fill="#fcf7eb" />
+          <path d="M4 37h32l16-3v5q-1 4-16 5H7q-4 0-3-7Z" fill="#dfb397" />
+          <path d="M5 28l10 3 4 6H4Z" fill="#bf674a" />
+          <path d="m20 26 7-6m-3 9 7-6m-2 9 6-6m-2 6 11-3" fill="none" />
+        </symbol>
+        <symbol id="art-knit" viewBox="0 0 56 56">
+          <path d="M20 8q8 5 16 0l9 5 8 27-8 3-6-19 2 24H15l2-24-6 19-8-3 8-27Z" fill="#cb8c81" />
+          <path d="M20 9q8 14 16 0M15 42h26M5 36l7 3m32 0 7-3M19 18l-3 9m21-9 3 9" fill="none" />
+          <path d="m20 23 4 4 4-4 4 4 4-4m-16 8 4 4 4-4 4 4 4-4" stroke="#ffe8ca" fill="none" />
+        </symbol>
+        <symbol id="art-shirt" viewBox="0 0 56 56">
+          <path d="M21 8q7 5 14 0l15 8-6 12-5-3 1 24H16l1-24-5 3-6-12Z" fill="#b3bece" />
+          <path d="M21 9q7 17 14 0m-4 13h6v7l-3 2-3-2ZM16 45h24" fill="none" />
+        </symbol>
+        <symbol id="art-boot" viewBox="0 0 56 56">
+          <path d="M11 9h20l-1 15q0 5 14 8 7 1 6 11l-39 2-2-7Z" fill="#b78363" />
+          <path d="M10 39h40l-1 7H25l-3-2v2H10Z" fill="#675342" />
+          <path d="M11 14h20m-8 6h7m-7 5h7m-4 6 6-3" fill="none" />
+        </symbol>
+        <symbol id="art-dress" viewBox="0 0 56 56">
+          <path d="m16 7 7-2q5 14 10 0l7 2-5 16 12 24q-19 7-38 0l12-24Z" fill="#d7a2af" />
+          <path d="M21 22h14m-15 4h16m-10 4-3 14m8-14 3 14" fill="none" />
+        </symbol>
+        <symbol id="art-tote" viewBox="0 0 56 56">
+          <path d="M9 20h38l-3 29H12Z" fill="#ba7a54" />
+          <path d="M19 24V15q0-17 18 0v9" fill="none" stroke-width="3" />
+          <path d="M24 29h8" stroke="#ffe6ae" />
+        </symbol>
+        <symbol id="art-tag" viewBox="0 0 56 56">
+          <path d="M8 8h21l21 21-21 21L8 29Z" fill="#eed3b2" />
+          <circle cx="18" cy="18" r="4" fill="#fff6e7" />
+          <path d="m22 32 10-10m-5 15 10-10" />
+        </symbol>
+        <symbol id="art-pants" viewBox="0 0 56 56"><use href="#art-denim" /></symbol>
+        <symbol id="art-active" viewBox="0 0 56 56"><use href="#art-shirt" /></symbol>
+        <symbol id="art-kids" viewBox="0 0 56 56"><use href="#art-shirt" /></symbol>
+      </defs>
+    </svg>
+
     <header>
-      <div class="wrap bar">
-        <a href="index.html" target="_blank" rel="noopener" class="brand"
-          ><img src="assets/mark.svg" alt="" width="30" height="30" />DonationValues<span>.org</span></a
-        >
+      <div class="wrap top">
+        <button class="home" id="home" aria-label="Browse resale prices">
+          <span class="wordmark"
+            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+              <path
+                fill="#933728"
+                d="M4 7a3 3 0 0 1 3-3h15a5 5 0 0 1 3.54 1.46L38 17.92a3.5 3.5 0 0 1 0 4.95L22.87 38a3.5 3.5 0 0 1-4.95 0L5.46 25.54A5 5 0 0 1 4 22Z"
+              />
+              <g fill="#fffaf3">
+                <circle cx="10.2" cy="10.2" r="2.35" />
+                <path
+                  d="M21 28.5c-1.3-1.2-7.6-5.3-7.6-9.1a4.1 4.1 0 0 1 7.6-2.2 4.1 4.1 0 0 1 7.6 2.2c0 3.8-6.3 7.9-7.6 9.1Z"
+                />
+              </g>
+            </svg>
+            DonationValues<span>.org</span></span
+          >
+        </button>
         <nav>
-          <button class="plain" id="about">Method &amp; sources</button
-          ><button class="primary" id="list">My record <b id="size">0</b></button>
+          <button class="quiet" id="about">How it works</button
+          ><button id="list" class="bag">My list <span id="count">0</span></button>
         </nav>
       </div>
     </header>
-    <main class="wrap">
-      <div class="hero">
-        <div>
-          <div class="eyebrow">2026 guide &nbsp; / &nbsp; Pre-release 03</div>
-          <h1>What would a buyer pay?</h1>
-          <p>Compare similar goods and explain your estimate. Print before closing or reloading this tab.</p>
-        </div>
-        <button class="example" id="demo">Try a Levi’s jeans example <span>↗</span></button>
-      </div>
-      <noscript
-        >Enable JavaScript for the guide, or
-        <a href="methodology.html">read the steps and example</a>.</noscript
-      >
-      <div class="layout">
-        <aside id="finder">
-          <label class="big" for="search">Find an item</label>
-          <div class="search">
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <circle cx="10" cy="10" r="7" />
-              <path d="M15 15L22 22" /></svg
-            ><input type="search" id="search" placeholder="Jeans, Nike, stand mixer…" autocomplete="off" />
-          </div>
-          <label class="sr" for="filter">Browse collection</label
-          ><select id="filter">
-            <option value="">All items and brands</option>
-            <option value="brand">Online brand summaries · 286</option>
-          </select>
-          <div class="between">
-            <small id="found" aria-live="polite"></small><button class="text" id="reset">Reset</button>
-          </div>
-          <div id="matches"></div>
-          <div class="between">
-            <button class="text" id="prev">‹ Previous</button><small id="pages"></small
-            ><button class="text" id="next">Next ›</button>
-          </div>
-        </aside>
-        <article id="choose" hidden>
-          <div class="eyebrow">Search the guide</div>
-          <h2>Which item fits?</h2>
-          <p id="choice"></p>
-          <p class="small">
-            2,011 catalog entries · 286 online brand summaries. Product names can appear in both collections.
-          </p>
-        </article>
-        <article id="detail" tabindex="-1">
-          <div id="exampleNote" class="warn" hidden>
-            Example only · Raleigh, Dec 23. Start your own comparison to make a record.
-            <button id="leaveDemo" class="text">End example</button>
-          </div>
-          <div class="between">
-            <div id="crumb" class="eyebrow"></div>
-            <button id="mobileSearch" class="text">Find another</button>
-          </div>
-          <h2 id="name"></h2>
-          <p id="inspect"></p>
-          <div id="context">
-            <div class="three">
-              <label
-                >Gift date<input id="day" type="date" min="2026-01-01" max="2026-12-31" required
-              /></label>
-              <label
-                >Local market<select id="market">
-                  <option value="">Choose place</option>
-                  <option>Raleigh, NC</option>
-                  <option>Charlotte, NC</option>
-                  <option>Honolulu, HI</option>
-                  <option>Peoria, IL</option>
-                  <option>Anchorage, AK</option>
-                  <option>Phoenix, AZ</option>
-                  <option>Other US location</option>
-                </select></label
-              >
-              <label
-                >Condition<select id="grade">
-                  <option value="">Choose condition</option>
-                  <option>Good used · complete</option>
-                  <option>Very good · minimal wear</option>
-                  <option>Damaged or incomplete</option>
-                  <option>Unknown or untested</option>
-                  <option>New or unused</option>
-                </select></label
-              >
+    <main>
+      <section id="start">
+        <div class="intro">
+          <div class="wrap">
+            <img src="assets/donation-box.webp" alt="" />
+            <div class="introCopy">
+              <div class="eyebrow">U.S. donations · 2026 pre-release 11</div>
+              <h1>What was your<br />donation <em>worth?</em></h1>
+              <p class="purpose">
+                Estimate the value of your donations for your tax return. Compare used prices, choose your own
+                amount and print your list.
+              </p>
+              <div class="finder" role="search">
+                <svg
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6" />
+                </svg>
+                <input
+                  id="q"
+                  type="search"
+                  placeholder="Search by item, brand or model"
+                  aria-label="Search by item, brand or model"
+                  autocomplete="off"
+                  maxlength="120"
+                />
+                <button id="clearQuery" aria-label="Clear search" hidden>×</button>
+              </div>
             </div>
-            <label id="otherLine" hidden
-              >City and state<input id="other" maxlength="80" placeholder="City, ST" autocomplete="off"
-            /></label>
-            <label class="check"
-              ><input type="checkbox" id="special" />Vintage, collectible or specially priced item</label
+          </div>
+        </div>
+        <div class="wrap browse">
+          <noscript
+            >Enable JavaScript to search, or <a href="worksheet.html">open the worksheet</a>.</noscript
+          >
+          <div id="secondary">
+            <div class="filters" role="group" aria-label="Filter resale prices">
+              <button data-filter="">All prices</button>
+              <button data-filter="Jeans">Jeans</button>
+              <button data-filter="Sneakers">Sneakers</button>
+              <button data-filter="Coats, jackets and fleece">Outerwear</button>
+              <button data-filter="Bags and backpacks">Bags</button>
+              <button data-filter="Sweaters">Sweaters</button>
+              <select id="category" aria-label="Browse all categories">
+                <option value="" disabled selected>More</option>
+              </select>
+            </div>
+            <div id="feedHead">
+              <h2 id="resultTitle" tabindex="-1">Resale prices</h2>
+              <span id="resultCount" role="status"></span>
+            </div>
+            <div class="context" id="introNote">
+              Middle half of reported sales · November 2026 checks by
+              <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo</a>.<br /><strong
+                >You choose and support your estimate.</strong
+              >
+              <button class="linkHow" id="how">How do I decide?</button>
+            </div>
+            <div id="results"></div>
+            <button class="outline" id="load">Show more prices</button>
+            <div id="notes"></div>
+            <div id="end">
+              <button class="back" id="resetBrowse">Show all prices</button
+              ><button class="back" id="topLink">Back to top ↑</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <dialog id="detail" aria-labelledby="detailName">
+        <div class="row">
+          <div class="eyebrow" id="kind"></div>
+          <button class="x" id="dismiss" aria-label="Close details">×</button>
+        </div>
+        <div id="detailContent"></div>
+        <div class="row actions">
+          <button class="primary" id="estimate">Set my estimate →</button
+          ><button class="back" id="keep">Save for later</button>
+        </div>
+      </dialog>
+      <section id="item" hidden class="content">
+        <div class="row">
+          <button type="button" class="back" id="back">← Find another item</button
+          ><span id="demoLabel" class="demo" hidden>Practice · Fictional prices</span>
+        </div>
+        <div class="itemHead">
+          <svg id="toast" viewBox="0 0 108 90" aria-hidden="true">
+            <ellipse cx="54" cy="82" rx="48" ry="5" fill="#e4dbc9" />
+            <g stroke="#3d3b2c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M64 42v-25q-3-10 11-10t10 11v24" fill="#d48c4c" transform="rotate(9 73 23)" />
+              <rect x="15" y="72" width="12" height="10" rx="2" fill="#414238" />
+              <rect x="77" y="72" width="12" height="10" rx="2" fill="#414238" />
+              <path d="M9 56Q10 31 30 29l46-1q20 0 20 23v24H9Z" fill="#90b8a0" />
+              <path d="M77 28q-13 4-13 23v24H9V56Q9 30 29 29Z" fill="#c4ded0" />
+              <path d="M22 40H61" fill="none" stroke-width="4" />
+              <path d="m26 39-1-17c-9-6-5-17 7-18 12-3 28 1 29 9q2 6-4 9l-1 17Z" fill="#d58f44" />
+              <path d="M30 36V20q-9-6 1-10t22 1q6 5-1 9l-1 16Z" fill="#ffdfa1" stroke="none" />
+              <path d="M35 18l1 1m9 8h2m-9 3h1" stroke="#ca883d" />
+              <path d="M80 41V57" stroke-width="4" />
+              <rect x="74" y="43" width="17" height="6" rx="3" fill="#af4a32" />
+              <circle cx="79" cy="65" r="5" fill="#fff8e7" />
+              <path d="m79 65 2-3" />
+              <path d="M15 62v-6q0-5 3-8" stroke="#fffdf6" stroke-width="3" fill="none" />
+              <path d="M10 15 5 12m7 13-6 2M90 9l3-5m4 13 6-2" stroke="#ac4829" />
+            </g>
+          </svg>
+          <div>
+            <h2 id="title" tabindex="-1"></h2>
+            <p id="inspect"></p>
+          </div>
+        </div>
+        <form autocomplete="off" id="form">
+          <section id="decision" class="card">
+            <label id="editGrade" hidden
+              >Condition for your records<select id="condition">
+                <option value="Medium">Medium · Normal wear</option>
+                <option value="High">High · Looks nearly new</option>
+                <option value="Other">Other · Check suitability</option>
+              </select></label
             >
-          </div>
-          <div id="tip"></div>
-          <div class="tabs" role="group" aria-label="Market to explore">
-            <button id="local" aria-pressed="true">Local thrift</button
-            ><button id="online" aria-pressed="false">Online resale</button>
-          </div>
-          <p id="coverage" class="small" hidden>
-            Online comparisons cover only November 27 or 29 through December 31, 2026, depending on the
-            product. A median is background information, not a suggested value.
-          </p>
-          <div id="panel" aria-live="polite"></div>
-          <div class="action between">
-            <span id="progress"></span><button class="primary" id="add">Record my estimate</button>
-          </div>
-        </article>
-      </div>
-      <footer>
-        <div>DonationValues.org · Maintained by Foothill AI, maker of DeductIt</div>
-        <div>Entries stay in this tab. Print before closing or reloading.</div>
-      </footer>
-    </main>
-    <dialog id="modal" aria-labelledby="modalTitle">
-      <div class="between">
-        <h2 id="modalTitle"></h2>
-        <button class="plain" id="close" aria-label="Close window">Close ×</button>
-      </div>
-      <div id="info" hidden>
-        <h3>Three questions to ask</h3>
-        <p>
-          What was the item like on the gift date? Where would someone have bought it? Do the examples match
-          its features, wear, completeness and season? A recent purchase of the very same used item may be
-          more useful than a broad comparison.
-        </p>
-        <p>
-          <a href="methodology.html" target="_blank" rel="noopener"
-            >Read the full method and a worked example ↗</a
-          >
-        </p>
-        <h3>Local thrift</h3>
-        <p>
-          Check regular prices in your area and save a dated source. Verify when a price applied. A posted
-          rate doesn’t confirm availability, wear, discounts or what someone paid. We apply no location or
-          season multiplier.
-        </p>
-        <h3>Online resale</h3>
-        <p>
-          <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer"
-            >Mustgo, “Mustgo open data: used resale prices”</a
-          >, checked December 18, 2026. Used eBay sales summarized over the 90 days before each check. We
-          selected 286 final November summaries with at least 15 reported sales across 11 groups. We sorted
-          the data, stored money in cents and added navigation. Figures retain their original meaning. Counts
-          may overlap. Do not add them together.
-        </p>
-        <p>
-          Online comparisons cover only gifts from November 27 or 29 through December 31, 2026. This project
-          rule cannot verify when a summary became available or how comparable individual sales were. No
-          current national or local market adjustment. No summary supplies a donation value.
-        </p>
-        <h3>Scope and credits</h3>
-        <p>
-          DonationValues.org U.S. catalog 2026.2, 2,011 item types. Label aliases and matching tips support
-          search. The 30 search examples describe possible matches only. The catalog and Mustgo summaries are
-          credited under
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a
-          >. Source lists have separate terms.
-        </p>
-        <p>
-          You select and support your own value. This guide does not calculate a deduction or replace a
-          required appraisal. See
-          <a href="https://www.irs.gov/publications/p561" rel="noreferrer" target="_blank"
-            >IRS Publication 561</a
-          >
-          and
-          <a href="https://www.irs.gov/instructions/i8283" target="_blank" rel="noreferrer"
-            >Form 8283 instructions</a
-          >. No IRS approval or store endorsement is implied.
-        </p>
-        <p>
-          For corrections, note the item ID, source, date and pre-release number for the maintainer. Keep
-          personal details private. Links open external sites only when selected. We collect no form entries.
-          No account is required.
-          <a
-            href="https://github.com/foothill-ai/donationvalues.org/issues/new"
-            target="_blank"
-            rel="noreferrer"
-            >Report a problem publicly ↗</a
-          >
-        </p>
-        <p>
-          <a
-            href="https://github.com/foothill-ai/donationvalues.org/tree/release/2026-prerelease-03"
-            target="_blank"
-            rel="noreferrer"
-            >Source code and licenses ↗</a
-          >
-        </p>
-      </div>
-      <form id="edit" hidden autocomplete="off">
-        <p id="identity"></p>
-        <label
-          >Describe the item and its condition<textarea
-            required
-            maxlength="450"
-            rows="2"
-            id="wear"
-            placeholder="Brand, size or model, working parts, wear…"
-          ></textarea>
-        </label>
-        <label
-          >Source and observed price<input
-            id="source"
-            maxlength="300"
-            required
-            placeholder="Shop or receipt, reference and amount paid or asked"
-        /></label>
-        <div class="three">
-          <label>Evidence date<input type="date" id="when" required /></label>
-          <label>Like units<input id="qty" type="number" min="1" max="999" value="1" required /></label>
-          <label
-            >My USD per unit<input
-              id="price"
-              type="text"
-              inputmode="decimal"
-              maxlength="11"
-              placeholder="Enter amount"
-              required
-          /></label>
+            <div class="valueBlock">
+              <label class="eyebrow" for="amount">Your estimate <span id="unit">per item</span></label>
+              <div class="stepper">
+                <button class="step" type="button" id="minus" aria-label="Decrease by one dollar" hidden>
+                  −
+                </button>
+                <div class="figure">
+                  <span aria-hidden="true">$</span
+                  ><span class="number"
+                    ><span id="measure" aria-hidden="true">Enter</span
+                    ><input
+                      inputmode="decimal"
+                      id="amount"
+                      aria-describedby="delta"
+                      maxlength="10"
+                      required
+                      placeholder=" "
+                  /></span>
+                </div>
+                <button class="step" type="button" id="plus" aria-label="Increase by one dollar" hidden>
+                  +
+                </button>
+              </div>
+              <div id="delta" role="status" aria-live="polite"></div>
+            </div>
+            <div id="visual" hidden>
+              <div id="scale">
+                <div class="track" aria-hidden="true"></div>
+                <div id="pins"></div>
+                <input
+                  type="range"
+                  aria-label="Adjust your estimate in dollars"
+                  aria-describedby="delta"
+                  id="slider"
+                  min="0"
+                  max="20"
+                  step="any"
+                />
+              </div>
+            </div>
+            <div class="extras" id="extras">
+              <label
+                >Quantity <input id="qty" type="number" min="1" max="999" step="1" value="1" required
+              /></label>
+              <div>Subtotal <b id="sum">—</b></div>
+            </div>
+            <details id="optional">
+              <summary>Add a note, date or price <small>Optional</small></summary>
+              <div class="dateRow">
+                <label for="day">Donation date</label
+                ><input type="date" id="day" min="2026-01-01" max="2026-12-31" />
+              </div>
+              <label for="why">Your notes</label>
+              <textarea
+                id="why"
+                maxlength="400"
+                rows="2"
+                placeholder="What matched? What was different?"
+              ></textarea>
+              <div id="examples"></div>
+              <button class="back" type="button" id="more">＋ Add a comparison</button>
+              <p id="guidance" role="status" hidden></p>
+            </details>
+            <p class="hint" id="duty">
+              You’re responsible for supporting your estimate. Keep your receipt, photos and price evidence.
+            </p>
+            <div class="row finish">
+              <button class="primary" id="save" type="submit">Add to my list →</button
+              ><button type="button" class="back" id="draft" hidden>Save draft</button
+              ><button class="back" type="button" id="cancel">Cancel</button
+              ><button class="back" type="button" id="again">Reset to $8</button>
+            </div>
+          </section>
+        </form>
+      </section>
+      <section class="content" hidden id="record">
+        <div class="row">
+          <h2 tabindex="-1" id="listTitle">My list</h2>
+          <button class="back" id="resume" hidden>Return to item →</button>
         </div>
-        <label
-          >Why I chose this amount<textarea
-            required
-            id="reason"
-            maxlength="650"
-            rows="2"
-            placeholder="What fits? What is different?"
-          ></textarea>
-        </label>
-        <label class="check"
-          ><input type="checkbox" required id="agree" />I chose this amount and am responsible for supporting
-          it. If I listed several units, they are equivalent.</label
-        >
-        <p class="small">Enter your own facts only. Keep receipts separately. No guide numbers transfer.</p>
-        <button class="primary" type="submit">Save to this tab</button>
-      </form>
-      <div id="record" hidden>
+        <div id="summary" role="status"></div>
+        <div class="row" id="tools">
+          <button class="primary" id="new">Add another item →</button
+          ><button id="print" class="outline">Print / Save PDF</button>
+        </div>
+        <p class="hint" id="forget">This tab holds your list. Save a PDF before closing or refreshing it.</p>
+        <div id="saved"></div>
         <div id="rows"></div>
-        <div class="between" id="actions">
-          <button id="clear" class="plain">Clear all</button
-          ><button class="primary" id="print">Print / Save PDF</button>
-        </div>
-        <p class="small">
-          Print before closing. This page keeps no copy when the page reloads. Check saved PDFs and printer
-          privacy.
-        </p>
+        <button class="back" id="clear">Clear list</button>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>2026 pre-release 11 · No account. Entries stay in this tab.</span>
+      <span
+        ><a target="_blank" rel="noopener" href="index.html">Checklist &amp; home</a> ·
+        <a href="methodology.html" target="_blank" rel="noopener">Our method</a> ·
+        <a href="comparison.html" target="_blank" rel="noopener">Detailed comparison form</a></span
+      >
+    </footer>
+    <dialog id="info" aria-labelledby="helpTitle">
+      <div class="row">
+        <div class="eyebrow">Our approach · 2026 preview</div>
+        <button id="close" class="back">Close ×</button>
       </div>
+      <h2 id="helpTitle">How do I decide?</h2>
+      <p>
+        Most of us never see what our donations sell for. We look up prices so you can start at home. To
+        estimate fair market value for a U.S. tax return, think about what a willing buyer would have paid for
+        yours on donation day.
+      </p>
+      <ol class="method">
+        <li>
+          <strong>Find a close match.</strong> Search by item or brand. The ranges describe online sales for
+          the named products. A different model or a different market can have a different price.
+        </li>
+        <li>
+          <strong>Choose your estimate.</strong> Medium means normal wear. High means nearly new. These labels
+          describe your item. Neither sets a price. Use a closer comparison if you have one, or save the item
+          for later.
+        </li>
+        <li>
+          <strong>Keep your reasoning.</strong> Print your list with its sources. Keep photos and your
+          donation receipt. You’re responsible for supporting your estimate.
+        </li>
+      </ol>
+      <details>
+        <summary>How do I read a range?</summary>
+        <p>
+          Half of the reported sale prices fall between the two numbers shown. The median is the middle price.
+          These statistics describe a group of sales. They cannot tell us the condition of your item or
+          determine your deduction.
+        </p>
+        <p>
+          We have no recommended donation values yet. See
+          <a href="methodology.html" target="_blank" rel="noopener">how we test starting amounts</a>.
+        </p>
+      </details>
+      <button class="back" id="sample">Try a fictional toaster example →</button>
+      <details>
+        <summary>Why don’t you take a percentage off eBay?</summary>
+        <p>
+          We don’t have matching thrift and online sales that show a reliable discount. Shipping, wear, season
+          and local demand can move prices either way. Our ranges show the middle half of reported sales. The
+          low and high ends don’t tell us which items had more wear.
+        </p>
+        <p>
+          We’d test any adjustment against separate, actual purchases in the same category, market and period
+          before recommending it.
+        </p>
+      </details>
+      <details>
+        <summary>What does the IRS say?</summary>
+        <p>
+          For ordinary used clothing and household items, consider what buyers actually pay for comparable
+          goods. These items generally need to be in good used condition or better to qualify. Special rules
+          can apply. This guide doesn’t determine a deduction or replace an appraisal.
+        </p>
+        <p>
+          <a target="_blank" rel="noreferrer" href="https://www.irs.gov/publications/p561"
+            >IRS Publication 561 · Valuation ↗</a
+          ><br /><a target="_blank" rel="noreferrer" href="https://www.irs.gov/publications/p526"
+            >IRS Publication 526 · Charitable contributions ↗</a
+          >
+        </p>
+      </details>
+      <details>
+        <summary>Sources, privacy and limits</summary>
+        <p>
+          Each November check covers the previous 90 days. For an estimate with a donation date, we show a
+          check only if it was on that day or up to 89 days earlier. Earlier gifts may have no applicable
+          check. The public
+          <a target="_blank" rel="noreferrer" href="methodology.html">methodology ↗</a> describes the
+          underlying research.
+        </p>
+        <p>
+          Catalog 2026.2 and illustrative search terms by DonationValues.org. We organized 286 November 2026
+          <a target="_blank" rel="noreferrer" href="https://getmustgo.com/data"
+            >Mustgo used resale summaries</a
+          >, converted dollar amounts to cents and added search. Credits under
+          <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+          >. The summaries cover the preceding 90 days. Sales may overlap. We can’t verify models, condition,
+          shipping, location or returns. These are no substitute for individually verified sales. No regional
+          adjustment is applied.
+        </p>
+        <p>
+          Links open external sites only on request. This tab keeps your entries until you close or reload.
+          Print your finished estimates before leaving. Bookmarks and unfinished notes stay out of the PDF.
+        </p>
+      </details>
     </dialog>
     <div id="paper"></div>
   </body>

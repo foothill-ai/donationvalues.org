@@ -1,8 +1,8 @@
 # DonationValues.org
 
-**2026 pre-release 03 · December 23, 2026** · [Open the comparison guide](https://donationvalues.org/guide.html) · [How we evaluate prices](https://donationvalues.org/methodology.html)
+**2026 pre-release 11 · December 25, 2026** · [Open the comparison guide](https://donationvalues.org/guide.html) · [How we evaluate prices](https://donationvalues.org/methodology.html)
 
-Donors can compare evidence, enter their own estimates for multiple items and print their reasoning. Entries stay in the tab and disappear on reload. Taxpayers are responsible for choosing and supporting their fair market values. We publish no recommended dollar amounts in this edition. The guide shows online summaries only for eligible 2026 gifts from November 27 or 29 onward. Local shopping links help donors find evidence. We do not publish local prices.
+The [searchable guide](https://donationvalues.org/guide.html) shows licensed price ranges first. The [detailed comparison form](https://donationvalues.org/comparison.html) remains available. Donors can record condition, compare evidence, enter their own estimates for multiple items and print their reasoning. Entries stay in the tab and disappear on reload. Taxpayers are responsible for choosing and supporting their fair market values. We publish no recommended dollar amounts in this edition. The guide shows online summaries only for eligible 2026 gifts from November 27 or 29 onward. Local shopping links help donors find evidence. We do not publish local prices.
 
 The [current method](public/methodology.html) separates two experiments. One tests whether independent local asking prices can help donors decide. The other checks evidence of payments. Both need validation. A store schedule and an online median cannot substitute for individual transactions. The sales thresholds below are research choices. Neither experiment sets taxpayer requirements.
 
