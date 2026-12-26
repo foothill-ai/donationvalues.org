@@ -52,11 +52,12 @@
       </div>
     </header>
     <main class="method-page" id="main">
-      <p class="kicker">2026 pre-release 12 · December 25, 2026</p>
+      <p class="kicker">2026 pre-release 23 · December 25, 2026</p>
       <h1>How to put a value on a <em>used item</em></h1>
       <p>
-        A charity’s receipt might say “one bag of clothes.” If you had to explain what the coat inside was
-        worth, what would you show someone?
+        Start with what a similar item would have cost secondhand near you when you donated it.
+        For the coat in a bag of clothes, compare the material, warmth and wear. Note what would
+        make a buyer pay more or less for yours.
       </p>
       <p>
         We looked for a free, open-source guide that would let an ordinary donor trace a price back to similar
@@ -105,7 +106,9 @@
           <strong>Keep your reasoning.</strong> Save a dated copy of the evidence, your chosen amount and a
           short explanation with your photos and charity acknowledgment. Print or save your
           <a href="guide.html">item record</a> before closing or refreshing the page. Entries stay in this
-          browser tab only. For several individual sales of one item, use the
+          browser tab only. If you choose a store list as your source, the record includes the link
+          and the day you added it. Enter the date the price applied separately. If you don’t know
+          when it applied, keep the link in your notes instead. For several individual sales of one item, use the
           <a href="worksheet.html">evidence worksheet</a>.
         </li>
       </ol>
@@ -131,11 +134,24 @@
         <a href="guide.html#browse">Browse 22 categories</a> to find 2,404 kinds of donations. We grouped
         the 2,011 items in our <a href="catalog.html">original catalog</a> with
         <a href="data/browse-2026-p12.json">393 additional entries</a> by how people look for them.
-        The categories help you find a match. Each entry describes what to check and gives you a search
+        The categories help you find a match. For 311 item types we added more specific checks.
+        For example, compare a cordless drill sold on its own with another bare drill. Batteries
+        and a charger can change what the buyer pays for a kit. Each entry gives you a search
         for used sales on eBay. The search uses the item name alone, with no details from your list.
         Results change over time and may include bundles or different models. Check dates and shipping.
-        Where we link to a store’s price list, it shows asking prices. We don’t treat those as sales
-        or use them to fill in your estimate. Every catalog entry is unpriced. You can look up separate online
+      </p>
+      <p>
+        For 484 item types, we link to regional thrift shops and used book sales. These lists show
+        asking prices. Buyers may have paid less. Compare the date, location and number of pieces
+        with your donation. Look for special tags or exceptions, especially when a whole category
+        shares one price. For a paperback, choose the listing for its size. For a boxed set,
+        look for the whole set in similar condition. A shop may charge by the disc.
+      </p>
+      <p>
+        For 54 items, our only link is to a Hawaiʻi shop whose
+        <a href="https://www.staugustineskohala.com/complete-price-list.html" rel="noreferrer">full schedule</a>
+        is dated January 2025. Those links are marked for background only.
+        Every catalog entry is unpriced. You can look up separate online
         comparisons for selected brands. An unavailable comparison never means the item is worth zero.
       </p>
       <p>
@@ -184,13 +200,23 @@
         arithmetic. AI never invents a price, and your entries don’t go to these models.
       </p>
       <h3>How we test thrift prices</h3>
-      <p>We compare regular posted prices for the same unit. A flat clothing price can apply to jeans.
-      An appliance department’s whole range cannot tell us the price of a toaster. We use specific fixed
-      rates first. When there is only an item-specific range, its midpoint is an assumption.</p>
-      <p>We combine related stores before taking the median across organizations. A single shop
-      gets its own label. We flag a wide spread if the top fixed price is more than double the lowest
-      and over $2 higher. We round to the nearest 50¢, or 5¢ below a dollar, keeping the result inside the
-      observed prices. We check how much it moves when we leave out one organization at a time.</p>
+      <p>
+        We start with regular prices for the same item and quantity. A store that prices every pair
+        of adult jeans alike gives us one comparison. A general housewares range tells us little about
+        a particular toaster. We set aside older lists, special offers and unclear units.
+      </p>
+      <p>
+        A single organization gives us a reference. With two, we show the posted prices in our test.
+        We only test a starting amount when at least three groups have comparable fixed prices.
+        We take the median within each group of related stores, then the median across groups. For an
+        even count we average the two middle prices. We withhold a starting amount if the highest price
+        is more than double the lowest and over $2 higher.
+      </p>
+      <p>
+        We round to the nearest 50¢, or 5¢ below a dollar, keeping the result within the observed prices.
+        We remove each group in turn to see how much the estimate changes and whether the remaining
+        stores’ range includes the price we left out.
+      </p>
       <p>That exercise tests consistency between stores. A buyer may pay less after discounts. We
       withhold suggested amounts until we can confirm reuse rights, dates, scope, condition and
       accuracy against separate payments.</p>

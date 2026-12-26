@@ -175,7 +175,8 @@ function icon(i) {
 }
 function card(i) {
   const b = i.b;
-  const store = !b && storesById.has(i.id);
+  const sources = !b && storesById.get(i.id);
+  const action = !sources ? 'View →' : listPriority(i.id) === 1 ? '2025 list →' : 'Price list →';
   return (
     '<div class="product"><button class="openItem" data-open="' +
     esc(i.id) +
@@ -186,7 +187,7 @@ function card(i) {
     '<small>' +
     (b ? b.sales_count + ' eBay sales' : esc(i.group.group || i.group.category || 'Your description')) +
     '</small></span><span class="priceText">' +
-    (b ? priceRange(b) : store ? 'Price list ↗' : 'View →') +
+    (b ? priceRange(b) : action) +
     '</span></button><button class="mark" data-mark="' +
     esc(i.id) +
     '" aria-pressed="' +
@@ -255,7 +256,8 @@ function render() {
             (a, b) =>
               a[1] - b[1] ||
               a[2] - b[2] ||
-              (section && Number(storesById.has(b[0].id)) - Number(storesById.has(a[0].id))) ||
+              listPriority(b[0].id) - listPriority(a[0].id) ||
+              (q && (storesById.get(b[0].id)?.length || 0) - (storesById.get(a[0].id)?.length || 0)) ||
               (section ? a[0].name.localeCompare(b[0].name) : a[0].name.length - b[0].name.length),
           )
           .map((x) => x[0])
@@ -288,7 +290,7 @@ function render() {
       ? '<p>Try searching across all categories.</p>'
       : notes.length
         ? (n ? '<h3>Item guide</h3>' : '') +
-          '<p class="context">Choose an item for tips and sold listings. We don’t have verified sale prices for these items.</p>' +
+          '<p class="context">Choose an item for sales searches and comparison tips. Store lists show asking prices.</p>' +
           '<div class="unpriced">' +
           notes.slice(0, noteLimit).map(card).join('') +
           '</div>' +
@@ -364,20 +366,58 @@ function toggle(id) {
   refreshMarks();
   if (!$('record').hidden) list();
 }
+const catalogId = (key) => typeof key === 'number' ? 'DV-' + String(key).padStart(5, '0') : key;
+const itemTips = new Map();
+for (const [ids, prompt] of matchingTips) {
+  for (const key of ids) itemTips.set(catalogId(key), prompt);
+}
 function tip(i) {
-  const id = i.b?.related || i.id;
-  return (
-    {
-      'DV-00901':
-        'For a working two-slice toaster, check the model number underneath. Look for that model in sold listings. Leave out broken units and four-slice models.',
-      'DV-01421':
-        'Match the cut, size and wear at the knees and hems. Set vintage pairs aside if yours were everyday jeans.',
-      'DV-01796': 'Match the lining and material. Look at local demand for the same season.',
-    }[id] || i.group.record + ' ' + i.group.inspect
-  );
+  return itemTips.get(i.b?.related || i.id) || i.group.record + ' ' + i.group.inspect;
 }
 // Public links only. These regional schedules contain asking prices and may change.
+// Image or PDF schedules have no reliable text anchors. Keep the date visible.
 const priceLists = [
+  // The first T-shirt mention on this schedule is in the children's section.
+  // Start adults at the list heading so the browser doesn't highlight the child's rate.
+  ['Missions Thrift, North Carolina', 'https://missionsthriftnc.com/shop', [1401], 'Missions Thrift Price List'],
+  ['Missions Thrift, North Carolina', 'https://missionsthriftnc.com/shop', [1821], 'All Children T-Shirts'],
+  // Lead with schedules that distinguish paperback sizes before event flyers.
+  [
+    'Saline County Library, Arkansas',
+    'https://www.salinecountylibrary.org/about/get-involved/used-bookstore/',
+    ['DVX-00286'],
+    'Trade Paperbacks (Larger)',
+  ],
+  [
+    'Saline County Library, Arkansas',
+    'https://www.salinecountylibrary.org/about/get-involved/used-bookstore/',
+    [103],
+    'Mass-Market Paperbacks',
+  ],
+  ['Champaign Public Library, Illinois', 'https://champaign.org/friendshop', ['DVX-00286'], 'Large (Trade) Paperbacks'],
+  ['Champaign Public Library, Illinois', 'https://champaign.org/friendshop', [103], 'Small (Mass Market) Paperbacks'],
+  [
+    'Thrift Out, Arkansas · December 2026 · Check size',
+    'https://thriftout.org/pricing/',
+    [
+      1454, 1455, 1501, 1503, 1504, 1505, 1506, 1507, 1509, 1510, 1513, 1514, 1515, 1516, 1517, 1520, 1545,
+      1546, 1601, 1602, 1603, 1604, 1605, 1606, 1607, 1608, 1609, 1610, 1611, 1612, 1613, 1614, 1615, 1616,
+      1617, 1618, 1619, 1620, 1621, 1622, 1623, 1624, 1625, 1626, 1627, 1628, 1629, 1630, 1631, 1632, 1634,
+      1639, 1682, 1683, 1684, 1685, 1691, 1692, 1693, 1699, 1700, 1801, 1802, 1803, 1804, 1806, 1807, 1808,
+      1809, 1810, 1811, 1812, 1813, 1814, 1815, 1816, 1817, 1821, 1822, 1823, 1824, 1825, 1826, 1827, 1828,
+      1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1839,
+    ],
+  ],
+  [
+    'AAUW Buffalo, New York · May 2026 sale · PDF',
+    'https://aauwbuffalo.org/wp-content/uploads/2026/04/2026-pricelist.pdf',
+    [
+      'DVX-00286', 'DVX-00287', 101, 102, 103, 104, 119, 120, 161, 162, 163, 164, 165, 166, 171, 175, 176,
+      177, 178, 179, 180, 181, 188, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912,
+      1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1926, 1927, 1928, 1929,
+      1930, 1931, 1932, 1933, 1937, 1938, 1939, 1940,
+    ],
+  ],
   [
     'St. Augustine’s, Hawaiʻi',
     'https://www.staugustineskohala.com/household-items.html',
@@ -391,11 +431,9 @@ const priceLists = [
     'Goodwill, Eastern North Carolina',
     'https://www.gienc.org/price-list',
     [
-      'DVX-00286',
       'DVX-00287',
       101,
       102,
-      103,
       104,
       105,
       106,
@@ -438,30 +476,304 @@ const priceLists = [
     'Goodwill, Southern Piedmont',
     'https://goodwillsp.org/shop/price-list/',
     [
-      1401, 1402, 1405, 1409, 1421, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1481, 1482,
+      1402, 1405, 1409, 1421, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1481, 1482,
       1483, 1484, 1485, 1486, 1490, 1491, 1492,
     ],
   ],
 ];
+// Static section names only. A browser without text fragments opens the full list.
+const storeSections = [
+  [
+    'Somerset Public Library, Massachusetts',
+    'https://www.somersetpubliclibrary.org/friends-of-spl',
+    {
+      'Adult & Teen Books': [101, 102, 119, 'DVX-00287'],
+      'Sm. Paperbacks': [103],
+      'Lg. Paperbacks': ['DVX-00286'],
+      'DVD Boxed sets': [193],
+      'Blu-Rays': [183],
+      'Audio Books': [175],
+      DVDs: [171, 181, 188],
+      Puzzles: [1921, 1922, 1923],
+    },
+  ],
+  [
+    'West Caldwell Public Library, New Jersey',
+    'https://wcplnj.org/book-sale-donations/',
+    {
+      Hardcover: [101, 'DVX-00287'],
+      Softcover: [102],
+      'Media (CDs/DVDs)': [164, 165, 166, 171, 181, 188],
+      Puzzles: [1921, 1922, 1923],
+    },
+  ],
+  [
+    'Bahlow Bookstore, Illinois',
+    'https://www.chathamlib.org/cafe-bookstore',
+    {
+      'Adult Fiction': [101, 102],
+      'Comics/Graphic Novels': [117],
+      Cookbooks: [134],
+      'Board Games': [1906, 1907, 1908, 1909, 1910, 1912, 1913, 1915, 1916, 1917, 1918, 1919, 1920],
+      Puzzles: [1921, 1922, 1923],
+      'Music CDs': [164, 165, 166],
+      'DVDs & Blurays': [171, 181, 183, 188],
+      'Audiobook CDs': [175],
+    },
+  ],
+  [
+    'Friends of Joliet Public Library, Illinois',
+    'https://jolietlibrary.org/friends/',
+    {
+      '2026 Friends price list': ['DVX-00287', 101, 119, 120, 164, 165, 166, 171, 175, 181, 183, 188],
+    },
+  ],
+  [
+    'Friends of Lebanon Public Library, Oregon',
+    'https://www.lebanonlibraryfriends.org/bookstore',
+    {
+      'Adult Hardcover Books': ['DVX-00287', 101],
+      'Adult Trade Paperbacks': ['DVX-00286'],
+      'Young Adult Books': [119],
+      'Junior Chapter Books': [120],
+      Audiobooks: [175],
+      'Blu-ray': [183],
+      // Lebanon lists movies and music per disc. Keep series and boxed sets out.
+      DVDs: [171, 181, 188],
+      CDs: [164, 165, 166],
+    },
+  ],
+  [
+    'St. Augustine’s, Hawaiʻi',
+    'https://www.staugustineskohala.com/household-items.html',
+    {
+      'Laptop computers': [1],
+      Printers: [19],
+      Radios: [48],
+      'Extension cords': [698],
+      Irons: [974],
+      Clocks: [1173],
+      Lamps: [1101, 1102, 1103, 1112],
+      Fans: [984, 985, 986, 987],
+      'Space heaters': [990],
+      'DVD players': ['DVX-00165'],
+      'Tennis rackets': [421],
+      'Golf clubs': [436, 437, 438],
+      'Baseball bats': [427],
+      'Swim fins': [473],
+      Bicycles: [581, 'DVX-00221'],
+      'Picture frame': [1176],
+      Wheelchair: ['DVX-00124'],
+      'Blood pressure': ['DVX-00116'],
+      'Knitting yarn': [326],
+      'Embroidery hoops': [327],
+      'Embroidery thread': [309],
+      Thread: [308, 310],
+      'Walker with wheels': ['DVX-00122'],
+      'Walker without wheels': ['DVX-00121'],
+    },
+  ],
+  [
+    'CROSS Ministries, Iowa',
+    'https://crossministriesosceola.com/cross-thrift-store',
+    {
+      Bedding: [1201, 1202, 1203, 1204, 1217],
+      'Cloth Napkins': [1283],
+      'Kitchen & Tea Towels': [1236, 1237, 1238],
+      'Hot Pads': [1293],
+      'Hand Towels': [1222],
+      'Wash cloth': [1223],
+      'Beach Towel': [1225],
+      'Shower Curtain': [1229],
+      'Standard Curtains': [1261],
+      Sheer: [1263],
+      'Black Out': [1264],
+      Valence: [1267],
+      'Tie Backs': [1277],
+      'Golf Clubs': [436, 437, 438],
+      'Golf Bags': ['DVX-00243'],
+      'Bag Chairs': [518],
+      Grill: ['DVX-00320', 'DVX-00321'],
+      Earrings: [1778, 1779, 1780],
+      Necklaces: [1761],
+      Bracelets: [1770],
+      'Pins and Brooches': [1768, 1769],
+      Watches: [2006],
+      'Hair Clips': [1759],
+      Placemats: [898, 1285],
+      'Shower Curtain Liner': [1230],
+      'Pillow Case': [1205, 1206],
+      Backpack: [1721, 1724, 1725, 1729],
+      Purse: [1701, 1702, 1707],
+    },
+  ],
+  [
+    'Goodwill, Southern Piedmont',
+    'https://goodwillsp.org/shop/price-list/',
+    {
+      Shoes: [
+        1620, 1621, 1622, 1623, 1624, 1625, 1626, 1627, 1628, 1629, 1630, 1631, 1632, 1634, 1639, 1685, 1689,
+        1691, 1699, 1700,
+      ],
+      Activewear: [1561, 1562, 1563, 1571, 1573, 1575, 1578, 1437],
+      Belts: [1781, 1782, 1783, 1784],
+      Gloves: [1795, 1796],
+      Handbags: [1701, 1702, 1704, 1705, 1706, 1707, 1709, 1717, 1718, 1719],
+      Hats: [1741, 1742, 1743, 1744, 1745],
+      Blazers: [1525],
+      Jeans: [1422, 1423, 1424, 1425, 1426, 1427],
+      Shorts: [1438, 1439, 1440],
+      Skirts: [1458, 1459, 1460],
+      'Formal Dresses': [1454, 1455],
+      Coats: [1501, 1503, 1504, 1505, 1506, 1507, 1509, 1510, 1512, 1513, 1514, 1515, 1516, 1517, 1520],
+      Sleepwear: [1475, 1476, 1477, 1478, 1479, 1231],
+      Infants: [
+        1801, 1802, 1803, 1804, 1805, 1806, 1807, 1808, 1809, 1810, 1811, 1812, 1813, 1814, 1815, 1816, 1817,
+      ],
+      Children: [
+        1821, 1822, 1823, 1824, 1825, 1826, 1827, 1828, 1829, 1830, 1831, 1832, 1833, 1834, 1835, 1836,
+      ],
+      Bedding: [1205, 1207, 1211, 1212, 1209],
+      'Bath Towel': [1221],
+      Apron: [1291],
+      Napkin: [1283],
+      Cups: [846, 858, 859, 860],
+      Plates: [801, 802, 803, 804, 812, 813, 814, 815, 816, 818, 819],
+      Stemware: [848, 849, 850, 851, 852, 853, 854, 855],
+      Utensils: [
+        821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 836, 837, 838, 839,
+      ],
+      Cassette: [168, 169],
+      'Couch Cover': [1288],
+      Valance: [1267],
+      Swimwear: [2003],
+      Ties: [2002],
+      Scarves: [1787, 1788, 1789],
+      Shirts: [1403, 1404, 1406, 1410, 1411, 1412, 1413, 1414, 1415, 1416, 1417, 1418, 1419, 1420],
+      Pants: [1428, 1429, 1430, 1431, 1432, 1433, 1435, 1436],
+      Dresses: [1451, 1452, 1453, 1480],
+      Jackets: [1502, 1508, 1521, 1524],
+      Sweaters: [1487, 1488, 1489, 1495, 1500],
+      Bra: [1461],
+      Slips: [1468, 1469],
+      'Sleeping Bags': [507],
+      'Hand Towel': [1222, 1223],
+      'Bath Mat': [1227],
+      'Shower Curtains': [1229],
+      Placemat: [898, 1285],
+      Tablecloth: [1281],
+      Bowls: [805, 806, 807, 808, 809],
+      Record: [161, 162],
+      VHS: [187],
+      CD: [164, 165, 166],
+      DVD: [171, 181, 188],
+      Media: [
+        101, 102, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 119, 120, 121,
+        122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141,
+        142, 145, 146, 147, 148, 149, 159,
+      ],
+      Sheets: [1201, 1202, 1203],
+    },
+  ],
+  [
+    'Hope Village, Mississippi',
+    'https://www.hopevillagems.org/how-can-you-help/thrift-store-2/',
+    {
+      Suspenders: [1800],
+      'Sports Bras': [1462],
+      Ties: [2002],
+      Hoodies: [1491],
+      Suits: [2001],
+      Coats: [1520],
+      Skirts: [1458, 1459, 1460],
+    },
+  ],
+  [
+    'St. Augustine’s, Hawaiʻi',
+    'https://www.staugustineskohala.com/adult-clothing--shoes.html',
+    {
+      'Aloha shirts': [1413],
+      'Rubber slippers': [1661],
+      'Work boots': [1646],
+    },
+  ],
+  [
+    'Missions Thrift, North Carolina',
+    'https://missionsthriftnc.com/shop',
+    {
+      Backpacks: [1721, 1724, 1725, 1729, 1886],
+      Handbags: [1701, 1702, 1707],
+      'Ankle Boots': [1641],
+      'Flip Flops': [1661],
+      Totes: [1703],
+      Ties: [2002],
+      'Flat Open Toed Sandals': [1667],
+      'Sandals w/ Heels': [1668],
+    },
+  ],
+  [
+    'St. Augustine’s, Hawaiʻi',
+    'https://www.staugustineskohala.com/childrens-clothing.html',
+    {
+      'Stuffed animals': [1947],
+    },
+  ],
+  [
+    'Goodwill, Eastern North Carolina',
+    'https://www.gienc.org/price-list',
+    {
+      Vests: [1494],
+      Bedspread: [1211],
+      Records: [161, 162],
+      Slacks: [1430, 1433],
+      Belts: [1781, 1782, 1783, 1784],
+    },
+  ],
+];
+for (const [name, url, sections] of storeSections) {
+  for (const [term, ids] of Object.entries(sections)) priceLists.push([name, url, ids, term]);
+}
 const storesById = new Map();
-for (const [name, url, ids] of priceLists) {
+for (const [name, url, ids, term] of priceLists) {
   for (const key of ids) {
-    const id = typeof key === 'number' ? 'DV-' + String(key).padStart(5, '0') : key;
+    const id = catalogId(key);
     if (!storesById.has(id)) storesById.set(id, []);
-    storesById.get(id).push({ name, url });
+    const perDisc =
+      url === 'https://www.lebanonlibraryfriends.org/bookstore' && ['Blu-ray', 'DVDs', 'CDs'].includes(term);
+    storesById.get(id).push({
+      name: perDisc ? name + ' · per disc' : name,
+      term,
+      historical: url.startsWith('https://www.staugustineskohala.com/'),
+      url: term ? url + '#:~:text=' + encodeURIComponent(term) : url,
+    });
   }
 }
+function listPriority(id) {
+  const sources = storesById.get(id);
+  return !sources ? 0 : sources.some((s) => !s.historical) ? 2 : 1;
+}
+function listLink(list) {
+  return '<a href="' + esc(list.url) + '" target="_blank" rel="noreferrer">' +
+    esc(list.name) + (list.historical ? ' · January 2025 list' : '') +
+    (list.term ? ' · ' + esc(list.term) : '') + ' ↗</a>';
+}
 function storeLinks(i) {
-  const links = (storesById.get(i.id) || []).map(
-    ({ name, url }) => '<a href="' + url + '" target="_blank" rel="noreferrer">' + name + ' ↗</a>',
-  );
+  const sources = storesById.get(i.id) || [];
+  const links = sources.slice().sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
   if (!links.length) return '';
   return (
-    '<div class="storeLinks"><strong>Thrift store price ' +
+    '<div class="storeLinks"><strong>Secondhand price ' +
     (links.length === 1 ? 'list' : 'lists') +
     '</strong><br>' +
-    links.join('<br>') +
-    '<p>Look for the same type and size. These are regional asking prices. Actual sales may differ.</p></div>'
+    links.slice(0, 2).join('<br>') +
+    (links.length > 2
+      ? '<details><summary>More price lists (' + (links.length - 2) + ')</summary>' +
+        links.slice(2).join('<br>') + '</details>'
+      : '') +
+    (sources.some((s) => s.historical)
+      ? '<p>The Hawaiʻi shop links a January 2025 schedule. Use it as older background only.</p>'
+      : '') +
+    '<p>Check the date, size and number of pieces. These are regional asking prices. Actual sales may differ.</p></div>'
   );
 }
 function openDetail(i) {
@@ -482,16 +794,16 @@ function openDetail(i) {
           ? ''
           : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
+    <h3>What to compare</h3>
+    <p>${esc(tip(i))}</p>
     ${stores}
     <p><a href="${soldSearch(i)}" rel="noopener noreferrer" target="_blank">Check sold listings for ${esc(i.name)} ↗</a></p>
-    <h3>How to value ${pair ? 'your pair' : 'yours'}</h3>
-    <p>${esc(tip(i))}</p>
-    <p>Favor the closest match sold near your donation date. ${b ? 'These online prices give context. Your item may be worth more or less.' : 'A price tag shows what a store asked. A sale tells you what someone paid.'}</p>
+    <p>Favor a close match sold near your donation date. Check the final price and shipping.</p>
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. It doesn’t tell you what your item was worth. We don’t know the condition, shipping or location of each sale. A closer match carries more weight, even outside this range.</p></details>` : ''}
-    <details><summary>What if I have no other prices?</summary><p>Think of what similar items usually cost secondhand near you. What about yours would make a buyer pay more or less? Note what you remember and keep a photo. If you’re unsure, save the item now. One useful check later is a sold listing for the same model and wear near your donation date.</p></details>
+    <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
   $('detail').showModal();
-  $('detail').scrollTop = 0;
+  $('detail').scrollTop = $('detailContent').scrollTop = 0;
 }
 // Only a public catalog label goes in the link, never donor input.
 function soldSearch(item) {
@@ -633,9 +945,36 @@ function addExample(v = {}) {
     '<label>Price<div class="cash"><input class="price" inputmode="decimal" maxlength="10" placeholder="Price" required></div></label><label>Source<select class="kind" required><option value="">Choose</option>' +
     sources.map((s, k) => '<option value="' + k + '">' + s + '</option>').join('') +
     '</select></label><label class="date">Price date<input type="date" class="when" required></label><label class="ref">Where and what matched<input class="reftext" maxlength="250" placeholder="Shop or receipt, condition" required></label><button type="button" class="back remove">Remove example</button>';
+  // Offer only fixed links for this item. Historical background stays out of the picker.
+  const lists = (storesById.get(current.id) || []).filter((s) => !s.historical);
+  const kind = box.querySelector('.kind');
+  if (lists.length) {
+    const group = document.createElement('optgroup');
+    group.label = 'Store price lists · asking prices';
+    for (const list of lists) group.append(new Option(list.name, list.url));
+    kind.append(group);
+    const citation = document.createElement('div');
+    citation.className = 'ref hint citation';
+    box.querySelector('.ref').before(citation);
+    const refreshList = (added) => {
+      const list = lists.find((s) => s.url === kind.value);
+      citation.hidden = !list;
+      citation.innerHTML = list
+        ? listLink(list) + '<br>Enter the date the price applied. Keep a dated copy of the list.'
+        : '';
+      // Selecting a link does not establish when its prices applied or whether it was viewed.
+      if (list) {
+        const now = new Date();
+        const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+        box.citation = { ...list, added: added || local.toISOString().slice(0, 10) };
+      } else delete box.citation;
+    };
+    kind.oninput = () => refreshList();
+    kind.value = v.citation?.url || v.source || '';
+    refreshList(v.citation?.added);
+  } else kind.value = v.source || '';
   for (const [cl, key] of [
     ['price', 'price'],
-    ['kind', 'source'],
     ['when', 'date'],
     ['reftext', 'note'],
   ])
@@ -656,7 +995,8 @@ $('more').onclick = () => {
 function data() {
   return [...document.querySelectorAll('.entry')].map((row) => {
     const val = (c) => row.querySelector('.' + c).value.trim();
-    return { price: val('price'), source: val('kind'), date: val('when'), note: val('reftext') };
+    const citation = row.citation;
+    return { price: val('price'), source: citation ? '2' : val('kind'), date: val('when'), note: val('reftext'), citation };
   });
 }
 const short = (c) => (c % 100 === 0 ? '$' + (c / 100).toLocaleString('en-US') : usd(c));
@@ -860,7 +1200,7 @@ function update() {
         .map((v) => ({
           c: cents(v.price),
           type: Number(v.source),
-          label: ['Purchase', 'Sale', 'Shop tag', 'Listing'][v.source],
+          label: v.citation ? 'Price list' : ['Purchase', 'Sale', 'Shop tag', 'Listing'][v.source],
         }));
   compare(refs, val);
   $('sum').textContent = val && qty > 0 && qty < 1000 && Number.isInteger(qty) ? usd(val * qty) : '—';
@@ -1019,11 +1359,15 @@ function renderRow(x, i, print = false) {
           '<p><b>' +
           usd(cents(v.price)) +
           '</b> · ' +
-          sources[v.source] +
+          (v.citation ? 'Listed asking price' : sources[v.source]) +
           ' · ' +
           day(v.date) +
           '<br>' +
           esc(v.note) +
+          (v.citation
+            ? '<br>' + listLink(v.citation) + ' · Link added ' + day(v.citation.added) +
+              (print ? '<br>' + esc(v.citation.url.split('#')[0]) : '')
+            : '') +
           '</p>',
       )
       .join('') +
@@ -1108,7 +1452,9 @@ function print() {
     return;
   }
   $('paper').innerHTML =
-    '<h2>My donation estimates</h2><p>DonationValues.org · Pre-release 11 · Your values in USD</p><p>Charity ____________________ &nbsp; Receipt ____________________</p>' +
+    '<h2>My donation estimates</h2><p>DonationValues.org · ' +
+    esc($('edition').textContent) +
+    ' · Your values in USD</p><p>Charity ____________________ &nbsp; Receipt ____________________</p>' +
     entries.map((x, i) => renderRow(x, i, true)).join('') +
     '<p><b>Total · ' +
     usd(entries.reduce((s, x) => s + total(x), 0)) +
