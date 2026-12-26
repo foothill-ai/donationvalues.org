@@ -176,7 +176,7 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const action = !sources ? 'View →' : listPriority(i.id) === 1 ? '2025 list →' : 'Price list →';
+  const action = !sources ? 'View →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
     '<div class="product"><button class="openItem" data-open="' +
     esc(i.id) +
@@ -733,6 +733,18 @@ const storeSections = [
 for (const [name, url, sections] of storeSections) {
   for (const [term, ids] of Object.entries(sections)) priceLists.push([name, url, ids, term]);
 }
+// Changing stock is a lookup aid. No listing price or inferred sale is stored here.
+const inventories = [
+  [
+    'VINE, Minnesota',
+    'https://vinevolunteers.org/thrift-store/store-items/',
+    [
+      134, 161, 164, 168, 170, 959, 1001, 1002, 1005, 1006, 1007, 1010, 1019, 1021, 1022,
+      1027, 1036, 1040, 1051, 1053, 1054, 1061, 1064, 1066, 1078, 1161, 'DVX-00047',
+    ],
+  ],
+  ['Habitat Long Island ReStore, New York', 'https://linyrestoreonline.com/collections/lighting', [1101]],
+];
 const storesById = new Map();
 for (const [name, url, ids, term] of priceLists) {
   for (const key of ids) {
@@ -746,6 +758,13 @@ for (const [name, url, ids, term] of priceLists) {
       historical: url.startsWith('https://www.staugustineskohala.com/'),
       url: term ? url + '#:~:text=' + encodeURIComponent(term) : url,
     });
+  }
+}
+for (const [name, url, ids] of inventories) {
+  for (const key of ids) {
+    const id = catalogId(key);
+    if (!storesById.has(id)) storesById.set(id, []);
+    storesById.get(id).push({ name: name + ' · inventory', url, historical: false, inventory: true });
   }
 }
 function listPriority(id) {
@@ -762,18 +781,23 @@ function storeLinks(i) {
   const links = sources.slice().sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
   if (!links.length) return '';
   return (
-    '<div class="storeLinks"><strong>Secondhand price ' +
-    (links.length === 1 ? 'list' : 'lists') +
-    '</strong><br>' +
+    '<div class="storeLinks"><strong>What shops ask</strong><br>' +
     links.slice(0, 2).join('<br>') +
     (links.length > 2
-      ? '<details><summary>More price lists (' + (links.length - 2) + ')</summary>' +
+      ? '<details><summary>More sources (' + (links.length - 2) + ')</summary>' +
         links.slice(2).join('<br>') + '</details>'
       : '') +
     (sources.some((s) => s.historical)
       ? '<p>The Hawaiʻi shop links a January 2025 schedule. Use it as older background only.</p>'
       : '') +
-    '<p>Check the date, size and number of pieces. These are regional asking prices. Actual sales may differ.</p></div>'
+    (sources.some((s) => s.inventory)
+      ? '<p>Stock changes. ' +
+        (['DV-00161', 'DV-00164', 'DV-00168', 'DV-00170'].includes(i.id)
+          ? 'VINE lists several formats together. Check the price for your format. '
+          : '') +
+        'A shop’s asking price can differ from what a buyer paid.</p>'
+      : '<p>Check the date, size and number of pieces. These are regional asking prices. Actual sales may differ.</p>') +
+    '</div>'
   );
 }
 function openDetail(i) {
@@ -796,19 +820,34 @@ function openDetail(i) {
     }
     <h3>What to compare</h3>
     <p>${esc(tip(i))}</p>
-    ${stores}
     <p><a href="${soldSearch(i)}" rel="noopener noreferrer" target="_blank">Check sold listings for ${esc(i.name)} ↗</a></p>
+    ${narrowerSearch.has(i.id)
+      ? `<p>Closer to yours? <a href="${soldSearch(i, true)}" rel="noopener noreferrer" target="_blank">${esc(narrowerSearch.get(i.id))} ↗</a></p>`
+      : ''}
     <p>Favor a close match sold near your donation date. Check the final price and shipping.</p>
+    ${stores}
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. It doesn’t tell you what your item was worth. We don’t know the condition, shipping or location of each sale. A closer match carries more weight, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
   $('detail').showModal();
   $('detail').scrollTop = $('detailContent').scrollTop = 0;
 }
-// Only a public catalog label goes in the link, never donor input.
-function soldSearch(item) {
+// Optional examples are fixed search terms. Never send the donor’s query or form fields.
+const narrowerSearch = new Map([
+  [901, '2 slice toaster'],
+  [907, '12 cup drip coffee maker glass carafe'],
+  [913, '500 watt countertop blender with pitcher'],
+  [917, '4 quart manual slow cooker'],
+  [721, '2 quart stainless saucepan with lid'],
+  [704, '10 inch cast iron skillet'],
+  [792, '3 quart stainless mixing bowl'],
+  [1208, 'queen polyester comforter'],
+  [1101, 'table lamp with shade'],
+  [1083, 'single wood dining chair'],
+].map(([key, terms]) => [catalogId(key), terms]));
+function soldSearch(item, narrow = false) {
   const link = new URL('https://www.ebay.com/sch/i.html');
-  link.searchParams.set('_nkw', item.name);
+  link.searchParams.set('_nkw', (narrow && narrowerSearch.get(item.id)) || item.name);
   for (const flag of ['LH_Sold', 'LH_Complete']) link.searchParams.set(flag, '1');
   link.searchParams.set('LH_ItemCondition', '3000');
   return esc(link.href);
@@ -950,7 +989,7 @@ function addExample(v = {}) {
   const kind = box.querySelector('.kind');
   if (lists.length) {
     const group = document.createElement('optgroup');
-    group.label = 'Store price lists · asking prices';
+    group.label = 'Shop asking prices';
     for (const list of lists) group.append(new Option(list.name, list.url));
     kind.append(group);
     const citation = document.createElement('div');
@@ -960,7 +999,9 @@ function addExample(v = {}) {
       const list = lists.find((s) => s.url === kind.value);
       citation.hidden = !list;
       citation.innerHTML = list
-        ? listLink(list) + '<br>Enter the date the price applied. Keep a dated copy of the list.'
+        ? listLink(list) + (list.inventory
+          ? '<br>Stock changes. Save a dated copy and describe the exact listing below.'
+          : '<br>Enter the date the price applied. Keep a dated copy of the list.')
         : '';
       // Selecting a link does not establish when its prices applied or whether it was viewed.
       if (list) {
@@ -1200,7 +1241,7 @@ function update() {
         .map((v) => ({
           c: cents(v.price),
           type: Number(v.source),
-          label: v.citation ? 'Price list' : ['Purchase', 'Sale', 'Shop tag', 'Listing'][v.source],
+          label: v.citation ? (v.citation.inventory ? 'Shop tag' : 'Price list') : ['Purchase', 'Sale', 'Shop tag', 'Listing'][v.source],
         }));
   compare(refs, val);
   $('sum').textContent = val && qty > 0 && qty < 1000 && Number.isInteger(qty) ? usd(val * qty) : '—';
