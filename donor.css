@@ -2185,6 +2185,7 @@ footer a,
   scroll-margin-top: 12px;
 }
 #browse summary {
+  scroll-margin-top: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2204,6 +2205,23 @@ footer a,
 }
 #browse[open] summary::after {
   content: '−';
+}
+#shopChoice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--pine);
+  cursor: pointer;
+}
+#shopOnly {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--pine);
+  flex-shrink: 0;
 }
 #browse p {
   margin: 12px 0;

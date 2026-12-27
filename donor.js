@@ -255,7 +255,8 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const action = i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
+  const action = $('shopOnly').checked && sources ? 'Shop links →' :
+    i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
     sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
     '<div class="product"><button class="openItem" data-open="' +
@@ -294,11 +295,34 @@ for (const [key, label] of Object.entries(browseData.sections)) {
   };
   $('departments').append(button);
 }
-$('allPrices').onclick = () => selectCategory('');
+$('shopOnly').onchange = () => {
+  filter = section = '';
+  search();
+};
+$('allPrices').onclick = () => {
+  if (!$('shopOnly').checked) section = '';
+  $('shopOnly').checked = false;
+  filter = '';
+  search();
+  $('resultTitle').focus();
+};
 function render() {
-  $('selection').hidden = !section;
-  $('priceFilters').hidden = !!section;
-  $('browse').querySelector('summary').textContent = section ? 'Change category' : 'Browse 22 categories';
+  const shops = $('shopOnly').checked;
+  $('selection').hidden = !section && !shops;
+  $('scopeLabel').textContent = shops ? 'Only items with shop links' : 'Browsing by category';
+  $('allPrices').textContent = shops ? 'Remove filter' : 'Exit category';
+  $('priceFilters').hidden = !!section || shops;
+  $('browse').querySelector('summary').textContent = shops ? 'Browse shop links' : section ? 'Change category' : 'Browse 22 categories';
+  const scope = shops
+    ? shopItems.size + ' item types with links to asking prices. We skip items with only a 2025 list or a May sale.'
+    : 'Choose a category to browse all its items. “By brand” opens online comparisons. “Shop prices” shows asking prices.';
+  if ($('scopeNote').textContent !== scope) $('scopeNote').textContent = scope;
+  for (const button of $('departments').children) {
+    const key = button.dataset.section;
+    const count = shops ? shopCounts.get(key) : browseData.counts[key];
+    button.hidden = !count;
+    button.querySelector('span').textContent = count || 0;
+  }
 
   const q = norm($('q').value),
     buttons = [...document.querySelectorAll('[data-filter]')];
@@ -307,7 +331,7 @@ function render() {
   const picked = buttons.some((b) => b.dataset.filter === filter && b.offsetWidth);
   $('category').value = picked ? '' : filter;
   $('category').classList.toggle('selected', !picked);
-  const scores = sorted
+  const scores = shops ? [] : sorted
     .filter((b) => (!section || sectionFor(b) === section) && (!filter || b.type === filter))
     .map((b) => {
       const exact = matchScore(b.name, q);
@@ -329,9 +353,9 @@ function render() {
   const clothingId = clothingMatch(q);
   const example = examplesByQuery.get(q);
   const notes =
-    (q || section) && !filter
+    (q || section || shops) && !filter
       ? items
-          .filter((x) => !section || sectionFor(x) === section)
+          .filter((x) => (!section || sectionFor(x) === section) && (!shops || shopItems.has(x.id)))
           .map((x) => byId.get(x.id))
           .map((x) => guideRank(x, queries, example?.id || clothingId))
           .filter((x) => x[1] < 99 || x[2] < 99)
@@ -346,8 +370,8 @@ function render() {
           .map((x) => x[0])
       : [];
   const n = prices.length;
-  $('resultTitle').textContent = section
-    ? browseData.sections[section]
+  $('resultTitle').textContent = section || shops
+    ? browseData.sections[section] || 'Shop links'
     : n
       ? filter
         ? tags[filter][0]
@@ -357,8 +381,9 @@ function render() {
         : filter
           ? 'No matches here'
           : 'No resale prices found';
-  $('resultCount').textContent = section
-    ? notes.length + ' item types' + (n ? ' · ' + n + ' eBay comparisons' : '')
+  $('resultCount').textContent = shops || section
+    ? notes.length + (shops ? (notes.length === 1 ? ' item with shop links' : ' items with shop links')
+      : ' item types' + (n ? ' · ' + n + ' eBay comparisons' : ''))
     : n
       ? n + ' ' + (n === 1 ? 'item' : 'items')
       : '';
@@ -368,12 +393,16 @@ function render() {
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
   $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
-  const guidance = example && notes.some((item) => item.id === example.id)
+  const guidance = shops
+    ? 'Open an item for regional asking prices. Stock changes. You choose your own estimate.'
+    : example && notes.some((item) => item.id === example.id)
     ? 'Open the item to check sold listings for ' + esc(example.terms) + '.'
     : clothingId
     ? 'Match the size, cut and wear. Check how many pieces the price covers.'
     : 'Choose an item for sales searches and comparison tips. Store lists show asking prices.';
-  const noMatch = ambiguousTee.test(q)
+  const noMatch = shops
+    ? 'No shop links found. Remove the filter to search the full guide.'
+    : ambiguousTee.test(q)
     ? 'For an adult cut, try “adult T-shirt.” For a baby size, try “infant T-shirt.”'
     : 'Try the item name alone, like jeans or a toaster. For clothing, try “girls’ cargo pants” without a size or brand.';
   $('notes').innerHTML =
@@ -399,11 +428,12 @@ function render() {
 }
 function search() {
   priceLimit = perPage;
-  noteLimit = section ? 18 : 5;
+  noteLimit = section || $('shopOnly').checked ? 18 : 5;
   render();
 }
 function selectCategory(key) {
   section = '';
+  $('shopOnly').checked = false;
   $('browse').open = false;
   filter = key;
   $('q').value = '';
@@ -425,13 +455,17 @@ $('q').onkeydown = (e) => {
     [...$('start').querySelectorAll('.openItem')].find((el) => el.offsetWidth)?.focus();
   }
   if (e.key === 'Escape') {
-    selectCategory('');
+    clearSearch();
   }
 };
-$('clearQuery').onclick = () => {
-  selectCategory('');
+function clearSearch() {
+  $('q').value = '';
+  section = filter = '';
+  $('browse').open = false;
+  search();
   $('q').focus();
-};
+}
+$('clearQuery').onclick = clearSearch;
 $('load').onclick = () => {
   const first = priceLimit;
   priceLimit += perPage;
@@ -555,6 +589,7 @@ function tip(i) {
 // Image or PDF schedules have no reliable text anchors. Keep the date visible.
 const echoBoutique = 'https://www.safemonroe.org/how-you-can-help/echo/';
 const campusSale = 'https://www.coastal.edu/sustain/programsevents/campussalvage/';
+const buffaloSale = 'https://aauwbuffalo.org/wp-content/uploads/2026/04/2026-pricelist.pdf';
 const priceLists = [
   ['Coastal Carolina University · May 16, 2026', campusSale, [901, 906, 956, 979], 'Small appliances'],
   ['Coastal Carolina University · May 16, 2026', campusSale, [941], 'Mini fridges'],
@@ -591,7 +626,7 @@ const priceLists = [
   ],
   [
     'AAUW Buffalo, New York · May 2026 sale · PDF',
-    'https://aauwbuffalo.org/wp-content/uploads/2026/04/2026-pricelist.pdf',
+    buffaloSale,
     [
       'DVX-00286', 'DVX-00287', 101, 102, 103, 104, 119, 120, 161, 162, 163, 164, 165, 166, 171, 175, 176,
       177, 178, 179, 180, 181, 188, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912,
@@ -1051,6 +1086,14 @@ for (const [name, url, ids, note] of inventories) {
     else storesById.get(id).push(listing);
   }
 }
+const shopItems = new Set();
+const shopCounts = new Map();
+for (const [id, links] of storesById) {
+  if (!links.some((s) => !s.historical && !s.event && s.url !== buffaloSale)) continue;
+  const key = byId.get(id).section;
+  shopItems.add(id);
+  shopCounts.set(key, (shopCounts.get(key) || 0) + 1);
+}
 function listPriority(id) {
   const sources = storesById.get(id);
   return !sources ? 0 : sources.some((s) => !s.historical) ? 2 : 1;
@@ -1076,7 +1119,8 @@ function storeLinks(i) {
         : '');
   }
   const listings = sources.filter((s) => s.note);
-  const links = sources.filter((s) => !s.note).sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
+  const priority = (s) => s.historical ? 2 : s.url === buffaloSale ? 1 : 0;
+  const links = sources.filter((s) => !s.note).sort((a, b) => priority(a) - priority(b)).map(listLink);
   if (!sources.length) return '';
   const shopGroup = listings.length > 1 && listings.every((s) => !s.online);
   const examples = listings.map((s) => {
@@ -1930,8 +1974,9 @@ window.addEventListener('beforeunload', (e) => {
   }
 });
 
-render();
-if (location.hash === '#browse') {
+$('shopOnly').checked = location.hash === '#shops';
+search();
+if (location.hash === '#browse' || $('shopOnly').checked) {
   $('browse').open = true;
   $('browse').scrollIntoView();
 }

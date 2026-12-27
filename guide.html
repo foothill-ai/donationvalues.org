@@ -9,7 +9,7 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="donor.css?v=31" />
+    <link rel="stylesheet" href="donor.css?v=38" />
     <script defer src="data/guide-2026-p03.js"></script>
     <script defer src="data/browse-2026-p31.js"></script>
     <script defer src="data/matching-2026-p32.js"></script>
@@ -17,7 +17,7 @@
     <script defer src="data/clothing-2026-p34.js"></script>
     <script defer src="data/children-2026-p36.js"></script>
     <script defer src="data/music-2026-p37.js"></script>
-    <script defer src="donor.js?v=37"></script>
+    <script defer src="donor.js?v=38"></script>
     <title>DonationValues.org · Estimate the value of donated items</title>
   </head>
   <body>
@@ -150,7 +150,7 @@
           <div class="wrap">
             <img src="assets/donation-box.webp" alt="" />
             <div class="introCopy">
-              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 37</span></div>
+              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 38</span></div>
               <h1>What was your<br />donation <em>worth?</em></h1>
               <p class="purpose">
                 Estimate the value of your donations for your tax return. Compare used prices, choose your own
@@ -188,16 +188,17 @@
           >
           <div id="secondary">
             <details id="browse">
-              <summary>Browse 22 categories</summary>
-              <p>Look for “By brand” to compare online sales or “Shop prices” for asking prices.</p>
+              <summary id="shops">Browse 22 categories</summary>
+              <label id="shopChoice"><input type="checkbox" id="shopOnly" /> Only items with shop links</label>
+              <p id="scopeNote" role="status"></p>
               <div id="departments"></div>
             </details>
             <div id="selection" hidden>
-              <span>Browsing by category</span>
-              <button class="back" id="allPrices">Show all prices</button>
+              <span id="scopeLabel">Browsing by category</span>
+              <button class="back" id="allPrices">Exit category</button>
             </div>
             <div id="priceFilters" class="filters" role="group" aria-label="Filter resale prices">
-              <button data-filter="">All prices</button>
+              <button data-filter="">All eBay</button>
               <button data-filter="Jeans">Jeans</button>
               <button data-filter="Sneakers">Sneakers</button>
               <button data-filter="Coats, jackets and fleece">Outerwear</button>
@@ -222,7 +223,7 @@
             <button class="outline" id="load">Show more prices</button>
             <div id="notes"></div>
             <div id="end">
-              <button class="back" id="resetBrowse">Show all prices</button
+              <button class="back" id="resetBrowse">Reset search</button
               ><button class="back" id="topLink">Back to top ↑</button>
             </div>
           </div>
@@ -234,7 +235,7 @@
           <summary>Wrong match or broken link?</summary>
           <p>Tell us what needs fixing. You can mention item <b id="feedbackId"></b>.</p>
           <p>GitHub reports are public and require an account. Leave out receipts, tax records and personal details.</p>
-          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2037%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
+          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2038%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
         </details>
       </template>
       <dialog id="detail" aria-labelledby="detailName">
@@ -381,7 +382,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>2026 pre-release 37 · No account. Entries stay in this tab.</span>
+      <span>2026 pre-release 38 · No account. Entries stay in this tab.</span>
       <span
         ><a target="_blank" rel="noopener" href="index.html">Checklist &amp; home</a> ·
         <a href="methodology.html" target="_blank" rel="noopener">Our method</a> ·
