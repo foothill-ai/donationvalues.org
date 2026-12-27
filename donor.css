@@ -2266,7 +2266,7 @@ footer a,
 .storeLinks {
   margin-bottom: 12px;
   padding: 14px;
-  background: var(--leaf);
+  background: var(--stone);
   border-radius: 12px;
   line-height: 1.7;
 }
@@ -2277,4 +2277,35 @@ footer a,
 }
 .symbols {
   position: absolute;
+}
+#detailContent .brandOptions {
+  background: var(--leaf);
+  border: 0;
+  padding: 0 14px;
+  border-radius: 12px;
+  margin: 0 0 12px;
+}
+#detail .brandOptions summary {
+  font-size: 17px;
+}
+.brandOptions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: 100%;
+  border-top: 1px solid #c6d5ca;
+  border-radius: 0;
+  padding: 10px 0;
+  font-size: 16px;
+  text-align: left;
+  color: var(--pine);
+}
+.brandOptions b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#feedbackId {
+  overflow-wrap: anywhere;
 }

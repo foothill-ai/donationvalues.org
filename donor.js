@@ -176,7 +176,8 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const action = !sources ? 'View →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
+  const action = i.brands.length ? 'By brand →' : !sources ? 'View →' :
+    listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
     '<div class="product"><button class="openItem" data-open="' +
     esc(i.id) +
@@ -744,6 +745,26 @@ const inventories = [
     ],
   ],
   ['Habitat Long Island ReStore, New York', 'https://linyrestoreonline.com/collections/lighting', [1101]],
+  [
+    'Swedemom · cotton polo, large',
+    'https://www.swedemom.com/products/royal-comfort-men-s-large-white-short-sleeve-polo-shirt-100-cotton',
+    [1402], 'Compare the fabric and check for missing buttons.',
+  ],
+  [
+    'Swedemom · Nike Revolution 7',
+    'https://www.swedemom.com/products/nike-revolution-7-women-s-black-running-shoes-size-9-athletic-sneakers',
+    [1617], 'Check the tread and insoles. Compare the same model and size.',
+  ],
+  [
+    'Swedemom · Rival 4-quart slow cooker',
+    'https://www.swedemom.com/products/rival-crock-pot-scv401-4-quart-manual-slow-cooker-red',
+    [917], 'Compare a working manual cooker with the insert and lid.',
+  ],
+  [
+    'Reuse Planet, Florida · one wood chair',
+    'https://shopreuseplanet.org/showitem-54118-mission-style-wood-dining-chairs-each',
+    [1083], 'Check joint stability and wear. Look for the price per chair, even if several are shown.',
+  ],
 ];
 const storesById = new Map();
 for (const [name, url, ids, term] of priceLists) {
@@ -760,11 +781,16 @@ for (const [name, url, ids, term] of priceLists) {
     });
   }
 }
-for (const [name, url, ids] of inventories) {
+for (const [name, url, ids, note] of inventories) {
   for (const key of ids) {
     const id = catalogId(key);
     if (!storesById.has(id)) storesById.set(id, []);
-    storesById.get(id).push({ name: name + ' · inventory', url, historical: false, inventory: true });
+    const listing = {
+      name: note ? name : name + ' · inventory', url, historical: false, inventory: true, note,
+      online: url.startsWith('https://www.swedemom.com/'),
+    };
+    if (note) storesById.get(id).unshift(listing);
+    else storesById.get(id).push(listing);
   }
 }
 function listPriority(id) {
@@ -778,11 +804,13 @@ function listLink(list) {
 }
 function storeLinks(i) {
   const sources = storesById.get(i.id) || [];
+  const listing = sources.find((s) => s.note);
   const links = sources.slice().sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
   if (!links.length) return '';
   return (
-    '<div class="storeLinks"><strong>What shops ask</strong><br>' +
-    links.slice(0, 2).join('<br>') +
+    '<div class="storeLinks"><strong>' + (listing?.online ? 'Online asking price' : 'What shops ask') + '</strong><br>' +
+    (listing ? links[0] + '<p>' + esc(listing.note) + '</p>' +
+      (links.length > 1 ? 'Broader price list · ' + links[1] : '') : links.slice(0, 2).join('<br>')) +
     (links.length > 2
       ? '<details><summary>More sources (' + (links.length - 2) + ')</summary>' +
         links.slice(2).join('<br>') + '</details>'
@@ -791,7 +819,7 @@ function storeLinks(i) {
       ? '<p>The Hawaiʻi shop links a January 2025 schedule. Use it as older background only.</p>'
       : '') +
     (sources.some((s) => s.inventory)
-      ? '<p>Stock changes. ' +
+      ? '<p>Stock changes. ' + (listing ? 'Checked Dec 26, 2026. ' : '') +
         (['DV-00161', 'DV-00164', 'DV-00168', 'DV-00170'].includes(i.id)
           ? 'VINE lists several formats together. Check the price for your format. '
           : '') +
@@ -800,7 +828,17 @@ function storeLinks(i) {
     '</div>'
   );
 }
-function openDetail(i) {
+function brandOptions(i) {
+  if (!i.brands.length) return '';
+  const rows = i.brands.map((b) => '<button type="button" data-brand="' + esc(b.item_id) +
+    '"><span>' + esc(b.name) + '</span><b>' + priceRange(b) + ' →</b></button>');
+  return '<details class="brandOptions"><summary>Compare by brand (' + rows.length + ')</summary>' +
+    '<p>Choose only a matching brand and item. Condition is unverified. These ranges may differ from local prices.</p>' +
+    '<p class="caption">Middle half of reported used eBay sales · 90 days before each November 2026 check by ' +
+    '<a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>' +
+    rows.join('') + '</details>';
+}
+function openDetail(i, parent = null) {
   shown = i;
   const b = i.b;
   $('kind').textContent = b ? tags[b.type][0] + ' · Used' : 'Item guide';
@@ -809,15 +847,19 @@ function openDetail(i) {
   $('estimate').textContent = drafts.has(i.id) ? 'Continue estimate →' : 'Set my estimate →';
   const stores = storeLinks(i);
   $('detailContent').innerHTML = `
-    <div class="detailTitle">${icon(i)}<h2 id="detailName">${esc(i.name)}</h2></div>
+    ${parent ? '<button class="back" id="returnToType">← Back to ' + esc(parent.name) + '</button>' : ''}
+    <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
+    ${brandOptions(i)}
     ${
       b
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
-    <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>`
-        : stores
+    <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>
+    <p class="caption">Condition and shipping are unverified. Use this range for comparison only.</p>`
+        : stores || i.brands.length
           ? ''
           : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
+    ${stores}
     <h3>What to compare</h3>
     <p>${esc(tip(i))}</p>
     <p><a href="${soldSearch(i)}" rel="noopener noreferrer" target="_blank">Check sold listings for ${esc(i.name)} ↗</a></p>
@@ -825,11 +867,22 @@ function openDetail(i) {
       ? `<p>Closer to yours? <a href="${soldSearch(i, true)}" rel="noopener noreferrer" target="_blank">${esc(narrowerSearch.get(i.id))} ↗</a></p>`
       : ''}
     <p>Favor a close match sold near your donation date. Check the final price and shipping.</p>
-    ${stores}
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. It doesn’t tell you what your item was worth. We don’t know the condition, shipping or location of each sale. A closer match carries more weight, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
-  $('detail').showModal();
+  $('detailContent').append($('feedbackTemplate').content.cloneNode(true));
+  $('feedbackId').textContent = i.id;
+  for (const button of $('detailContent').querySelectorAll('[data-brand]')) {
+    button.onclick = () => openDetail(byId.get(button.dataset.brand), i);
+  }
+  if (parent) $('returnToType').onclick = () => {
+    openDetail(parent);
+    $('detailContent').querySelector('.brandOptions').open = true;
+    const buttons = $('detailContent').querySelectorAll('[data-brand]');
+    [...buttons].find((el) => el.dataset.brand === i.id).focus();
+  };
+  if (!$('detail').open) $('detail').showModal();
+  else $('detailName').focus({ preventScroll: true });
   $('detail').scrollTop = $('detailContent').scrollTop = 0;
 }
 // Optional examples are fixed search terms. Never send the donor’s query or form fields.
@@ -1037,7 +1090,8 @@ function data() {
   return [...document.querySelectorAll('.entry')].map((row) => {
     const val = (c) => row.querySelector('.' + c).value.trim();
     const citation = row.citation;
-    return { price: val('price'), source: citation ? '2' : val('kind'), date: val('when'), note: val('reftext'), citation };
+    const source = citation ? (citation.online ? '3' : '2') : val('kind');
+    return { price: val('price'), source, date: val('when'), note: val('reftext'), citation };
   });
 }
 const short = (c) => (c % 100 === 0 ? '$' + (c / 100).toLocaleString('en-US') : usd(c));
@@ -1241,7 +1295,7 @@ function update() {
         .map((v) => ({
           c: cents(v.price),
           type: Number(v.source),
-          label: v.citation ? (v.citation.inventory ? 'Shop tag' : 'Price list') : ['Purchase', 'Sale', 'Shop tag', 'Listing'][v.source],
+          label: v.citation && !v.citation.inventory ? 'Price list' : ['Purchase', 'Sale', 'Shop tag', 'Listing'][v.source],
         }));
   compare(refs, val);
   $('sum').textContent = val && qty > 0 && qty < 1000 && Number.isInteger(qty) ? usd(val * qty) : '—';
@@ -1400,7 +1454,7 @@ function renderRow(x, i, print = false) {
           '<p><b>' +
           usd(cents(v.price)) +
           '</b> · ' +
-          (v.citation ? 'Listed asking price' : sources[v.source]) +
+          (v.citation && !v.citation.online ? 'Listed asking price' : sources[v.source]) +
           ' · ' +
           day(v.date) +
           '<br>' +
@@ -1517,3 +1571,11 @@ if (location.hash === '#browse') {
   $('browse').scrollIntoView();
 }
 if (location.hash === '#practice') start(byId.get('DV-00901'), true);
+// A shared link can open only a public item. Searches and edits never update the URL.
+if (location.hash.startsWith('#item=')) {
+  const linked = byId.get(location.hash.slice(6));
+  if (linked) {
+    openDetail(linked);
+    if (linked.brands.length) $('detailContent').querySelector('.brandOptions').open = true;
+  }
+}

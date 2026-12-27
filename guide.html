@@ -9,11 +9,11 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="donor.css?v=24" />
+    <link rel="stylesheet" href="donor.css?v=27" />
     <script defer src="data/guide-2026-p03.js"></script>
     <script defer src="data/browse-2026-p12.js"></script>
     <script defer src="data/matching-2026-p24.js"></script>
-    <script defer src="donor.js?v=24"></script>
+    <script defer src="donor.js?v=27"></script>
     <title>DonationValues.org · Estimate the value of donated items</title>
   </head>
   <body>
@@ -146,7 +146,7 @@
           <div class="wrap">
             <img src="assets/donation-box.webp" alt="" />
             <div class="introCopy">
-              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 24</span></div>
+              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 27</span></div>
               <h1>What was your<br />donation <em>worth?</em></h1>
               <p class="purpose">
                 Estimate the value of your donations for your tax return. Compare used prices, choose your own
@@ -185,7 +185,7 @@
           <div id="secondary">
             <details id="browse">
               <summary>Browse 22 categories</summary>
-              <p>Choose “Shop prices” to see what stores ask. We have prices for select clothing, shoes and bags.</p>
+              <p>Look for “By brand” to compare online sales or “Shop prices” for asking prices.</p>
               <div id="departments"></div>
             </details>
             <div id="selection" hidden>
@@ -225,6 +225,14 @@
         </div>
       </section>
 
+      <template id="feedbackTemplate">
+        <details id="feedback">
+          <summary>Wrong match or broken link?</summary>
+          <p>Tell us what needs fixing. You can mention item <b id="feedbackId"></b>.</p>
+          <p>GitHub reports are public and require an account. Leave out receipts, tax records and personal details.</p>
+          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2027%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
+        </details>
+      </template>
       <dialog id="detail" aria-labelledby="detailName">
         <div class="row">
           <div class="eyebrow" id="kind"></div>
@@ -368,10 +376,11 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>2026 pre-release 24 · No account. Entries stay in this tab.</span>
+      <span>2026 pre-release 27 · No account. Entries stay in this tab.</span>
       <span
         ><a target="_blank" rel="noopener" href="index.html">Checklist &amp; home</a> ·
         <a href="methodology.html" target="_blank" rel="noopener">Our method</a> ·
+        <a href="methodology.html#feedback" target="_blank" rel="noreferrer">Give feedback</a> ·
         <a href="comparison.html" target="_blank" rel="noopener">Detailed comparison form</a></span
       >
     </footer>
