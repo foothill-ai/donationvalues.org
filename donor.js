@@ -737,6 +737,51 @@ for (const [name, url, sections] of storeSections) {
 // Changing stock is a lookup aid. No listing price or inferred sale is stored here.
 const inventories = [
   [
+    'eRecycler · Dell P2419H',
+    'https://erecycleronline.com/product/dell-p2419h-24-ips-lcd-ultra-thin-monitor-1920x1080-hdmi-displayport-vga/',
+    [7], 'This tested model includes a stand and cables. Check shipping separately.',
+  ],
+  [
+    'UC San Diego · Dell P2417H',
+    'https://surplus.ucsd.edu/Listing/Details/5769740/ComputerData-Processing-Equip',
+    [7], 'The seller reports a working screen with HDMI, DisplayPort and VGA. Check whether a stand is included.',
+  ],
+  [
+    'UC San Diego · 34-inch ultrawide',
+    'https://surplus.ucsd.edu/Listing/Details/5766240/MONITOR-34-LCD-WQHD-ULTRASHARP-3440x1440-WITH-BUILT-IN-SOUNDBAR',
+    [8], 'Tested working with a built-in soundbar. Compare only with a similar 3440 × 1440 display.',
+  ],
+  [
+    'UC San Diego · Bluetooth keyboard',
+    'https://surplus.ucsd.edu/Listing/Details/5766297/KEYBOARD-BLUETOOTH-WIRELESS',
+    [13], 'Tested working. Check the layout and device compatibility.',
+  ],
+  [
+    'UC San Diego · USB webcam',
+    'https://surplus.ucsd.edu/Listing/Details/5757347/WEBCAM-USB-POWERED',
+    [17], 'Tested working. Check the resolution before comparing.',
+  ],
+  [
+    'UC San Diego · Wireless headphones',
+    'https://surplus.ucsd.edu/Listing/Details/5772073/HEADPHONES-WIRELESS-OVER',
+    [54], 'Tested working. Battery life and ear pad wear can change the comparison.',
+  ],
+  [
+    'UC San Diego · Wireless mouse for Apple',
+    'https://surplus.ucsd.edu/Listing/Details/5766353/MOUSE-WIRELESS-FOR-APPLE',
+    [100], 'Tested working. This model uses two AA batteries.',
+  ],
+  [
+    'UC San Diego · Rotating desk organizer',
+    'https://surplus.ucsd.edu/Listing/Details/5711524/DESK-ORGANIZER-ROTATING-BLACK-PLASTIC',
+    [256], 'Compare this plastic organizer with one of similar size and wear.',
+  ],
+  [
+    'UC San Diego · Computer speaker set',
+    'https://surplus.ucsd.edu/Listing/Details/5749906/SPEAKER-SET-USB-POWERED-FOR-PC',
+    ['DVX-00191'], 'The seller checked for sound. The price covers a USB-powered set with an auxiliary input.',
+  ],
+  [
     'VINE, Minnesota',
     'https://vinevolunteers.org/thrift-store/store-items/',
     [
@@ -745,21 +790,6 @@ const inventories = [
     ],
   ],
   ['Habitat Long Island ReStore, New York', 'https://linyrestoreonline.com/collections/lighting', [1101]],
-  [
-    'Swedemom · cotton polo, large',
-    'https://www.swedemom.com/products/royal-comfort-men-s-large-white-short-sleeve-polo-shirt-100-cotton',
-    [1402], 'Compare the fabric and check for missing buttons.',
-  ],
-  [
-    'Swedemom · Nike Revolution 7',
-    'https://www.swedemom.com/products/nike-revolution-7-women-s-black-running-shoes-size-9-athletic-sneakers',
-    [1617], 'Check the tread and insoles. Compare the same model and size.',
-  ],
-  [
-    'Swedemom · Rival 4-quart slow cooker',
-    'https://www.swedemom.com/products/rival-crock-pot-scv401-4-quart-manual-slow-cooker-red',
-    [917], 'Compare a working manual cooker with the insert and lid.',
-  ],
   [
     'Reuse Planet, Florida · one wood chair',
     'https://shopreuseplanet.org/showitem-54118-mission-style-wood-dining-chairs-each',
@@ -785,9 +815,10 @@ for (const [name, url, ids, note] of inventories) {
   for (const key of ids) {
     const id = catalogId(key);
     if (!storesById.has(id)) storesById.set(id, []);
+    const surplus = url.startsWith('https://surplus.ucsd.edu/');
     const listing = {
       name: note ? name : name + ' · inventory', url, historical: false, inventory: true, note,
-      online: url.startsWith('https://www.swedemom.com/'),
+      surplus, online: surplus || url.startsWith('https://erecycleronline.com/'),
     };
     if (note) storesById.get(id).unshift(listing);
     else storesById.get(id).push(listing);
@@ -804,13 +835,16 @@ function listLink(list) {
 }
 function storeLinks(i) {
   const sources = storesById.get(i.id) || [];
-  const listing = sources.find((s) => s.note);
-  const links = sources.slice().sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
-  if (!links.length) return '';
+  const listings = sources.filter((s) => s.note);
+  const links = sources.filter((s) => !s.note).sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
+  if (!sources.length) return '';
+  const examples = listings.map((s) => {
+    const label = s.surplus ? 'As-is asking price · local pickup' : s.online ? 'Online asking price' : 'Shop asking price';
+    return '<strong>' + label + '</strong><br>' + listLink(s) + '<p>' + esc(s.note) + '</p>';
+  });
   return (
-    '<div class="storeLinks"><strong>' + (listing?.online ? 'Online asking price' : 'What shops ask') + '</strong><br>' +
-    (listing ? links[0] + '<p>' + esc(listing.note) + '</p>' +
-      (links.length > 1 ? 'Broader price list · ' + links[1] : '') : links.slice(0, 2).join('<br>')) +
+    '<div class="storeLinks">' + examples.join('') +
+    (links.length ? '<strong>What shops ask</strong><br>' + links.slice(0, 2).join('<br>') : '') +
     (links.length > 2
       ? '<details><summary>More sources (' + (links.length - 2) + ')</summary>' +
         links.slice(2).join('<br>') + '</details>'
@@ -819,11 +853,11 @@ function storeLinks(i) {
       ? '<p>The Hawaiʻi shop links a January 2025 schedule. Use it as older background only.</p>'
       : '') +
     (sources.some((s) => s.inventory)
-      ? '<p>Stock changes. ' + (listing ? 'Checked Dec 26, 2026. ' : '') +
+      ? '<p>Stock changes. ' + (listings.length ? 'Checked Dec 26, 2026. ' : '') +
         (['DV-00161', 'DV-00164', 'DV-00168', 'DV-00170'].includes(i.id)
           ? 'VINE lists several formats together. Check the price for your format. '
           : '') +
-        'A shop’s asking price can differ from what a buyer paid.</p>'
+        (listings.length ? 'Listing gone? Check sold listings below.' : 'A shop’s asking price can differ from what a buyer paid.') + '</p>'
       : '<p>Check the date, size and number of pieces. These are regional asking prices. Actual sales may differ.</p>') +
     '</div>'
   );
@@ -887,6 +921,14 @@ function openDetail(i, parent = null) {
 }
 // Optional examples are fixed search terms. Never send the donor’s query or form fields.
 const narrowerSearch = new Map([
+  [7, 'Dell P2417H 24 inch monitor'],
+  [8, '34 inch 3440x1440 ultrawide monitor'],
+  [13, 'Bluetooth keyboard'],
+  [17, 'USB webcam'],
+  [54, 'wireless over ear headphones'],
+  [100, 'Apple wireless mouse AA'],
+  [256, 'rotating plastic desk organizer'],
+  ['DVX-00191', 'USB powered computer speaker set'],
   [901, '2 slice toaster'],
   [907, '12 cup drip coffee maker glass carafe'],
   [913, '500 watt countertop blender with pitcher'],
@@ -1454,7 +1496,7 @@ function renderRow(x, i, print = false) {
           '<p><b>' +
           usd(cents(v.price)) +
           '</b> · ' +
-          (v.citation && !v.citation.online ? 'Listed asking price' : sources[v.source]) +
+          (v.citation?.surplus ? 'As-is asking price · local pickup' : v.citation && !v.citation.online ? 'Listed asking price' : sources[v.source]) +
           ' · ' +
           day(v.date) +
           '<br>' +
