@@ -177,7 +177,7 @@ function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
   const action = i.brands.length ? 'By brand →' : !sources ? 'View →' :
-    listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
+    sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
     '<div class="product"><button class="openItem" data-open="' +
     esc(i.id) +
@@ -377,7 +377,10 @@ function tip(i) {
 }
 // Public links only. These regional schedules contain asking prices and may change.
 // Image or PDF schedules have no reliable text anchors. Keep the date visible.
+const campusSale = 'https://www.coastal.edu/sustain/programsevents/campussalvage/';
 const priceLists = [
+  ['Coastal Carolina University · May 16, 2026', campusSale, [901, 906, 956, 979], 'Small appliances'],
+  ['Coastal Carolina University · May 16, 2026', campusSale, [941], 'Mini fridges'],
   // The first T-shirt mention on this schedule is in the children's section.
   // Start adults at the list heading so the browser doesn't highlight the child's rate.
   ['Missions Thrift, North Carolina', 'https://missionsthriftnc.com/shop', [1401], 'Missions Thrift Price List'],
@@ -806,6 +809,7 @@ for (const [name, url, ids, term] of priceLists) {
     storesById.get(id).push({
       name: perDisc ? name + ' · per disc' : name,
       term,
+      event: url === campusSale,
       historical: url.startsWith('https://www.staugustineskohala.com/'),
       url: term ? url + '#:~:text=' + encodeURIComponent(term) : url,
     });
@@ -834,7 +838,20 @@ function listLink(list) {
     (list.term ? ' · ' + esc(list.term) : '') + ' ↗</a>';
 }
 function storeLinks(i) {
-  const sources = storesById.get(i.id) || [];
+  const all = storesById.get(i.id) || [];
+  const event = all.find((s) => s.event);
+  const sources = all.filter((s) => !s.event);
+  let background = '';
+  if (event) {
+    background = '<div class="storeLinks"><strong>One-day sale · asking price</strong><br>' + listLink(event) +
+      '<p>This South Carolina sale charged admission and offered items as-is. ' +
+      (event.term === 'Small appliances' ? 'Several appliances shared one price. ' : '') +
+      'If yours worked, favor a sale of a similar appliance that was tested.</p></div>';
+    if (sources.every((s) => s.historical))
+      return background + (sources.length
+        ? '<details><summary>Older background</summary>' + sources.map(listLink).join('<br>') + '</details>'
+        : '');
+  }
   const listings = sources.filter((s) => s.note);
   const links = sources.filter((s) => !s.note).sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
   if (!sources.length) return '';
@@ -859,7 +876,7 @@ function storeLinks(i) {
           : '') +
         (listings.length ? 'Listing gone? Check sold listings below.' : 'A shop’s asking price can differ from what a buyer paid.') + '</p>'
       : '<p>Check the date, size and number of pieces. These are regional asking prices. Actual sales may differ.</p>') +
-    '</div>'
+    '</div>' + background
   );
 }
 function brandOptions(i) {
@@ -930,6 +947,10 @@ const narrowerSearch = new Map([
   [256, 'rotating plastic desk organizer'],
   ['DVX-00191', 'USB powered computer speaker set'],
   [901, '2 slice toaster'],
+  [906, 'single serve pod coffee maker'],
+  [941, '3.2 cu ft mini fridge'],
+  [956, '700 watt countertop microwave'],
+  [979, 'bagless upright vacuum cleaner'],
   [907, '12 cup drip coffee maker glass carafe'],
   [913, '500 watt countertop blender with pitcher'],
   [917, '4 quart manual slow cooker'],
@@ -1079,8 +1100,8 @@ function addExample(v = {}) {
     '<label>Price<div class="cash"><input class="price" inputmode="decimal" maxlength="10" placeholder="Price" required></div></label><label>Source<select class="kind" required><option value="">Choose</option>' +
     sources.map((s, k) => '<option value="' + k + '">' + s + '</option>').join('') +
     '</select></label><label class="date">Price date<input type="date" class="when" required></label><label class="ref">Where and what matched<input class="reftext" maxlength="250" placeholder="Shop or receipt, condition" required></label><button type="button" class="back remove">Remove example</button>';
-  // Offer only fixed links for this item. Historical background stays out of the picker.
-  const lists = (storesById.get(current.id) || []).filter((s) => !s.historical);
+  // Offer only fixed links for this item. Exclude older lists and the as-is campus sale.
+  const lists = (storesById.get(current.id) || []).filter((s) => !s.historical && !s.event);
   const kind = box.querySelector('.kind');
   if (lists.length) {
     const group = document.createElement('optgroup');
