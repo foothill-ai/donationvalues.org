@@ -377,6 +377,7 @@ function tip(i) {
 }
 // Public links only. These regional schedules contain asking prices and may change.
 // Image or PDF schedules have no reliable text anchors. Keep the date visible.
+const echoBoutique = 'https://www.safemonroe.org/how-you-can-help/echo/';
 const campusSale = 'https://www.coastal.edu/sustain/programsevents/campussalvage/';
 const priceLists = [
   ['Coastal Carolina University · May 16, 2026', campusSale, [901, 906, 956, 979], 'Small appliances'],
@@ -487,6 +488,37 @@ const priceLists = [
 ];
 // Static section names only. A browser without text fragments opens the full list.
 const storeSections = [
+  // Only women's items covered by the undated schedule. Link to the applicable line
+  // so donors can check distinctions such as garment length, material and set size.
+  [
+    'Echo Boutique, PA · Women’s items · Undated',
+    echoBoutique,
+    {
+      'Camisole/bra': [1408],
+      Jeans: [1421],
+      'Pants /leather': [1430],
+      Leggings: [1434],
+      'Dress (short/long)': [1441, 1444, 1446],
+      'Party dress': [1453],
+      'Skirt (short or long/leather)': [1458, 1459, 1460],
+      "pj's-2 piece": [1475],
+      nightgown: [1478],
+      Robe: [1479],
+      'Sweaters/long': [1481, 1500],
+      cashmere: [1487],
+      'Vests (outerwear/other)': [1494],
+      'Ponchos/Shawls': [1498, 1792],
+      Coats: [1501, 1503],
+      'Blazer/jacket': [1525],
+      'Boots (non-leather/leather)': [1653],
+      Slippers: [1674],
+      'Bags/Purse': [1701, 1702, 1707],
+      'Hat (fancy/knit)': [1743],
+      Headband: [1755],
+      'Belts (leather/other)': [1781],
+      'Scarf (knit/other)': [1787, 1788],
+    },
+  ],
   [
     'Somerset Public Library, Massachusetts',
     'https://www.somersetpubliclibrary.org/friends-of-spl',
@@ -835,7 +867,7 @@ function listPriority(id) {
 function listLink(list) {
   return '<a href="' + esc(list.url) + '" target="_blank" rel="noreferrer">' +
     esc(list.name) + (list.historical ? ' · January 2025 list' : '') +
-    (list.term ? ' · ' + esc(list.term) : '') + ' ↗</a>';
+    (list.term && !list.url.startsWith(echoBoutique) ? ' · ' + esc(list.term) : '') + ' ↗</a>';
 }
 function storeLinks(i) {
   const all = storesById.get(i.id) || [];
@@ -918,7 +950,7 @@ function openDetail(i, parent = null) {
       ? `<p>Closer to yours? <a href="${soldSearch(i, true)}" rel="noopener noreferrer" target="_blank">${esc(narrowerSearch.get(i.id))} ↗</a></p>`
       : ''}
     <p>Favor a close match sold near your donation date. Check the final price and shipping.</p>
-    ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. It doesn’t tell you what your item was worth. We don’t know the condition, shipping or location of each sale. A closer match carries more weight, even outside this range.</p></details>` : ''}
+    ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
   $('detailContent').append($('feedbackTemplate').content.cloneNode(true));
