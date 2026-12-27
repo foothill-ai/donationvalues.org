@@ -673,6 +673,23 @@ for (const [ids, prompt] of matchingTips) {
   for (const key of ids) itemTips.set(catalogId(key), prompt);
 }
 itemTips.set(childBike, bikeTip);
+// Prefer the usable quantity over the amount printed on the original package.
+for (const [ids, prompt] of [
+  [[308, 310], 'Match the thread type and how much is left on the spool. Skip assortments and large machine cones.'],
+  [[309], 'Check the fiber and number of strands. Compare a full skein with another full skein, or match the length left.'],
+  [[313], 'Match the blade length and brand. Check for nicks, rust and whether the scissors cut fabric cleanly.'],
+  [[321], 'Look for a pair of straight needles of the same size, length and material. Check for bends or rough tips.'],
+  [[322], 'Check the cord and both joints for cracks. Keep fixed needles separate from interchangeable sets.'],
+  [[323], 'A plain hook and a cushioned grip can sell for different amounts. Look for a similar handle and material.'],
+  [[326], 'Match the fiber and yarn thickness. Compare the amount left in a single skein. Skip mixed bundles.'],
+  [[327], 'Check that the hoop holds fabric taut and the fastener works. Skip kits with thread or patterns.'],
+  [[328], 'Allow for any areas already stitched or stained. A whole sheet can be worth more than several small scraps.'],
+  [[329], 'Match the mesh count, dimensions and design. Check whether the listing includes thread.'],
+  [[334], 'Measure the usable width and length of one piece. A price per yard may only apply to full-width fabric.'],
+  [[348], 'Check for cracks, dried paint and damage to the finish. A disposable pad is a different product.'],
+]) {
+  for (const key of ids) itemTips.set(catalogId(key), prompt);
+}
 const appliances = new Map();
 for (const [key, terms, check, aliases, shop] of typeof applianceStyles === 'undefined' ? [] : applianceStyles) {
   const id = catalogId(key);
@@ -1179,7 +1196,33 @@ for (const [name, url, sections] of storeSections) {
   for (const [term, ids] of Object.entries(sections)) priceLists.push([name, url, ids, term]);
 }
 // Changing stock is a lookup aid. No listing price or inferred sale is stored here.
+const craftShop = 'https://helloarthatchery.com/products/';
 const inventories = [
+  [
+    'Hello Art Hatchery · Circular knitting needles',
+    craftShop + 'boye-aluminum-circular-knitting-needles-1',
+    [322], 'Compare one connected pair. Match the needle size and total length, including the cord.',
+  ],
+  [
+    'Hello Art Hatchery · Aluminum crochet hook',
+    craftShop + 'boye-aluminum-crochet-hook-c-4-25-mm',
+    [323], 'Compare one hook. Match the size in millimeters and check the tip for snags.',
+  ],
+  [
+    'Hello Art Hatchery · Embroidery hoop',
+    craftShop + '5-5-red-embroidery-hoop',
+    [327], 'Match the diameter and material. Check that both rings fit snugly together.',
+  ],
+  [
+    'Hello Art Hatchery · Aida cloth',
+    craftShop + '22-ct-charles-craft-aida-pack-12x18',
+    [328], 'Match the stitch count per inch and the dimensions of one usable piece. Skip opened packs with unknown yardage.',
+  ],
+  [
+    'Hello Art Hatchery · Wood palette',
+    craftShop + 'wood-artist-palette',
+    [348], 'Compare one palette of similar size and wear. Skip sets that include paints or brushes.',
+  ],
   [
     'GoodSpeed Cycles, Illinois',
     'https://www.goodspeedcycles.com/product-list/bikes-1000/pre-owned-bikes-1938/',
@@ -1292,7 +1335,7 @@ for (const [name, url, ids, note] of inventories) {
     const surplus = url.startsWith('https://surplus.ucsd.edu/');
     const listing = {
       name: note ? name : name + ' · inventory', url, historical: false, inventory: true, note,
-      surplus, online: surplus || url.startsWith('https://erecycleronline.com/'),
+      surplus, online: surplus || url.startsWith('https://erecycleronline.com/') || url.startsWith(craftShop),
     };
     if (note) storesById.get(id).unshift(listing);
     else storesById.get(id).push(listing);
