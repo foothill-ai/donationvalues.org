@@ -191,6 +191,11 @@ let filter = '',
   lastScroll = 0,
   backFocus = null;
 const categories = Object.keys(tags);
+const cameraModels = [...cameraNames.values()].sort((a, b) => a.name.localeCompare(b.name));
+if (cameraModels.length) {
+  if ($('cameraFilter')) $('cameraFilter').hidden = false;
+  $('category').append(new Option('Cameras', 'Cameras'));
+}
 for (const k of categories) $('category').append(new Option(tags[k][0], k));
 const bookmark =
   '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></svg>';
@@ -255,7 +260,7 @@ function icon(i) {
                       : cat === 'Activewear'
                         ? 'active'
                         : 'shirt';
-  if (!b) key = 'tag';
+  if (!b) key = cameraReports.has(i.id) && $('art-camera') ? 'camera' : 'tag';
   else if (cat.includes('Bags') && !/backpack|Kanken/.test(term)) key = 'tote';
   return (
     '<span class="icon ' +
@@ -268,7 +273,8 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const action = hasModelPicker(i.id) ? 'By model →' : cameraReports.has(i.id) ? 'Compare →' :
+  const camera = cameraReports.has(i.id);
+  const action = hasModelPicker(i.id) ? 'By model →' : camera ? 'View sales →' :
     $('shopOnly').checked && sources ? 'Shop links →' :
     i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
     sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
@@ -279,9 +285,10 @@ function card(i) {
     icon(i) +
     '<span class="prodName">' +
     esc(i.name) +
-    '<small>' +
-    (b ? b.sales_count + ' eBay sales' : esc(i.group.group || i.group.category || 'Your description')) +
-    '</small></span><span class="priceText">' +
+    (camera ? '' : '<small>' +
+      (b ? b.sales_count + ' eBay sales' : esc(i.group.group || i.group.category || 'Your description')) +
+      '</small>') +
+    '</span><span class="priceText">' +
     (b ? priceRange(b) : action) +
     '</span></button><button class="mark" data-mark="' +
     esc(i.id) +
@@ -341,7 +348,7 @@ function render() {
   const q = norm($('q').value),
     buttons = [...document.querySelectorAll('[data-filter]')];
   $('clearQuery').hidden = !$('q').value;
-  for (const opt of buttons) opt.setAttribute('aria-pressed', String(opt.dataset.filter === filter));
+  for (const opt of buttons) opt.setAttribute('aria-pressed', String(!q && opt.dataset.filter === filter));
   const picked = buttons.some((b) => b.dataset.filter === filter && b.offsetWidth);
   $('category').value = picked ? '' : filter;
   $('category').classList.toggle('selected', !picked);
@@ -366,8 +373,10 @@ function render() {
   const queries = guideQueries($('q').value, q);
   const clothingId = clothingMatch(q);
   const example = examplesByQuery.get(q);
-  const notes =
-    (q || section || shops) && !filter
+  const showCameras = filter === 'Cameras';
+  const notes = showCameras
+    ? cameraModels
+    : (q || section || shops) && !filter
       ? items
           .filter((x) => (!section || sectionFor(x) === section) && (!shops || shopItems.has(x.id)))
           .map((x) => byId.get(x.id))
@@ -386,7 +395,9 @@ function render() {
   const camera = !section && !filter && !shops && cameraNames.get(q);
   if (camera) notes.unshift(camera);
   const n = prices.length;
-  $('resultTitle').textContent = section || shops
+  $('resultTitle').textContent = showCameras
+    ? 'Digital cameras'
+    : section || shops
     ? browseData.sections[section] || 'Shop links'
     : n
       ? filter
@@ -397,7 +408,9 @@ function render() {
         : filter
           ? 'No matches here'
           : 'No resale prices found';
-  $('resultCount').textContent = shops || section
+  $('resultCount').textContent = showCameras
+    ? notes.length + ' models'
+    : shops || section
     ? notes.length + (shops ? (notes.length === 1 ? ' item with shop links' : ' items with shop links')
       : ' item types' + (n ? ' · ' + n + ' eBay comparisons' : ''))
     : n
@@ -409,7 +422,9 @@ function render() {
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
   $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
-  const guidance = camera
+  const guidance = showCameras
+    ? 'Match the exact model on your working camera. Reports cover eBay sales from July to October 2026. Use them only if you donated yours Oct 14–Dec 31, 2026.'
+    : camera
     ? 'Check the model printed on your camera before comparing used prices.'
     : shops
     ? 'Open an item for regional asking prices. Stock changes. You choose your own estimate.'
@@ -418,13 +433,19 @@ function render() {
     : clothingId
     ? 'Match the size, cut and wear. Check how many pieces the price covers.'
     : 'Choose an item for sales searches and comparison tips. Store lists show asking prices.';
-  const noMatch = shops
+  // Offer the whole directory for a partial model number, never a guessed match.
+  const partialCamera = cameraModels.length && !camera && !section && !shops && !filter &&
+    (q === 'camera' || q === 'digital camera' || (q.length >= 3 && (/\d/.test(q) || q.length >= 5) &&
+      cameraModels.some((item) => norm(item.name).replaceAll(' ', '').includes(q.replaceAll(' ', '')))));
+  const noMatch = partialCamera
+    ? 'No exact camera model matched. <button class="back" id="browseCameras">Browse all camera models →</button>'
+    : shops
     ? 'No shop links found. Remove the filter to search the full guide.'
     : ambiguousTee.test(q)
     ? 'For an adult cut, try “adult T-shirt.” For a baby size, try “infant T-shirt.”'
     : 'Try the item name alone, like jeans or a toaster. For clothing, try “girls’ cargo pants” without a size or brand.';
   $('notes').innerHTML =
-    filter && !n
+    filter && !n && !showCameras
       ? '<p>Try searching across all categories.</p>'
       : notes.length
         ? (n ? '<h3>Item guide</h3>' : '') +
@@ -436,6 +457,13 @@ function render() {
         : !n
           ? '<p>' + noMatch + '</p>'
           : '';
+  if (partialCamera) {
+    if (n || notes.length) $('notes').insertAdjacentHTML('afterbegin', '<p>' + noMatch + '</p>');
+    $('browseCameras').onclick = () => {
+      selectCategory('Cameras');
+      $('resultTitle').focus();
+    };
+  }
   if ($('moreNotes'))
     $('moreNotes').onclick = () => {
       const prev = noteLimit;
@@ -446,7 +474,7 @@ function render() {
 }
 function search() {
   priceLimit = perPage;
-  noteLimit = section || $('shopOnly').checked ? 18 : 5;
+  noteLimit = filter === 'Cameras' ? cameraModels.length : section || $('shopOnly').checked ? 18 : 5;
   render();
 }
 function selectCategory(key) {
@@ -1176,16 +1204,15 @@ function brandOptions(i) {
     rows.join('') + '</details>';
 }
 function cameraOptions() {
-  const buttons = [...cameraReports.values()]
-    .sort((a, b) => a.model.localeCompare(b.model))
-    .map((r) => '<button type="button" data-camera="' + esc(r.id) + '">' + esc(r.model) + ' →</button>');
+  const buttons = cameraModels
+    .map((r) => '<button type="button" data-camera="' + esc(r.id) + '">' + esc(r.name) + ' →</button>');
   return '<details class="brandOptions"><summary>Compare by model (' + buttons.length + ')</summary>' +
     '<p>Match every letter and number on the camera. Use these comparisons only for a working camera.</p>' +
     buttons.join('') + '</details>';
 }
 function cameraSummary(report) {
   const credit = cameraIndex.attribution;
-  return `<p>Working used cameras · Online comparison only</p>
+  return `<p>Listed as working · Online comparison only</p>
     <div class="priceBand"><div><small>Middle half of prices</small><b>${priceRange(report)}</b></div>
     <div><small>eBay median</small><b>${short(report.median_cents)}</b></div></div>
     <p class="caption">${report.sales_count} reported sales · ${day(report.first)} – ${day(report.last)}.
@@ -1380,6 +1407,7 @@ let current = null,
   brand = null;
 const sources = ['I bought it used', 'Similar item sold', 'Shop price tag', 'Online asking price'];
 function show(id) {
+  if ($('sharedNotice')) $('sharedNotice').hidden = true;
   for (const k of ['start', 'item', 'record']) $(k).hidden = k !== id;
   window.scrollTo(0, 0);
 }
@@ -2029,11 +2057,28 @@ if (location.hash === '#browse' || $('shopOnly').checked) {
   $('browse').scrollIntoView();
 }
 if (location.hash === '#practice') start(byId.get('DV-00901'), true);
-// A shared link can open only a public item. Searches and edits never update the URL.
-if (location.hash.startsWith('#item=')) {
-  const linked = byId.get(location.hash.slice(6));
-  if (linked) {
-    openDetail(linked);
-    if (linked.brands.length || hasModelPicker(linked.id)) $('detailContent').querySelector('.brandOptions').open = true;
+// Open public links only while browsing. Searches and edits never update the URL.
+function openSharedItem() {
+  const directory = location.hash === '#cameras' && cameraModels.length;
+  const linked = location.hash.startsWith('#item=') && byId.get(location.hash.slice(6));
+  if ($('sharedNotice')) $('sharedNotice').hidden = true;
+  if (!directory && !linked) return;
+  if ($('start').hidden) {
+    if ($('sharedNotice')) {
+      $('sharedLink').href = 'guide.html#' + (directory ? 'cameras' : 'item=' + linked.id);
+      $('sharedNotice').hidden = false;
+      $('sharedNotice').scrollIntoView();
+    }
+    return;
   }
+  if (directory) {
+    $('detail').close();
+    selectCategory('Cameras');
+    $('browse').scrollIntoView();
+    return;
+  }
+  openDetail(linked);
+  if (linked.brands.length || hasModelPicker(linked.id)) $('detailContent').querySelector('.brandOptions').open = true;
 }
+openSharedItem();
+window.addEventListener('hashchange', openSharedItem);
