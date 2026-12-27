@@ -64,7 +64,33 @@ const extras = {
 // Match whole clothing names only, outside the prefix index and the brand search.
 // Keep specialty, quantity and size words. A child’s size is not an infant size.
 const clothingNames = new Map();
+// A general search for jeans should never silently pick a maternity cut.
+const specialtyClothes = new Set(items.filter(i => i.group_id.startsWith('XZ')).map(i => i.id));
+const specialtyQuery = /\b(?:matern\w*|nursing|breastfeed\w*)\b/;
+// For a pasted inventory such as “Maternity tops: tunic”, the heading and
+// every alternative must agree with the same specialty garment.
+const maternityHeadings = new Map([
+  ['XZA', ['top', 'tops', 'shirt', 'shirts']], ['XZB', ['pants', 'trousers']],
+  ['XZD', ['workwear', 'suit']], ['XZE', ['knitwear', 'sweater']],
+  ['XZF', ['activewear']], ['XZG', ['swimwear']], ['XZH', ['sleepwear']],
+  ['XZI', ['outerwear']],
+]);
+function inventoryGarment(input) {
+  const [head, body, extra] = input.split(':');
+  if (!body || extra !== undefined || !/^maternity [a-z]+$/.test(norm(head))) return;
+  const family = norm(head).split(' ')[1];
+  const styles = body.split('/').map(norm);
+  if (styles.some(s => !s)) return;
+  return items.find(item => {
+    if (!maternityHeadings.get(item.group_id)?.includes(family)) return false;
+    if (family === 'suit' && item.name === 'Maternity dress pants') return false;
+    if (['pants', 'trousers'].includes(family) && /shorts|overalls/i.test(item.name)) return false;
+    const forms = [item.name, ...item.aliases].map(norm);
+    return styles.every(s => forms.includes('maternity ' + s));
+  })?.id;
+}
 function indexClothing(item) {
+  if (specialtyClothes.has(item.id)) return;
   if (sectionFor(item) !== 'clothing' && item.group_id !== 'CHA' && item.id !== 'DV-01881') return;
   const name = norm(item.name);
   const age = name.startsWith('kids ') ? 'kids'
@@ -281,6 +307,13 @@ function guideQueries(input, q) {
 }
 function guideRank(item, queries, exactId) {
   if (item.id === exactId) return [item, 0, 0];
+  if (specialtyClothes.has(item.id) && queries[0]) {
+    if (!specialtyQuery.test(queries[0])) return [item, 99, 99];
+    // Test whole aliases separately. Combining words from two aliases can invent a match.
+    const q = queries[0].replace(/^(?:womens?|ladies) /, '');
+    const rank = Math.min(...[item.name, ...item.aliases].map(name => matchScore(name, q)));
+    return [item, rank, 99];
+  }
   const title = Math.min(...queries.map((q) =>
     q && item.aliases.includes(q) ? 0 : matchScore(item.name, q)));
   const terms = Math.min(...queries.map((q) => matchScore(item.words, q)));
@@ -427,7 +460,7 @@ function render() {
     .sort((a, b) => a[1] - b[1]);
   const prices = scores.map(([b]) => byId.get(b.item_id));
   const queries = guideQueries($('q').value, q);
-  const clothingId = clothingMatch(q);
+  const clothingId = clothingMatch(q) || inventoryGarment($('q').value);
   const example = examplesByQuery.get(q);
   const generalMatch = broadQueries.get(q);
   const showCameras = filter === 'Cameras';
@@ -494,6 +527,8 @@ function render() {
     ? 'Open an item for regional asking prices. Stock changes. You choose your own estimate.'
     : example && notes.some((item) => item.id === example.id)
     ? 'Open the item to check sold listings for ' + esc(example.terms) + '.'
+    : notes.some(item => specialtyClothes.has(item.id)) && specialtyQuery.test(q)
+    ? 'Match the cut and size on the tag. Compare the same number of pieces in similar condition.'
     : clothingId
     ? 'Match the size, cut and wear. Check how many pieces the price covers.'
     : 'Choose an item for sales searches and comparison tips. Store lists show asking prices.';
@@ -505,6 +540,9 @@ function render() {
     ? 'No exact camera model matched. <button class="back" id="browseCameras">Browse all camera models →</button>'
     : shops
     ? 'No shop links found. Remove the filter to search the full guide.'
+    : specialtyQuery.test(q)
+    ? 'No close match. Keep the fit and size in mind. <button type="button" class="back" id="browseFit">Browse ' +
+      (/\bmatern/.test(q) ? 'maternity' : 'nursing') + ' styles →</button>'
     : ambiguousTee.test(q)
     ? 'For an adult cut, try “adult T-shirt.” For a baby size, try “infant T-shirt.”'
     : 'Try the item name alone, like jeans or a toaster. For clothing, try “girls’ cargo pants” without a size or brand.';
@@ -521,6 +559,11 @@ function render() {
         : !n
           ? '<p>' + noMatch + '</p>'
           : '';
+  if ($('browseFit')) $('browseFit').onclick = () => {
+    $('q').value = /\bmatern/.test(q) ? 'maternity' : 'nursing';
+    $('q').dispatchEvent(new Event('input'));
+    $('resultTitle').focus();
+  };
   if (partialCamera) {
     if (n || notes.length) $('notes').insertAdjacentHTML('afterbegin', '<p>' + noMatch + '</p>');
     $('browseCameras').onclick = () => {
@@ -673,6 +716,18 @@ for (const [ids, prompt] of matchingTips) {
   for (const key of ids) itemTips.set(catalogId(key), prompt);
 }
 itemTips.set(childBike, bikeTip);
+for (const [id, prompt] of [
+  ['DVX-00469', 'Check the fabric and gathered side seams. A nursing top may have extra openings or clips.'],
+  ['DVX-00470', 'Match the sleeve length and fabric. Look for stains or stretching along the side seams.'],
+  ['DVX-00474', 'Compare the length and fabric. Check the hem and side slits for wear.'],
+  ['DVX-00477', 'Compare the leg cut and waistband. Check whether the belly panel still springs back.'],
+  ['DVX-00479', 'Match the panel height and fabric weight. Check for thinning at the knees and inner thighs.'],
+  ['DVX-00486', 'Compare the length, fabric and occasion. Look for snags at the hem and wear around the waist ties.'],
+  ['DVX-00488', 'Compare full-length dresses in a similar fabric. Check for alterations and wear along the hem.'],
+  ['DVX-00497', 'Match the waistband and lining. Check the cuffs, drawstring and inside seams for wear.'],
+]) {
+  if (specialtyClothes.has(id)) itemTips.set(id, prompt);
+}
 // Prefer the usable quantity over the amount printed on the original package.
 for (const [ids, prompt] of [
   [[308, 310], 'Match the thread type and how much is left on the spool. Skip assortments and large machine cones.'],
@@ -812,6 +867,8 @@ const priceLists = [
   // Start adults at the list heading so the browser doesn't highlight the child's rate.
   ['Missions Thrift, North Carolina', 'https://missionsthriftnc.com/shop', [1401], 'Missions Thrift Price List'],
   ['Missions Thrift, North Carolina', 'https://missionsthriftnc.com/shop', [1821], 'All Children T-Shirts'],
+  ['Missions Thrift, NC · Undated', 'https://missionsthriftnc.com/shop',
+    ['DVX-00469', 'DVX-00477'].filter(id => specialtyClothes.has(id)), 'Maternity Tops and Pants'],
   // Lead with schedules that distinguish paperback sizes before event flyers.
   [
     'Saline County Library, Arkansas',
@@ -1197,7 +1254,15 @@ for (const [name, url, sections] of storeSections) {
 }
 // Changing stock is a lookup aid. No listing price or inferred sale is stored here.
 const craftShop = 'https://helloarthatchery.com/products/';
+const maternityShop = 'https://mommystradingpost.com/collections/maternity-clothing';
 const inventories = [
+  [
+    'Mommy’s Trading Post · CA',
+    maternityShop,
+    ['DVX-00469', 'DVX-00470', 'DVX-00474', 'DVX-00479', 'DVX-00486', 'DVX-00488', 'DVX-00497']
+      .filter(id => specialtyClothes.has(id)),
+    'Look for the same garment in the maternity section. Skip bundles and new stock.',
+  ],
   [
     'Hello Art Hatchery · Circular knitting needles',
     craftShop + 'boye-aluminum-circular-knitting-needles-1',
@@ -1335,7 +1400,7 @@ for (const [name, url, ids, note] of inventories) {
     const surplus = url.startsWith('https://surplus.ucsd.edu/');
     const listing = {
       name: note ? name : name + ' · inventory', url, historical: false, inventory: true, note,
-      surplus, online: surplus || url.startsWith('https://erecycleronline.com/') || url.startsWith(craftShop),
+      surplus, online: surplus || url === maternityShop || url.startsWith('https://erecycleronline.com/') || url.startsWith(craftShop),
     };
     if (note) storesById.get(id).unshift(listing);
     else storesById.get(id).push(listing);
@@ -1356,7 +1421,7 @@ function listPriority(id) {
 function listLink(list) {
   return '<a href="' + esc(list.url) + '" target="_blank" rel="noreferrer">' +
     esc(list.name) + (list.historical ? ' · January 2025 list' : '') +
-    (list.term && !list.url.startsWith(echoBoutique) ? ' · ' + esc(list.term) : '') + ' ↗</a>';
+    (list.term && !list.url.startsWith(echoBoutique) ? ' · ' + esc(list.term) : '') + '&nbsp;↗</a>';
 }
 function matchingStores(id, example) {
   const styles = appliances.get(id);
@@ -1392,6 +1457,8 @@ function storeLinks(i, example) {
   return (
     '<div class="storeLinks">' + (shopGroup ? '<strong>Shop asking prices</strong><br>' : '') + examples.join('') +
     (links.length ? '<strong>What shops ask</strong><br>' + links.slice(0, 2).join('<br>') : '') +
+    (sources.some(s => s.term === 'Maternity Tops and Pants')
+      ? '<p>Use the shared row for plain maternity tops and pants. Jeans and sweaters have separate rows.</p>' : '') +
     (links.length > 2
       ? '<details><summary>More sources (' + (links.length - 2) + ')</summary>' +
         links.slice(2).join('<br>') + '</details>'
@@ -1556,6 +1623,7 @@ function openDetail(i, parent = null, example = null, reviewing = false) {
     ${['Sony PSP 1000', 'Sony PSP 2000'].includes(example?.terms)
       ? '<p class="caption">We removed a report with possible imports. Check the region and working condition of each sale.</p>' : ''}
     ${example?.report ? systemLinks(example) : salesOptions(i, example)}
+    ${specialtyClothes.has(i.id) ? '<p class="caption">Check that Used and Sold are selected. Skip new pieces and mixed lots.</p>' : ''}
     ${choices && !example?.report ? '<p class="caption">On eBay, check that Used and Sold are still selected. Match the date of your gift. Shipping may be extra and accepted offers can be lower.</p>' : ''}
     ${modelsByItem.has(i.id) && !hardwareIds.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
     ${choices ? '' : styles ? '<p>Favor a similar local sale near your donation date. Check what the buyer paid.</p>' :
