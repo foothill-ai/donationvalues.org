@@ -61,7 +61,47 @@ const extras = {
   'DV-00921': 'instant pot duo',
   'DV-01421': 'denim pants',
 };
+// Match whole clothing names only, outside the prefix index and the brand search.
+// Keep specialty, quantity and size words. A child’s size is not an infant size.
+const clothingNames = new Map();
+function indexClothing(item) {
+  if (sectionFor(item) !== 'clothing' && item.group_id !== 'CHA' && item.id !== 'DV-01881') return;
+  const name = norm(item.name);
+  const age = name.startsWith('kids ') ? 'kids'
+    : /^(baby |infant |crib shoes$)/.test(name) ? 'baby'
+    : name.startsWith('toddler ') ? 'toddler' : 'adult';
+  const type = name.replace(/^(kids|baby|infant|toddler) /, '');
+  const forms = [type];
+  if (!type.endsWith('s')) forms.push(type.replace(/([^aeiou])y$/, '$1ie') + 's');
+  if (type === 'dress') forms.push('dresses');
+  if (type === 'tshirt') forms.push('tee', 'tees', 'tee shirt', 'tee shirts');
+  if (type === 'sneakers') forms.push('athletic shoes');
+  if (type === 'winter hat') forms.push('stocking hat');
+  if (type === 'cowboy hat') forms.push('western hat');
+  if (type === 'house slippers') forms.push('slippers');
+  for (const form of forms) {
+    clothingNames.set(age + ' ' + form, item.id);
+    // A short list avoids swapping distinct items like shirt dresses and dress shirts.
+    const reverse = form.match(/^(\w+) (boots|pants|shoes|shorts|sweater|shirt)$/);
+    if (reverse && form !== 'dress shirt') clothingNames.set(age + ' ' + reverse[2] + ' ' + reverse[1], item.id);
+  }
+}
+const ambiguousTee = /^baby tees?$/;
+function clothingMatch(q) {
+  if (ambiguousTee.test(q)) return;
+  const words = q.split(' ');
+  for (const [age, qualifier] of [
+    ['kids', /^(kids?|childs?|childrens?|boys?|girls?|youth)$/],
+    ['baby', /^(babys?|babies|infants?)$/],
+    ['toddler', /^toddlers?$/],
+    ['adult', /^(adults?|mens?|womens?|ladies)$/],
+  ]) {
+    if (qualifier.test(words[0])) return clothingNames.get(age + ' ' + words.slice(1).join(' '));
+    if (qualifier.test(words.at(-1))) return clothingNames.get(age + ' ' + words.slice(0, -1).join(' '));
+  }
+}
 for (const i of items) {
+  indexClothing(i);
   const words = norm(
     [
       i.name,
@@ -167,7 +207,8 @@ function guideQueries(input, q) {
   const [, before, a, b, after] = alternatives;
   return [q, norm(before + a + after), norm(before + b + after)];
 }
-function guideRank(item, queries) {
+function guideRank(item, queries, clothingId) {
+  if (item.id === clothingId) return [item, 0, 0];
   const title = Math.min(...queries.map((q) =>
     q && item.aliases.includes(q) ? 0 : matchScore(item.name, q)));
   const terms = Math.min(...queries.map((q) => matchScore(item.words, q)));
@@ -283,12 +324,13 @@ function render() {
     .sort((a, b) => a[1] - b[1]);
   const prices = scores.map(([b]) => byId.get(b.item_id));
   const queries = guideQueries($('q').value, q);
+  const clothingId = clothingMatch(q);
   const notes =
     (q || section) && !filter
       ? items
           .filter((x) => !section || sectionFor(x) === section)
           .map((x) => byId.get(x.id))
-          .map((x) => guideRank(x, queries))
+          .map((x) => guideRank(x, queries, clothingId))
           .filter((x) => x[1] < 99 || x[2] < 99)
           .sort(
             (a, b) =>
@@ -323,18 +365,24 @@ function render() {
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
   $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
+  const guidance = clothingId
+    ? 'Match the size, cut and wear. Check how many pieces the price covers.'
+    : 'Choose an item for sales searches and comparison tips. Store lists show asking prices.';
+  const noMatch = ambiguousTee.test(q)
+    ? 'For an adult cut, try “adult T-shirt.” For a baby size, try “infant T-shirt.”'
+    : 'Try a shorter name or another spelling. Try the everyday name, like jeans or a toaster.';
   $('notes').innerHTML =
     filter && !n
       ? '<p>Try searching across all categories.</p>'
       : notes.length
         ? (n ? '<h3>Item guide</h3>' : '') +
-          '<p class="context">Choose an item for sales searches and comparison tips. Store lists show asking prices.</p>' +
+          '<p class="context">' + guidance + '</p>' +
           '<div class="unpriced">' +
           notes.slice(0, noteLimit).map(card).join('') +
           '</div>' +
           (notes.length > noteLimit ? '<button class="back" id="moreNotes">Show more items</button>' : '')
         : !n
-          ? '<p>Try a shorter name or another spelling. Try the everyday name, like jeans or a toaster.</p>'
+          ? '<p>' + noMatch + '</p>'
           : '';
   if ($('moreNotes'))
     $('moreNotes').onclick = () => {
