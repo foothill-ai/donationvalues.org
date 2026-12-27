@@ -684,7 +684,7 @@ function systemLinks(example) {
     '<div class="systemLinks"><a href="' + esc(example.report) + '" target="_blank" rel="noopener noreferrer">' +
     'US used prices on Price Atlas ↗</a><a href="' + soldUrl(example.terms) + '" target="_blank" rel="noopener noreferrer">' +
     'Sold listings on eBay ↗</a></div>' +
-    '<p class="caption">Price Atlas is independent. Its 90-day figures exclude shipping and may include dealer warranties.</p>';
+    '<p class="caption">Price Atlas is independent. Its 90-day figures exclude shipping and may include dealer warranties. Check for imports. Link checked Dec 26, 2026.</p>';
 }
 function comparisonPicker(id, example) {
   const group = comparisonChoices.get(id);
@@ -1400,7 +1400,14 @@ function differentSearch(id, example) {
 function separateDraft(id, example) {
   return drafts.has(id) && differentSearch(id, example);
 }
-function openDetail(i, parent = null, example = null) {
+function inPeriod(item, date) {
+  if (!date) return true;
+  if (cameraReports.has(item.id)) return date >= cameraIndex.attribution.updated && date <= '2026-12-31';
+  if (!item.b) return true;
+  const age = (Date.parse(date) - Date.parse(item.b.date_checked)) / 86400000;
+  return age >= 0 && age < 90 && date <= '2026-12-31';
+}
+function openDetail(i, parent = null, example = null, reviewing = false) {
   const choices = comparisonChoices.get(i.id);
   const styles = appliances.get(i.id);
   if (!example && styles?.length === 1) example = styles[0];
@@ -1410,20 +1417,22 @@ function openDetail(i, parent = null, example = null) {
   const camera = cameraReports.get(i.id);
   $('kind').textContent = camera ? 'Camera · October 2026' : b ? tags[b.type][0] + ' · Used' : 'Item guide';
   const pair = b?.type === 'Jeans' || i.id === 'DV-01421';
-  $('keep').hidden = differentSearch(i.id, example);
+  $('estimate').hidden = reviewing;
+  $('returnEstimate').hidden = !reviewing;
+  $('keep').hidden = reviewing || differentSearch(i.id, example);
+  const eligible = !reviewing || inPeriod(i, $('day').value);
   $('keep').textContent = booked.has(i.id) ? 'Remove bookmark' : 'Save for later';
   $('estimate').textContent = drafts.has(i.id) && !separateDraft(i.id, example) ? 'Continue estimate →' : 'Set my estimate →';
-  const stores = storeLinks(i, example);
+  const stores = reviewing && !example && styles?.length > 1 ? '' : storeLinks(i, example);
   $('detailContent').innerHTML = `
     ${parent ? '<button class="back" id="returnToType">← Back to ' + esc(parent.name) + '</button>' : ''}
     <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
     ${recallCheck(i.id)}
-    ${brandOptions(i)}
-    ${applianceChoice(i, example)}
-    ${comparisonPicker(i.id, example)}
-    ${hasModelPicker(i.id) ? cameraOptions() : ''}
-    ${camera ? cameraSummary(camera) : ''}
-    ${
+    ${reviewing ? '' : brandOptions(i) + applianceChoice(i, example) + comparisonPicker(i.id, example)}
+    ${reviewing && example ? '<strong>' + esc(example.terms) + '</strong>' : ''}
+    ${!reviewing && hasModelPicker(i.id) ? cameraOptions() : ''}
+    ${camera && eligible ? cameraSummary(camera) : ''}
+    ${!eligible ? '<p class="note">This comparison doesn’t cover your donation date. Look for a sale closer to it.</p>' :
       b
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
     <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>
@@ -1437,6 +1446,8 @@ function openDetail(i, parent = null, example = null) {
     <h3>What to compare</h3>
     <p>${camera ? 'Check the lens, zoom, flash and screen. Match wear and included batteries, charger and accessories. Skip bundles or cameras sold for parts.' : esc(example?.check || tip(i))}</p>
     ${i.id === 'DV-01956' && example ? '<p><a href="https://www.lego.com/en-us/service/building-instructions" target="_blank" rel="noopener noreferrer">Check the LEGO instructions ↗</a></p>' : ''}
+    ${['Sony PSP 1000', 'Sony PSP 2000'].includes(example?.terms)
+      ? '<p class="caption">We removed a report with possible imports. Check the region and working condition of each sale.</p>' : ''}
     ${example?.report ? systemLinks(example) : salesOptions(i, example)}
     ${choices && !example?.report ? '<p class="caption">On eBay, check that Used and Sold are still selected. Match the date of your gift. Shipping may be extra and accepted offers can be lower.</p>' : ''}
     ${modelsByItem.has(i.id) && !hardwareIds.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
@@ -1444,7 +1455,7 @@ function openDetail(i, parent = null, example = null) {
       '<p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>'}
     ${choices && example && stores ? '<p class="caption">These shops list the general category. Check whether the same model or edition is included.</p>' : ''}
     ${example ? stores : ''}
-    ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
+    ${b && eligible ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     ${choices ? comparisonAdvice(i.id) : styles
       ? '<details><summary>How do I choose between prices?</summary><p>A local buyer picked up a used machine like yours. A dealer offers the same model with delivery and a warranty. If you donated just the machine, give the local sale more weight.</p></details>'
@@ -1522,7 +1533,12 @@ function soldUrl(terms) {
   link.searchParams.set('LH_ItemCondition', '3000');
   return esc(link.href);
 }
-$('dismiss').onclick = () => $('detail').close();
+$('dismiss').onclick = $('returnEstimate').onclick = () => $('detail').close();
+$('reviewPrices').onclick = () => {
+  if (!current || demo) return;
+  $('reviewPrices').focus({ preventScroll: true });
+  openDetail(current, null, currentExample, true);
+};
 $('keep').onclick = () => {
   toggle(shown.id, shownExample);
   $('detail').close();
@@ -1567,6 +1583,8 @@ function reset() {
   demo = false;
   edit = -1;
   $('form').reset();
+  $('guidance').textContent = $('middle').textContent = $('inspect').textContent = '';
+  $('goToAmount').hidden = $('saleMath').hidden = true;
   $('day').value = '';
   $('why').value = '';
   $('optional').open = false;
@@ -1634,7 +1652,8 @@ function start(item, practice = false, idx = -1, example = null) {
   $('savedSearch').textContent = currentExample ? 'Comparison search · ' + currentExample.terms : '';
   $('savedSearch').hidden = !currentExample;
   $('demoLabel').hidden = !demo;
-  $('back').textContent = '← Back to prices';
+  $('reviewPrices').hidden = demo;
+  $('back').textContent = '← Find another item';
 
   $('day').value = old?.date || '';
   if (!demo) (old?.examples || []).forEach(addExample);
@@ -1660,6 +1679,7 @@ $('form').addEventListener(
   true,
 );
 function addExample(v = {}) {
+  $('sameMatch').checked = false;
   const box = document.createElement('div');
   box.className = 'entry';
   box.innerHTML =
@@ -1704,6 +1724,7 @@ function addExample(v = {}) {
     box.querySelector('.' + cl).value = v[key] ?? '';
   box.querySelector('.remove').onclick = () => {
     box.remove();
+    $('sameMatch').checked = false;
     dirty = true;
     update();
     $('more').focus();
@@ -1734,6 +1755,7 @@ let scaleKey = '',
   hi = 0,
   dragging = false;
 function choose(c) {
+  $('sameMatch').checked = false;
   if (!Number.isFinite(c) || c <= 0 || c > 99999999) return;
   $('amount').value = field(Math.round(c));
   $('amount').setCustomValidity('');
@@ -1871,18 +1893,68 @@ function compare(refs, val) {
         ? short(val - high) + ' above ' + short(high)
         : 'Between ' + short(low) + ' and ' + short(high);
 }
+// Arithmetic on the donor's own examples only. Never infer an amount or mix in a receipt.
+function saleCheck(sales, date, today) {
+  if (!date) return 'Add your donation date to compare these sales.';
+  if (date < '2026-01-01' || date > '2026-12-31' || date > today)
+    return 'Check your donation date. Use a 2026 date through today.';
+  const seenNotes = new Set(), seenPrices = new Set();
+  for (const s of sales) {
+    if (!cents(s.price) || !s.date || !s.note)
+      return 'Finish the price, date and source note for each sale to compare them.';
+    const age = (Date.parse(date) - Date.parse(s.date)) / 86400000;
+    if (!Number.isFinite(age) || age < 0 || age >= 90)
+      return 'For this calculation, each sale must be in the 90 days ending on your donation date.';
+    const note = s.note.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const price = s.date + '/' + cents(s.price);
+    if (!note || seenNotes.has(note) || seenPrices.has(price))
+      return 'These sales may overlap. Count each sale once. You can still enter your own estimate.';
+    seenNotes.add(note);
+    seenPrices.add(price);
+  }
+  return '';
+}
+function updateSaleMath(all, date) {
+  const sales = all.filter((s) => s.source === '1');
+  const check = $('sameMatch');
+  $('middle').textContent = '';
+  $('saleMath').hidden = true;
+  $('goToAmount').hidden = true;
+  if (demo || sales.length < 2) {
+    check.checked = false;
+    return;
+  }
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const warning = saleCheck(sales, date, today);
+  $('guidance').hidden = false;
+  const question = sales.length === 2 ? 'Show the midpoint of your two sales?' : 'Show the median of your three sales?';
+  $('guidance').textContent = warning || question + (sales.length < all.length ? ' Only similar sales count.' : '');
+  if (warning) {
+    check.checked = false;
+    return;
+  }
+  $('saleMath').hidden = false;
+  if (!check.checked) return;
+  $('goToAmount').hidden = false;
+  const amounts = sales.map((s) => cents(s.price)).sort((a, b) => a - b);
+  const [a, b] = amounts;
+  $('middle').textContent = amounts.length === 2
+    ? 'Midpoint of your two sales · (' + short(a) + ' + ' + short(b) + ') ÷ 2 = ' +
+      short(Math.round((a + b) / 2)) + ((a + b) % 2 ? ' (rounded to the nearest cent)' : '')
+    : 'Median of your three sales · ' + amounts.map(short).join(', ') + '. The middle price is ' + short(b) + '.';
+}
 function update() {
   const d = $('day').value;
-  const age = brand && d ? (Date.parse(d) - Date.parse(brand.date_checked)) / 86400000 : 0;
   $('inspect').textContent = demo
     ? 'Two slices · Works well · Light wear'
     : cameraReports.has(current?.id)
-      ? d && (d < cameraIndex.attribution.updated || d > '2026-12-31')
+      ? !inPeriod(current, d)
         ? 'Skip the camera comparison for this date. Look for sales closer to your donation.'
         : 'Choose your own estimate. Compare only working cameras donated Oct 14–Dec 31, 2026.'
     : !brand
-      ? 'No price on file. Enter your own estimate or save a draft.'
-      : age < 0 || age >= 90 || !Number.isFinite(age)
+      ? currentExample?.report ? 'Check the version and dates before choosing a value.' : 'Enter your own estimate or save a draft.'
+      : !inPeriod(current, d)
         ? 'No resale comparison for this donation date.'
         : 'eBay · ' +
           priceRange(brand) +
@@ -1912,6 +1984,7 @@ function update() {
       : paid.length
         ? 'Favor the closest sale, whether higher or lower. If they match equally well, start in the middle. Check for duplicate sales first.'
         : 'A tag or listing shows an asking price. Keep a photo and note how closely the item matched.';
+  updateSaleMath(all, d);
   $('more').hidden = all.length >= 3;
   for (const row of $('examples').children) {
     row.querySelector('.remove').hidden = false;
@@ -1935,9 +2008,14 @@ function update() {
 }
 $('form').oninput = (e) => {
   if (e.target === $('slider')) return;
+  if (e.target !== $('sameMatch')) $('sameMatch').checked = false;
   e.target.setCustomValidity('');
   dirty = true;
   update();
+};
+$('goToAmount').onclick = () => {
+  $('amount').focus();
+  $('amount').scrollIntoView({ block: 'center' });
 };
 $('amount').onfocus = (e) => e.target.select();
 $('slider').onpointerdown = () => {

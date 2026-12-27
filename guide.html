@@ -9,7 +9,7 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="donor.css?v=43" />
+    <link rel="stylesheet" href="donor.css?v=44" />
     <script defer src="data/guide-2026-p03.js"></script>
     <script defer src="data/browse-2026-p31.js"></script>
     <script defer src="data/matching-2026-p32.js"></script>
@@ -18,10 +18,10 @@
     <script defer src="data/children-2026-p36.js"></script>
     <script defer src="data/music-2026-p37.js"></script>
     <script defer src="data/games-sports-2026-p42.js"></script>
-    <script defer src="data/consoles-2026-p43.js"></script>
+    <script defer src="data/consoles-2026-p44.js"></script>
     <script defer src="data/appliances-2026-p41.js"></script>
     <script defer src="data/cameras-2026-10/index.js"></script>
-    <script defer src="donor.js?v=43"></script>
+    <script defer src="donor.js?v=44"></script>
     <title>DonationValues.org · Estimate the value of donated items</title>
   </head>
   <body>
@@ -174,7 +174,7 @@
           <div class="wrap">
             <img src="assets/donation-box.webp" alt="" />
             <div class="introCopy">
-              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 43</span></div>
+              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 44</span></div>
               <h1>What was your<br />donation <em>worth?</em></h1>
               <p class="purpose">
                 Estimate the value of your donations for your tax return. Compare used prices, choose your own
@@ -259,7 +259,7 @@
           <summary>Wrong match or broken link?</summary>
           <p>Tell us what needs fixing. You can mention item <b id="feedbackId"></b>.</p>
           <p>GitHub reports are public and require an account. Leave out receipts, tax records and personal details.</p>
-          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2043%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
+          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2044%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
         </details>
       </template>
       <dialog id="detail" aria-labelledby="detailName">
@@ -271,6 +271,7 @@
         <div class="row actions">
           <button class="primary" id="estimate">Set my estimate →</button
           ><button class="back" id="keep">Save for later</button>
+          <button type="button" class="primary" id="returnEstimate" hidden>Back to my estimate</button>
         </div>
       </dialog>
       <section id="item" hidden class="content">
@@ -303,6 +304,7 @@
             <h2 id="title" tabindex="-1"></h2>
             <p id="savedSearch" hidden></p>
             <p id="inspect"></p>
+            <button type="button" class="back" id="reviewPrices" aria-haspopup="dialog" hidden>Review prices</button>
           </div>
         </div>
         <form autocomplete="off" id="form">
@@ -376,6 +378,13 @@
               <div id="examples"></div>
               <button class="back" type="button" id="more">＋ Add a comparison</button>
               <p id="guidance" role="status" hidden></p>
+              <div id="saleMath" hidden>
+                <label><input type="checkbox" id="sameMatch" aria-describedby="guidance" />
+                  These are separate sales of one item each. They match mine equally well in timing and condition.
+                </label>
+                <p role="status" id="middle"></p>
+                <button type="button" class="back" id="goToAmount" hidden>↑ Return to my estimate</button>
+              </div>
             </details>
             <p class="hint" id="duty">
               You’re responsible for supporting your estimate. Keep your receipt, photos and price evidence.
@@ -406,7 +415,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>2026 pre-release 43 · No account. Entries stay in this tab.</span>
+      <span>2026 pre-release 44 · No account. Entries stay in this tab.</span>
       <span
         ><a target="_blank" rel="noopener" href="index.html">Checklist &amp; home</a> ·
         <a href="methodology.html" target="_blank" rel="noopener">Our method</a> ·

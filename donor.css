@@ -2370,3 +2370,30 @@ footer a,
   border-radius: 10px;
   font-weight: 700;
 }
+#reviewPrices {
+  padding: 8px 0;
+  min-height: 44px;
+}
+#saleMath label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+  cursor: pointer;
+}
+#sameMatch {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  flex: none;
+  margin: 1px 0;
+  accent-color: var(--pine);
+}
+#middle:not(:empty) {
+  margin: 14px 0;
+  padding: 12px;
+  border-left: 3px solid var(--pine);
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+}
