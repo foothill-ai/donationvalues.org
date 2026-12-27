@@ -655,6 +655,37 @@ if (comparisonChoices.size) {
   }
   for (const name of ['lego', 'legos', 'lego blocks', 'lego bricks']) broadQueries.set(name, catalogId(1956));
 }
+// The report belongs only to the full preset, never to a model family or accessory.
+const hardwareIds = new Set();
+if (typeof consoleSearches !== 'undefined') {
+  for (const [key, names] of consoleFamilies) {
+    for (const name of names) broadQueries.set(norm(name), catalogId(key));
+  }
+  for (const [key, label, tip, searches] of consoleSearches) {
+    const id = catalogId(key);
+    hardwareIds.add(id);
+    const options = [...(modelsByItem.get(id) || [])];
+    for (const [terms, check, ...aliases] of searches) {
+      const preset = { id, terms, check };
+      indexExample(preset, aliases);
+      options.push(preset);
+    }
+    for (const preset of options) {
+      preset.scoped = true;
+      preset.report = consoleReports[preset.terms];
+    }
+    options.sort((a, b) => a.terms.localeCompare(b.terms, 'en-US', { numeric: true }));
+    itemTips.set(id, tip);
+    comparisonChoices.set(id, { label, options });
+  }
+}
+function systemLinks(example) {
+  return '<p class="caption">Check the version and sale dates. Recent sales may be later than your gift. Skip ads and bundles.</p>' +
+    '<div class="systemLinks"><a href="' + esc(example.report) + '" target="_blank" rel="noopener noreferrer">' +
+    'US used prices on Price Atlas ↗</a><a href="' + soldUrl(example.terms) + '" target="_blank" rel="noopener noreferrer">' +
+    'Sold listings on eBay ↗</a></div>' +
+    '<p class="caption">Price Atlas is independent. Its 90-day figures exclude shipping and may include dealer warranties.</p>';
+}
 function comparisonPicker(id, example) {
   const group = comparisonChoices.get(id);
   if (!group?.label) return '';
@@ -1329,6 +1360,7 @@ function salesOptions(item, example) {
   }
   const general = '<p><a href="' + soldSearch(item) + '" rel="noopener noreferrer" target="_blank">' +
     (musicIds.has(item.id) ? 'eBay sold listings for ' : 'Check sold listings for ') + esc(item.name) + ' ↗</a></p>';
+  if (hardwareIds.has(item.id)) return general;
   const gear = gearByItem.get(item.id);
   if (gear) {
     const choices = gear.filter((g) => norm(g.terms) !== norm(item.name));
@@ -1405,9 +1437,9 @@ function openDetail(i, parent = null, example = null) {
     <h3>What to compare</h3>
     <p>${camera ? 'Check the lens, zoom, flash and screen. Match wear and included batteries, charger and accessories. Skip bundles or cameras sold for parts.' : esc(example?.check || tip(i))}</p>
     ${i.id === 'DV-01956' && example ? '<p><a href="https://www.lego.com/en-us/service/building-instructions" target="_blank" rel="noopener noreferrer">Check the LEGO instructions ↗</a></p>' : ''}
-    ${salesOptions(i, example)}
-    ${choices ? '<p class="caption">On eBay, check that Used and Sold are still selected. Match the date of your gift. Shipping may be extra and accepted offers can be lower.</p>' : ''}
-    ${modelsByItem.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
+    ${example?.report ? systemLinks(example) : salesOptions(i, example)}
+    ${choices && !example?.report ? '<p class="caption">On eBay, check that Used and Sold are still selected. Match the date of your gift. Shipping may be extra and accepted offers can be lower.</p>' : ''}
+    ${modelsByItem.has(i.id) && !hardwareIds.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
     ${choices ? '' : styles ? '<p>Favor a similar local sale near your donation date. Check what the buyer paid.</p>' :
       '<p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>'}
     ${choices && example && stores ? '<p class="caption">These shops list the general category. Check whether the same model or edition is included.</p>' : ''}

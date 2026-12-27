@@ -2358,3 +2358,15 @@ footer a,
   color: var(--pine);
   font-weight: 600;
 }
+.systemLinks {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.systemLinks a {
+  padding: 12px 14px;
+  color: var(--pine);
+  background: var(--leaf);
+  border-radius: 10px;
+  font-weight: 700;
+}
