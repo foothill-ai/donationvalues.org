@@ -493,7 +493,8 @@ audiences.adult = [['men’s', 'men'], ...audiences.women];
 const garments = typeof clothingExamples === 'undefined' ? [] : clothingExamples;
 const otherNames = new Map([['chinos', 'khakis'], ['khakis', 'chinos'],
   ['chino shorts', 'khaki shorts'], ['khaki shorts', 'chino shorts']]);
-for (const [group, key, name, check, variants] of garments) {
+const styles = typeof childStyles === 'undefined' ? [] : childStyles;
+for (const [group, key, name, check, variants] of [...garments, ...styles]) {
   for (const [label, ...aliases] of audiences[group]) {
     const terms = label + ' ' + name;
     const forms = [label, ...aliases].flatMap((who) =>
@@ -501,6 +502,14 @@ for (const [group, key, name, check, variants] of garments) {
     const other = otherNames.get(name);
     indexExample({ id: catalogId(key), terms, check, alternate: other && label + ' ' + other }, forms);
   }
+}
+const gearByItem = new Map();
+for (const [key, terms, check, aliases] of typeof childGear === 'undefined' ? [] : childGear) {
+  const id = catalogId(key);
+  const example = { id, terms, check };
+  indexExample(example, aliases);
+  if (!gearByItem.has(id)) gearByItem.set(id, []);
+  gearByItem.get(id).push(example);
 }
 // Wheel sizes are not frame sizes. Don't drop model, gear or accessory words.
 const childBike = 'DVX-00221';
@@ -1096,6 +1105,12 @@ function salesOptions(item, example) {
   }
   const general = '<p><a href="' + soldSearch(item) + '" rel="noopener noreferrer" target="_blank">' +
     'Check sold listings for ' + esc(item.name) + ' ↗</a></p>';
+  const gear = gearByItem.get(item.id);
+  if (gear) {
+    const choices = gear.filter((g) => norm(g.terms) !== norm(item.name));
+    if (choices.length) return general + '<details><summary>Find a closer match</summary>' +
+      choices.map((g) => '<p>' + exampleLink(g) + '<br>' + esc(g.check) + '</p>').join('') + '</details>';
+  }
   const models = modelsByItem.get(item.id);
   if (models) {
     return general + '<details><summary>Check sales by model</summary>' +
@@ -1106,7 +1121,10 @@ function salesOptions(item, example) {
       esc(narrowerSearch.get(item.id)) + ' ↗</a></p>'
     : '');
 }
-function bikeCheck(id) {
+function recallCheck(id) {
+  if (gearByItem.has(id))
+    return '<p class="bikeCheck"><a rel="noreferrer" target="_blank" href="https://www.cpsc.gov/Recalls">Check recalls ↗</a>' +
+      ' by brand and model. We haven’t checked your item. Ask the charity what it accepts.</p>';
   const child = id === 'DVX-00221';
   if (!child && !['DV-00581', 'DV-00582', 'DV-00583', 'DV-00584', 'DV-00585', 'DV-00586'].includes(id))
     return '';
@@ -1130,7 +1148,7 @@ function openDetail(i, parent = null, example = null) {
   $('detailContent').innerHTML = `
     ${parent ? '<button class="back" id="returnToType">← Back to ' + esc(parent.name) + '</button>' : ''}
     <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
-    ${bikeCheck(i.id)}
+    ${recallCheck(i.id)}
     ${brandOptions(i)}
     ${
       b
