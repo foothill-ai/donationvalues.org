@@ -167,12 +167,14 @@ const sorted = [...brands].sort(
       (featured.includes(b.item_id) ? featured.indexOf(b.item_id) : 100) || a.name.localeCompare(b.name),
 );
 const drafts = new Map(),
-  booked = new Set(),
+  // One bookmark per catalog item. Keep only its public preset, never the query.
+  booked = new Map(),
   perPage = 12;
 let filter = '',
   priceLimit = perPage,
   noteLimit = 5,
   shown = null,
+  shownExample = null,
   lastScroll = 0,
   backFocus = null;
 const categories = Object.keys(tags);
@@ -373,7 +375,7 @@ function render() {
     : 'Choose an item for sales searches and comparison tips. Store lists show asking prices.';
   const noMatch = ambiguousTee.test(q)
     ? 'For an adult cut, try “adult T-shirt.” For a baby size, try “infant T-shirt.”'
-    : 'Try a shorter name or another spelling. Try the everyday name, like jeans or a toaster.';
+    : 'Try the item name alone, like jeans or a toaster. For clothing, try “girls’ cargo pants” without a size or brand.';
   $('notes').innerHTML =
     filter && !n
       ? '<p>Try searching across all categories.</p>'
@@ -446,12 +448,12 @@ function refreshMarks() {
     el.setAttribute('aria-pressed', String(booked.has(el.dataset.mark)));
   $('count').textContent = entries.reduce((v, x) => v + x.qty, 0) + booked.size;
 }
-function toggle(id) {
+function toggle(id, example = null) {
   if (booked.has(id)) {
     if (drafts.has(id) && !confirm('Remove this bookmark and its saved notes?')) return;
     drafts.delete(id);
     booked.delete(id);
-  } else booked.add(id);
+  } else booked.set(id, example);
   refreshMarks();
   if (!$('record').hidden) list();
 }
@@ -477,6 +479,27 @@ for (const [key, type, check, variants = []] of beddingExamples) {
       [size, ...synonyms].flatMap((s) => [s + ' ' + name, s + ' size ' + name, name + ' ' + s]),
     );
     indexExample({ id: catalogId(key), terms: size + ' ' + type, check }, aliases);
+  }
+}
+// Expand only known garments for explicitly named audiences. Don't strip extra
+// words such as "maternity", a size, or the number of pieces to force a result.
+const audiences = {
+  kids: [['kids', 'kid', 'child', 'children', 'childrens', 'youth'], ['boys', 'boy'], ['girls', 'girl']],
+  baby: [['baby', 'infant', 'infants']],
+  women: [['women’s', 'women', 'ladies']],
+};
+audiences.adult = [['men’s', 'men'], ...audiences.women];
+// The previous guide HTML can remain cached during a release.
+const garments = typeof clothingExamples === 'undefined' ? [] : clothingExamples;
+const otherNames = new Map([['chinos', 'khakis'], ['khakis', 'chinos'],
+  ['chino shorts', 'khaki shorts'], ['khaki shorts', 'chino shorts']]);
+for (const [group, key, name, check, variants] of garments) {
+  for (const [label, ...aliases] of audiences[group]) {
+    const terms = label + ' ' + name;
+    const forms = [label, ...aliases].flatMap((who) =>
+      [name, ...variants].map((style) => who + ' ' + style));
+    const other = otherNames.get(name);
+    indexExample({ id: catalogId(key), terms, check, alternate: other && label + ' ' + other }, forms);
   }
 }
 const itemTips = new Map();
@@ -1037,7 +1060,12 @@ function exampleLink(example) {
     esc(example.terms) + ' ↗</a>';
 }
 function salesOptions(item, example) {
-  if (example) return '<p>Check sold listings for ' + exampleLink(example) + '</p>';
+  if (example) {
+    const alternate = example.alternate
+      ? ' Also try ' + exampleLink({ terms: example.alternate }) + ' if the cut and fabric match.'
+      : '';
+    return '<p>Check sold listings for ' + exampleLink(example) + alternate + '</p>';
+  }
   const general = '<p><a href="' + soldSearch(item) + '" rel="noopener noreferrer" target="_blank">' +
     'Check sold listings for ' + esc(item.name) + ' ↗</a></p>';
   const models = modelsByItem.get(item.id);
@@ -1052,6 +1080,7 @@ function salesOptions(item, example) {
 }
 function openDetail(i, parent = null, example = null) {
   shown = i;
+  shownExample = example;
   const b = i.b;
   $('kind').textContent = b ? tags[b.type][0] + ' · Used' : 'Item guide';
   const pair = b?.type === 'Jeans' || i.id === 'DV-01421';
@@ -1143,26 +1172,29 @@ function soldUrl(terms) {
 }
 $('dismiss').onclick = () => $('detail').close();
 $('keep').onclick = () => {
-  toggle(shown.id);
+  toggle(shown.id, shownExample);
   $('detail').close();
 };
 $('estimate').onclick = () => {
   $('detail').close();
-  start(shown);
+  start(shown, false, -1, shownExample);
 };
 for (const container of ['start', 'saved'])
   $(container).addEventListener('click', (e) => {
     const mark = e.target.closest('[data-mark]'),
       op = e.target.closest('[data-open]');
-    if (mark) toggle(mark.dataset.mark);
-    if (op) {
+    if (!mark && !op) return;
+    const id = mark ? mark.dataset.mark : op.dataset.open;
+    const preset = container === 'start' ? examplesByQuery.get(norm($('q').value)) : booked.get(id);
+    const example = preset?.id === id ? preset : null;
+    if (mark) toggle(id, example);
+    else {
       backFocus = op;
-      const item = byId.get(op.dataset.open);
-      const example = container === 'start' && examplesByQuery.get(norm($('q').value));
-      openDetail(item, null, example?.id === item.id ? example : null);
+      openDetail(byId.get(id), null, example);
     }
   });
 let current = null,
+  currentExample = null,
   demo = false,
   edit = -1,
   entries = [],
@@ -1178,6 +1210,7 @@ function reset() {
   if (dirty && !demo && !confirm('Discard this unfinished item? Your list will stay here.')) return false;
   dirty = false;
   current = null;
+  currentExample = null;
   demo = false;
   edit = -1;
   $('form').reset();
@@ -1192,6 +1225,7 @@ function reset() {
   $('sum').textContent = '—';
   $('examples').replaceChildren();
   $('title').textContent = '';
+  $('savedSearch').textContent = '';
   $('saved').replaceChildren();
   $('summary').replaceChildren();
   $('rows').replaceChildren();
@@ -1224,11 +1258,12 @@ $('sample').onclick = () => {
   $('info').close();
   start(byId.get('DV-00901'), true);
 };
-function start(item, practice = false, idx = -1) {
+function start(item, practice = false, idx = -1, example = null) {
   if (!$('start').hidden) lastScroll = scrollY;
   if (!reset()) return;
   const old = idx >= 0 ? entries[idx] : practice ? null : drafts.get(item.id);
   current = item;
+  currentExample = practice || idx >= 0 ? null : booked.get(item.id) || example;
   demo = practice;
   edit = idx;
   $('editGrade').hidden = demo;
@@ -1242,6 +1277,8 @@ function start(item, practice = false, idx = -1) {
   $('cancel').hidden = demo;
   brand = old?.brand || item.b || null;
   $('title').textContent = item.name;
+  $('savedSearch').textContent = currentExample ? 'Comparison search · ' + currentExample.terms : '';
+  $('savedSearch').hidden = !currentExample;
   $('demoLabel').hidden = !demo;
   $('back').textContent = '← Back to prices';
 
@@ -1615,7 +1652,7 @@ $('draft').onclick = () => {
     why: $('why').value.trim(),
     examples: data(),
   });
-  booked.add(current.id);
+  booked.set(current.id, currentExample);
   dirty = false;
   reset();
   list();
@@ -1730,10 +1767,11 @@ function list() {
   $('clear').hidden = $('forget').hidden = !entries.length && !booked.size;
   $('saved').innerHTML = booked.size
     ? '<h3>Needs an estimate</h3><p class="hint">These items stay out of your total. Open one to continue.</p>' +
-      [...booked]
+      [...booked.keys()]
         .map(
           (id) =>
             card(byId.get(id)) +
+            (booked.get(id) ? '<p class="draftNote">Saved search · ' + esc(booked.get(id).terms) + '</p>' : '') +
             (drafts.has(id)
               ? '<p class="draftNote">Draft saved · ' +
                 esc(drafts.get(id).why || 'Open to finish your estimate') +
