@@ -1,0 +1,15 @@
+{
+  "credit": "Used Club Finder, usedclubfinder.com",
+  "source": "https://usedclubfinder.com/how-fast-golf-clubs-lose-value",
+  "export": "https://usedclubfinder.com/data/used-golf-club-values.csv",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "published": "2026-12-27",
+  "retrieved": "2026-12-27",
+  "through": "2026-12-31",
+  "scope": "Median asking USD before shipping for an in-stock used men's build graded Very Good or better by the store, right-handed or hand unstated. Publisher looked back three days. U.S. stores. The pool does not identify individual contributors to a row or unique stock. No sales or individual listings.",
+  "changes": "DonationValues.org selected four types and eight columns, added type-specific IDs and converted USD to cents. Launch prices, ratios and the common store list are omitted. No endorsement.",
+  "notice": "Used Club Finder licenses the downloadable CSV under CC BY 4.0. Link to its method and include credit and date. This record only covers the published statistics.",
+  "export_sha256": "1de19dde28d2e1912679a7ac7052d9e25950060bd93ad344d07dbcf25a185cfc",
+  "page_sha256": "f65039d678d0f9ed5143594ca8d497c712f4902c20316b30fec2b6a0e558f7fc",
+  "snapshot_sha256": "f759809889d534be656f2d503f77d65675e8dd7ad234e38201e06993f7fda964"
+}

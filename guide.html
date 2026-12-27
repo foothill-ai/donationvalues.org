@@ -9,7 +9,7 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="donor.css?v=47" />
+    <link rel="stylesheet" href="donor.css?v=84" />
     <script defer src="data/guide-2026-p03.js"></script>
     <script defer src="data/browse-2026-p47.js"></script>
     <script defer src="data/matching-2026-p32.js"></script>
@@ -22,7 +22,10 @@
     <script defer src="data/appliances-2026-p41.js"></script>
     <script defer src="data/cameras-2026-10/index.js"></script>
     <script defer src="data/graphics-2026-12-26/index.js"></script>
-    <script defer src="donor.js?v=47"></script>
+    <script defer src="data/everyday-2026-p54.js"></script>
+    <script defer src="data/film-2026-q4/index.js"></script>
+    <script defer src="data/golf-2026-12-27/index.js"></script>
+    <script defer src="donor.js?v=84"></script>
     <title>DonationValues.org · Estimate the value of donated items</title>
   </head>
   <body>
@@ -175,7 +178,7 @@
           <div class="wrap">
             <img src="assets/donation-box.webp" alt="" />
             <div class="introCopy">
-              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 47</span></div>
+              <div class="eyebrow">U.S. donations · <span id="edition">2026 pre-release 84</span></div>
               <h1>What was your<br />donation <em>worth?</em></h1>
               <p class="purpose">
                 Estimate the value of your donations for your tax return. Compare used prices, choose your own
@@ -235,9 +238,10 @@
             </div>
             <div id="feedHead">
               <h2 id="resultTitle" tabindex="-1">Resale prices</h2>
-              <span id="graphics"><span id="resultCount" role="status"></span></span>
+              <span id="golf"></span><span id="graphics"><span id="resultCount" role="status"></span></span>
             </div>
             <div class="context" id="introNote">
+              For late 2026 gifts. Check the date, brand and style.<br />
               Middle half of reported sales · November 2026 checks by
               <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo</a>.<br /><strong
                 >You choose and support your estimate.</strong
@@ -247,6 +251,15 @@
             <div id="results"></div>
             <button class="outline" id="load">Show more prices</button>
             <div id="notes"></div>
+            <div id="missingItem" hidden>
+              <button type="button" class="primary" id="addPersonal">Add my own item →</button>
+              <details>
+                <summary>Suggest an item for the guide</summary>
+                <p>GitHub requests are public and require an account. Leave out personal details.
+                  We won’t send your search or your list.</p>
+                <a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Missing%20item%20%282026%20pre-release%2084%29" target="_blank" rel="noopener noreferrer">Open a request on GitHub ↗</a>
+              </details>
+            </div>
             <div id="end">
               <button class="back" id="resetBrowse">Reset search</button
               ><button class="back" id="topLink">Back to top ↑</button>
@@ -260,7 +273,7 @@
           <summary>Wrong match or broken link?</summary>
           <p>Tell us what needs fixing. You can mention item <b id="feedbackId"></b>.</p>
           <p>GitHub reports are public and require an account. Leave out receipts, tax records and personal details.</p>
-          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2047%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
+          <p><a href="https://github.com/foothill-ai/donationvalues.org/issues/new?title=Guide%20feedback%20%282026%20pre-release%2084%29" target="_blank" rel="noreferrer">Open a feedback draft on GitHub ↗</a></p>
         </details>
       </template>
       <dialog id="detail" aria-labelledby="detailName">
@@ -310,8 +323,12 @@
         </div>
         <form autocomplete="off" id="form">
           <section id="decision" class="card">
+            <label id="personalLabel" hidden>Item name
+              <input id="personalName" maxlength="100" disabled required autocomplete="off" spellcheck="false" />
+            </label>
             <label id="editGrade" hidden
               >Condition for your records<select id="condition">
+                <option id="unsetCondition" value="" hidden>Choose if known</option>
                 <option value="Medium">Medium · Normal wear</option>
                 <option value="High">High · Looks nearly new</option>
                 <option value="Other">Other · Check suitability</option>
@@ -357,18 +374,30 @@
                 />
               </div>
             </div>
+            <label id="setPicker" class="matchPicker" hidden>How many sets did you give?
+              <select id="setQty"></select>
+            </label>
             <div class="extras" id="extras">
               <label
-                >Quantity <input id="qty" type="number" min="1" max="999" step="1" value="1" required
+                ><span id="qtyLabel">Quantity</span> <input id="qty" type="number" min="1" max="999" step="1" value="1" required
               /></label>
               <div>Subtotal <b id="sum">—</b></div>
             </div>
+            <p id="pieceTotal" class="hint" role="status" hidden></p>
             <details id="optional">
-              <summary>Add a note, date or price <small>Optional</small></summary>
+              <summary>Compare prices or add notes <small>Optional</small></summary>
               <div class="dateRow">
                 <label for="day">Donation date</label
                 ><input type="date" id="day" min="2026-01-01" max="2026-12-31" />
               </div>
+              <label id="pieceRecord" hidden>Are all the pieces there?
+                <select id="pieceState">
+                  <option value="">Not sure</option>
+                  <option>Assembled and complete</option>
+                  <option>Counted only</option>
+                  <option>Pieces missing</option>
+                </select>
+              </label>
               <label for="why">Your notes</label>
               <textarea
                 id="why"
@@ -376,12 +405,18 @@
                 rows="2"
                 placeholder="What matched? What was different?"
               ></textarea>
+              <p class="hint" id="paymentHint" hidden>Use the price for <span id="priceUnit">one item</span> after discounts, before tax, shipping and fees. Skip returns and seller payouts.</p>
               <div id="examples"></div>
               <button class="back" type="button" id="more">＋ Add a comparison</button>
               <p id="guidance" role="status" hidden></p>
               <div id="saleMath" hidden>
+                <div id="saleChoice" hidden>
+                  <label for="closestSale">Which sale matches best?</label>
+                  <select id="closestSale" aria-describedby="matchTip"></select>
+                  <p class="hint" id="matchTip">Compare the model and wear. A collectible can look like an everyday item.</p>
+                </div>
                 <label><input type="checkbox" id="sameMatch" aria-describedby="guidance" />
-                  These are separate sales of one item each. They match mine equally well in timing and condition.
+                  <span id="matchWords"></span>
                 </label>
                 <p role="status" id="middle"></p>
                 <button type="button" class="back" id="goToAmount" hidden>↑ Return to my estimate</button>
@@ -409,6 +444,7 @@
           <button class="primary" id="new">Add another item →</button
           ><button id="print" class="outline">Print / Save PDF</button>
         </div>
+        <button type="button" class="back" id="listPersonal">＋ Add my own item</button>
         <p class="hint" id="forget">This tab holds your list. Save a PDF before closing or refreshing it.</p>
         <div id="saved"></div>
         <div id="rows"></div>
@@ -416,7 +452,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>2026 pre-release 47 · No account. Entries stay in this tab.</span>
+      <span>2026 pre-release 84 · No account. Entries stay in this tab.</span>
       <span
         ><a target="_blank" rel="noopener" href="index.html">Checklist &amp; home</a> ·
         <a href="methodology.html" target="_blank" rel="noopener">Our method</a> ·
@@ -493,8 +529,16 @@
       <details>
         <summary>Sources, privacy and limits</summary>
         <p>
+          <a href="methodology.html#golf" target="_blank" rel="noreferrer">Golf club comparisons ↗</a>
+          show shop asking prices before shipping for gifts Dec 27–31, 2026. Buyer payments are unknown.
+        </p>
+        <p>
           Our <a href="methodology.html#graphics" target="_blank" rel="noreferrer">graphics card comparisons ↗</a>
           cover 17 desktop models donated separately Dec 26–31, 2026. Prices include shipping.
+        </p>
+        <p>
+          <a href="methodology.html#film" target="_blank" rel="noreferrer">Film camera comparisons ↗</a>
+          cover three working Nikon bodies without lenses, donated Nov 26–Dec 31, 2026.
         </p>
         <p>
           For a working digital camera, choose the exact model. Our October comparisons from

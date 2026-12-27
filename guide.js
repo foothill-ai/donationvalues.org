@@ -318,9 +318,7 @@ function displayLocal() {
           link('https://www.gienc.org/price-list', 'Goodwill Eastern NC'),
           link('https://missionsthriftnc.com/shop', 'Missions Thrift'),
         ]
-      : m === 2
-        ? [link('https://goodwillsp.org/shop/price-list/', 'Goodwill Southern Piedmont')]
-        : [];
+      : [];
   let text = '<h3>What to check in ' + html(market()) + '</h3>';
   if (sources.length) text += '<p>Local price lists to check · ' + sources.join(' · ') + '</p>';
   text +=

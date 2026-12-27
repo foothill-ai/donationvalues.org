@@ -1,0 +1,15 @@
+{
+  "credit": "lastroll Used Price Index, Q4 2026",
+  "source": "https://lastroll.co/prices/2026-q4/",
+  "export": "https://lastroll.co/prices/lastroll-used-prices-2026-q4.csv",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "published": "2026-11-26",
+  "retrieved": "2026-12-27",
+  "through": "2026-12-31",
+  "scope": "U.S. eBay listings reported sold, working or tested 35mm camera bodies only. Item prices before shipping. The publisher excludes Best Offer, parts and as-is listings. We cannot verify wear, function, taxes, seller independence, payments or reversals.",
+  "changes": "DonationValues.org selected three Nikon body-only rows, omitted the midpoint, added IDs, converted USD to cents and standardized dates for display. No listing content, endorsement or donation values.",
+  "notice": "The quarterly index licenses its data under CC BY 4.0 in Use and cite this data. Credit lastroll and link to the quarter. The grant applies to published data only.",
+  "page_sha256": "280da68a2bc32eed93af0f2de7c1eed3075a8d076aa62975ebf87a90d1f72b0d",
+  "export_sha256": "554dabd14074674d95de43ca9c26b05bb351c8a2091bbaca638028afbb15fff0",
+  "snapshot_sha256": "c5c48ddc118e61c9df8a74711e29ebea6006b47f7b632f9bef3cc729bc39e82e"
+}
