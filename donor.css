@@ -2296,6 +2296,24 @@ footer a,
 .symbols {
   position: absolute;
 }
+.applianceTypes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.applianceTypes button {
+  padding: 8px 12px;
+  min-height: 44px;
+  text-transform: capitalize;
+  border: 1px solid var(--pine);
+  border-radius: 12px;
+  color: var(--pine);
+}
+.applianceTypes [aria-pressed='true'] {
+  background: var(--pine);
+  color: white;
+}
 #detailContent .brandOptions {
   background: var(--leaf);
   border: 0;

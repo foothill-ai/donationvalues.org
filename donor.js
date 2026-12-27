@@ -260,7 +260,10 @@ function icon(i) {
                       : cat === 'Activewear'
                         ? 'active'
                         : 'shirt';
-  if (!b) key = cameraReports.has(i.id) && $('art-camera') ? 'camera' : 'tag';
+  if (!b) {
+    key = cameraReports.has(i.id) && $('art-camera') ? 'camera' : 'tag';
+    if (['DV-00975', 'DV-00976', 'DV-00978'].includes(i.id) && $('art-laundry')) key = 'laundry';
+  }
   else if (cat.includes('Bags') && !/backpack|Kanken/.test(term)) key = 'tote';
   return (
     '<span class="icon ' +
@@ -276,6 +279,7 @@ function card(i) {
   const camera = cameraReports.has(i.id);
   const action = hasModelPicker(i.id) ? 'By model →' : camera ? 'View sales →' :
     $('shopOnly').checked && sources ? 'Shop links →' :
+    appliances.get(i.id)?.length > 1 ? 'By type →' :
     i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
     sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
@@ -379,6 +383,7 @@ function render() {
     : (q || section || shops) && !filter
       ? items
           .filter((x) => (!section || sectionFor(x) === section) && (!shops || shopItems.has(x.id)))
+          .filter((x) => !shops || !example?.appliance || example.id !== x.id || matchingStores(x.id, example).length)
           .map((x) => byId.get(x.id))
           .map((x) => guideRank(x, queries, example?.id || clothingId))
           .filter((x) => x[1] < 99 || x[2] < 99)
@@ -609,6 +614,26 @@ for (const [ids, prompt] of matchingTips) {
   for (const key of ids) itemTips.set(catalogId(key), prompt);
 }
 itemTips.set(childBike, bikeTip);
+const appliances = new Map();
+for (const [key, terms, check, aliases, shop] of typeof applianceStyles === 'undefined' ? [] : applianceStyles) {
+  const id = catalogId(key);
+  const preset = { id, terms, check, shop, appliance: true };
+  indexExample(preset, aliases);
+  if (!appliances.has(id)) appliances.set(id, []);
+  appliances.get(id).push(preset);
+}
+for (const [id, styles] of appliances) {
+  if (styles.length === 1) itemTips.set(id, styles[0].check);
+  else itemTips.set(id, 'Match the model, age, capacity and working condition. Compare one unit at a time and check whether delivery was included.');
+}
+function applianceChoice(item, example) {
+  const styles = appliances.get(item.id);
+  if (!styles || styles.length < 2) return '';
+  return '<div class="applianceTypes" role="group" aria-label="Compare by type">' +
+    styles.map((style, index) => '<button type="button" data-style="' + index +
+      '" aria-pressed="' + (example === style) + '">' + esc(style.terms.replace(/ (clothes dryer|washing machine|refrigerator)$/, '')) +
+      (example === style ? ' ✓' : '') + '</button>').join('') + '</div>';
+}
 const musicIds = new Set();
 if (typeof instrumentTips !== 'undefined') {
   for (const [key, check] of instrumentTips) {
@@ -1104,6 +1129,20 @@ const inventories = [
   ],
 ];
 const storesById = new Map();
+for (const [id, styles] of appliances) {
+  for (const preset of styles) {
+    if (!preset.shop) continue;
+    const [label, path] = applianceShops[preset.shop];
+    if (!storesById.has(id)) storesById.set(id, []);
+    storesById.get(id).push({
+      name: (path ? 'Discount Appliances, Virginia' : 'The Appliance Patch, Michigan') + ' · ' + label,
+      url: path ? 'https://megadiscountappliances.com/site/' + path : 'https://www.theappliancepatch.com/inventory',
+      note: (path ? 'Look for used units. ' : 'Choose the matching category and look for used units. ') +
+        'Skip new stock and sets. A dealer’s price may include repairs or a warranty. Check delivery separately.',
+      inventory: true, shop: preset.shop,
+    });
+  }
+}
 for (const [name, url, ids, term] of priceLists) {
   for (const key of ids) {
     const id = catalogId(key);
@@ -1149,8 +1188,15 @@ function listLink(list) {
     esc(list.name) + (list.historical ? ' · January 2025 list' : '') +
     (list.term && !list.url.startsWith(echoBoutique) ? ' · ' + esc(list.term) : '') + ' ↗</a>';
 }
-function storeLinks(i) {
-  const all = storesById.get(i.id) || [];
+function matchingStores(id, example) {
+  const styles = appliances.get(id);
+  const selected = styles?.length === 1 ? styles[0] : example;
+  return (storesById.get(id) || []).filter((s) => !s.shop || s.shop === selected?.shop);
+}
+function storeLinks(i, example) {
+  const all = matchingStores(i.id, example);
+  if (!example && appliances.get(i.id)?.length > 1 && storesById.has(i.id))
+    return '<p>Choose a type above to check for shop asking prices. Stock changes.</p>';
   const event = all.find((s) => s.event);
   const sources = all.filter((s) => !s.event);
   let background = '';
@@ -1234,6 +1280,9 @@ function instrumentGuide(example) {
     '<p>' + hint + ' and choose similar wear. The range is an estimate. Look for individual sales when available.</p></div>';
 }
 function salesOptions(item, example) {
+  if (example?.appliance)
+    return '<p><a href="' + soldUrl(example.terms) + '" target="_blank" rel="noopener noreferrer">' +
+      'See sold listings on eBay ↗</a></p>';
   if (example) {
     const alternate = example.alternate
       ? ' Also try ' + exampleLink({ terms: example.alternate }) + ' if the cut and fabric match.'
@@ -1274,7 +1323,12 @@ function recallCheck(id) {
   return '<p class="bikeCheck"><a rel="noreferrer" target="_blank" href="https://www.cpsc.gov/Recalls">Check recalls ↗</a>' +
     ' by model, year and parts. Follow any applicable repair instructions before donating.' + notices + '</p>';
 }
+function separateDraft(id, example) {
+  return drafts.has(id) && example?.appliance && booked.get(id) !== example;
+}
 function openDetail(i, parent = null, example = null) {
+  const styles = appliances.get(i.id);
+  if (!example && styles?.length === 1) example = styles[0];
   shown = i;
   shownExample = example;
   const b = i.b;
@@ -1282,13 +1336,14 @@ function openDetail(i, parent = null, example = null) {
   $('kind').textContent = camera ? 'Camera · October 2026' : b ? tags[b.type][0] + ' · Used' : 'Item guide';
   const pair = b?.type === 'Jeans' || i.id === 'DV-01421';
   $('keep').textContent = booked.has(i.id) ? 'Remove bookmark' : 'Save for later';
-  $('estimate').textContent = drafts.has(i.id) ? 'Continue estimate →' : 'Set my estimate →';
-  const stores = storeLinks(i);
+  $('estimate').textContent = drafts.has(i.id) && !separateDraft(i.id, example) ? 'Continue estimate →' : 'Set my estimate →';
+  const stores = storeLinks(i, example);
   $('detailContent').innerHTML = `
     ${parent ? '<button class="back" id="returnToType">← Back to ' + esc(parent.name) + '</button>' : ''}
     <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
     ${recallCheck(i.id)}
     ${brandOptions(i)}
+    ${applianceChoice(i, example)}
     ${hasModelPicker(i.id) ? cameraOptions() : ''}
     ${camera ? cameraSummary(camera) : ''}
     ${
@@ -1306,13 +1361,22 @@ function openDetail(i, parent = null, example = null) {
     <p>${camera ? 'Check the lens, zoom, flash and screen. Match wear and included batteries, charger and accessories. Skip bundles or cameras sold for parts.' : esc(example?.check || tip(i))}</p>
     ${salesOptions(i, example)}
     ${modelsByItem.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
-    <p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>
+    ${styles ? '<p>Favor a similar local sale near your donation date. Check what the buyer paid.</p>' :
+      '<p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>'}
     ${example ? stores : ''}
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
-    <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
+    ${styles
+      ? '<details><summary>How do I choose between prices?</summary><p>A local buyer picked up a used machine like yours. A dealer offers the same model with delivery and a warranty. If you donated just the machine, give the local sale more weight.</p></details>'
+      : `<details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`}`;
   $('detailContent').append($('feedbackTemplate').content.cloneNode(true));
   $('feedbackId').textContent = i.id;
+  for (const button of $('detailContent').querySelectorAll('[data-style]')) {
+    button.onclick = () => {
+      openDetail(i, parent, styles[button.dataset.style]);
+      $('detailContent').querySelector('[data-style][aria-pressed="true"]').focus({ preventScroll: true });
+    };
+  }
   for (const button of $('detailContent').querySelectorAll('[data-brand]')) {
     button.onclick = () => openDetail(byId.get(button.dataset.brand), i);
   }
@@ -1466,9 +1530,9 @@ $('sample').onclick = () => {
 function start(item, practice = false, idx = -1, example = null) {
   if (!$('start').hidden) lastScroll = scrollY;
   if (!reset()) return;
-  const old = idx >= 0 ? entries[idx] : practice ? null : drafts.get(item.id);
+  const old = idx >= 0 ? entries[idx] : practice || separateDraft(item.id, example) ? null : drafts.get(item.id);
   current = item;
-  currentExample = practice || idx >= 0 ? null : booked.get(item.id) || example;
+  currentExample = practice ? null : idx >= 0 ? old.appliance : example?.appliance ? example : booked.get(item.id) || example;
   demo = practice;
   edit = idx;
   $('editGrade').hidden = demo;
@@ -1518,7 +1582,7 @@ function addExample(v = {}) {
     sources.map((s, k) => '<option value="' + k + '">' + s + '</option>').join('') +
     '</select></label><label class="date">Price date<input type="date" class="when" required></label><label class="ref">Where and what matched<input class="reftext" maxlength="250" placeholder="Shop or receipt, condition" required></label><button type="button" class="back remove">Remove example</button>';
   // Offer only fixed links for this item. Exclude older lists and the as-is campus sale.
-  const lists = (storesById.get(current.id) || []).filter((s) => !s.historical && !s.event);
+  const lists = matchingStores(current.id, currentExample).filter((s) => !s.historical && !s.event);
   const kind = box.querySelector('.kind');
   if (lists.length) {
     const group = document.createElement('optgroup');
@@ -1743,7 +1807,7 @@ function update() {
           day(brand.date_checked) +
           '. Use this as background only.';
   const all = data();
-  $('draft').hidden = demo || edit >= 0 || !!$('amount').value.trim();
+  $('draft').hidden = demo || edit >= 0 || separateDraft(current?.id, currentExample) || !!$('amount').value.trim();
   $('cancel').hidden = demo || !$('draft').hidden;
   const paid = all.filter(
     (v) => v.source === '1' && cents(v.price) && v.date && v.date <= (d || '2026-12-31') && v.note,
@@ -1852,7 +1916,7 @@ function fail(input, msg) {
   input.reportValidity();
 }
 $('draft').onclick = () => {
-  if (!current || demo || edit >= 0 || $('amount').value.trim()) return;
+  if (!current || demo || edit >= 0 || separateDraft(current.id, currentExample) || $('amount').value.trim()) return;
   if (!$('qty').reportValidity()) return;
   drafts.set(current.id, {
     grade: $('condition').value,
@@ -1885,6 +1949,7 @@ $('form').onsubmit = (e) => {
   const x = {
     grade: $('condition').value,
     item: current,
+    appliance: currentExample?.appliance ? currentExample : null,
     brand,
     date: $('day').value,
     examples: data(),
@@ -1892,7 +1957,7 @@ $('form').onsubmit = (e) => {
     qty: Number($('qty').value),
     why: $('why').value.trim(),
   };
-  if (edit < 0 && !demo) {
+  if (edit < 0 && !demo && !separateDraft(current.id, currentExample)) {
     drafts.delete(x.item.id);
     booked.delete(x.item.id);
   }
@@ -1921,6 +1986,7 @@ function renderRow(x, i, print = false) {
     '<p class="hint">Condition · ' +
     esc(x.grade) +
     '</p>' +
+    (x.appliance ? '<p class="hint">Search only · ' + esc(x.appliance.terms) + '</p>' : '') +
     (x.why ? '<p>' + esc(x.why) + '</p>' : '') +
     (x.why || x.examples.length
       ? ''
