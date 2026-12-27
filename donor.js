@@ -255,7 +255,7 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const action = i.brands.length ? 'By brand →' : !sources ? 'View →' :
+  const action = i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
     sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
     '<div class="product"><button class="openItem" data-open="' +
@@ -464,7 +464,9 @@ const modelsByItem = new Map();
 function indexExample(example, aliases) {
   for (const phrase of [example.terms, ...aliases]) examplesByQuery.set(norm(phrase), example);
 }
-for (const [key, terms, check, aliases] of modelExamples) {
+// A cached copy of an earlier guide page can omit the new data file.
+const musicModels = typeof instrumentModels === 'undefined' ? [] : instrumentModels;
+for (const [key, terms, check, aliases] of [...modelExamples, ...musicModels]) {
   const id = catalogId(key);
   const example = { id, terms, check };
   indexExample(example, aliases);
@@ -527,6 +529,25 @@ for (const [ids, prompt] of matchingTips) {
   for (const key of ids) itemTips.set(catalogId(key), prompt);
 }
 itemTips.set(childBike, bikeTip);
+const musicIds = new Set();
+if (typeof instrumentTips !== 'undefined') {
+  for (const [key, check] of instrumentTips) {
+    const id = catalogId(key);
+    musicIds.add(id);
+    itemTips.set(id, check);
+  }
+  for (const [key, terms, aliases] of instrumentStyles) {
+    const id = catalogId(key);
+    indexExample({ id, terms, check: itemTips.get(id) }, aliases);
+  }
+  for (const key of [385, 386, 387, 389, 390, 391, 392, 393, 394]) {
+    const id = catalogId(key);
+    const name = byId.get(id).name.toLowerCase();
+    const terms = 'student ' + name;
+    indexExample({ id, terms, check: itemTips.get(id) },
+      ['beginner ' + name, name + ' student', name + ' beginner']);
+  }
+}
 function tip(i) {
   return itemTips.get(i.b?.related || i.id) || i.group.record + ' ' + i.group.inspect;
 }
@@ -1096,15 +1117,22 @@ function exampleLink(example) {
   return '<a href="' + soldUrl(example.terms) + '" rel="noopener noreferrer" target="_blank">' +
     esc(example.terms) + ' ↗</a>';
 }
+function instrumentGuide(example) {
+  const knownModel = example && modelsByItem.get(example.id)?.includes(example);
+  const hint = knownModel ? 'Look up ' + esc(example.terms) : 'Enter the brand and model';
+  return '<div class="storeLinks"><strong>Compare by condition</strong><br>' +
+    '<a href="https://reverb.com/price-guide/" target="_blank" rel="noopener noreferrer">Reverb Price Guide ↗</a>' +
+    '<p>' + hint + ' and choose similar wear. The range is an estimate. Look for individual sales when available.</p></div>';
+}
 function salesOptions(item, example) {
   if (example) {
     const alternate = example.alternate
       ? ' Also try ' + exampleLink({ terms: example.alternate }) + ' if the cut and fabric match.'
       : '';
-    return '<p>Check sold listings for ' + exampleLink(example) + alternate + '</p>';
+    return '<p>' + (musicIds.has(item.id) ? 'eBay sold listings for ' : 'Check sold listings for ') + exampleLink(example) + alternate + '</p>';
   }
   const general = '<p><a href="' + soldSearch(item) + '" rel="noopener noreferrer" target="_blank">' +
-    'Check sold listings for ' + esc(item.name) + ' ↗</a></p>';
+    (musicIds.has(item.id) ? 'eBay sold listings for ' : 'Check sold listings for ') + esc(item.name) + ' ↗</a></p>';
   const gear = gearByItem.get(item.id);
   if (gear) {
     const choices = gear.filter((g) => norm(g.terms) !== norm(item.name));
@@ -1113,7 +1141,8 @@ function salesOptions(item, example) {
   }
   const models = modelsByItem.get(item.id);
   if (models) {
-    return general + '<details><summary>Check sales by model</summary>' +
+    const label = musicIds.has(item.id) ? 'Example models on eBay' : 'Check sales by model';
+    return general + '<details><summary>' + label + '</summary>' +
       models.map((m) => '<p>' + exampleLink(m) + '<br>' + esc(m.check) + '</p>').join('') + '</details>';
   }
   return general + (narrowerSearch.has(item.id)
@@ -1155,15 +1184,16 @@ function openDetail(i, parent = null, example = null) {
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
     <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>
     <p class="caption">Condition and shipping are unverified. Use this range for comparison only.</p>`
-        : stores || i.brands.length || example
+        : stores || i.brands.length || example || musicIds.has(i.id)
           ? ''
           : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
+    ${musicIds.has(i.id) ? instrumentGuide(example) : ''}
     ${example ? '' : stores}
     <h3>What to compare</h3>
     <p>${esc(example?.check || tip(i))}</p>
     ${salesOptions(i, example)}
-    ${modelsByItem.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
+    ${modelsByItem.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
     <p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>
     ${example ? stores : ''}
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
