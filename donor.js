@@ -36,9 +36,28 @@ const cleanLabel = (b) =>
     ? b.brand
     : b.brand + (b.type.startsWith('Kids') && !/kids/i.test(b.item) ? ' kids’ ' : ' ') + b.item;
 const extras = {
+  'DV-00743': 'round square character shaped',
+  'DV-00745': 'mini cake',
+  'DV-00752': 'cookie sheet',
+  'DV-00756': 'french bread pan',
+  'DV-00772': 'cheese grater',
+  'DV-00778': 'manual hand crank',
+  'DV-00881': 'plastic',
+  'DV-00908': 'cappuccino machine',
+  'DV-00911': 'electric',
+  'DV-00933': 'electric popcorn popper',
+  'DV-00934': 'electric',
+  'DV-00936': 'bread machine',
+  'DV-00956': 'countertop over the range',
+  'DV-01293': 'hot pad',
+  'DVX-00407': 'mellon baller',
+  'DVX-00411': 'cooking timer',
+  'DVX-00424': 'large small pint quart',
+  'DVX-00455': 'oven',
+  'DVX-00394': '34 oz 34oz 1 liter 1 litre 1L',
   'DV-01796': 'winter gloves mittens',
   'DV-00901': 'two slice toaster',
-  'DV-00910': 'kitchenaid mixer',
+  'DV-00910': 'electric kitchenaid mixer',
   'DV-00921': 'instant pot duo',
   'DV-01421': 'denim pants',
 };
@@ -56,6 +75,7 @@ for (const i of items) {
     name: i.name,
     group: groups[i.group_id],
     section: sectionFor(i),
+    aliases: i.aliases.map(norm),
     words,
     brands: [],
   });
@@ -126,7 +146,9 @@ function matchScore(text, q) {
     flat = a.replaceAll(' ', ''),
     target = q.replaceAll(' ', '');
   if (flat === target) return 0;
-  if (flat.startsWith(target)) return 1;
+  // For a complete word like “bowl”, rank cereal bowls ahead of bowling gear.
+  if ((' ' + a + ' ').includes(' ' + q + ' ')) return 1;
+  if (flat.startsWith(target)) return 2;
   if ((' ' + a).includes(' ' + q)) return 2;
   const words = a.split(' ');
   return q
@@ -136,6 +158,20 @@ function matchScore(text, q) {
     )
     ? 3
     : 99;
+}
+// Offer both choices for word pairs such as “glass/ceramic canister”.
+// Leave fractions, model numbers and mixed punctuation to the normal search.
+function guideQueries(input, q) {
+  const alternatives = input.match(/^([^/]*?)([a-z]+)\/([a-z]+)([^/]*)$/i);
+  if (!alternatives || /[0-9]/.test(input)) return [q];
+  const [, before, a, b, after] = alternatives;
+  return [q, norm(before + a + after), norm(before + b + after)];
+}
+function guideRank(item, queries) {
+  const title = Math.min(...queries.map((q) =>
+    q && item.aliases.includes(q) ? 0 : matchScore(item.name, q)));
+  const terms = Math.min(...queries.map((q) => matchScore(item.words, q)));
+  return [item, title, terms];
 }
 function icon(i) {
   const b = i.b,
@@ -246,12 +282,13 @@ function render() {
     .filter((pair) => pair[1] < 99)
     .sort((a, b) => a[1] - b[1]);
   const prices = scores.map(([b]) => byId.get(b.item_id));
+  const queries = guideQueries($('q').value, q);
   const notes =
     (q || section) && !filter
       ? items
           .filter((x) => !section || sectionFor(x) === section)
           .map((x) => byId.get(x.id))
-          .map((x) => [x, matchScore(x.name, q), matchScore(x.words, q)])
+          .map((x) => guideRank(x, queries))
           .filter((x) => x[1] < 99 || x[2] < 99)
           .sort(
             (a, b) =>
@@ -949,7 +986,7 @@ function openDetail(i, parent = null) {
     ${narrowerSearch.has(i.id)
       ? `<p>Closer to yours? <a href="${soldSearch(i, true)}" rel="noopener noreferrer" target="_blank">${esc(narrowerSearch.get(i.id))} ↗</a></p>`
       : ''}
-    <p>Favor a close match sold near your donation date. Check the final price and shipping.</p>
+    <p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
@@ -970,6 +1007,16 @@ function openDetail(i, parent = null) {
 }
 // Optional examples are fixed search terms. Never send the donor’s query or form fields.
 const narrowerSearch = new Map([
+  ['DVX-00394', '34 oz glass French press'],
+  ['DVX-00395', '2 quart stainless whistling kettle'],
+  ['DVX-00399', '6 cup aluminum moka pot'],
+  ['DVX-00409', '5 quart salad spinner with basket'],
+  ['DVX-00410', '2 cup glass measuring cup'],
+  ['DVX-00412', '6 piece kitchen knife set with block'],
+  ['DVX-00424', 'single quart wide mouth canning jar'],
+  ['DVX-00437', 'ceramic salt and pepper shaker pair'],
+  ['DVX-00438', '16 piece stoneware dinnerware set service for 4'],
+  ['DVX-00444', '12 inch electric skillet with lid and probe'],
   [7, 'Dell P2417H 24 inch monitor'],
   [8, '34 inch 3440x1440 ultrawide monitor'],
   [13, 'Bluetooth keyboard'],
