@@ -207,8 +207,8 @@ function guideQueries(input, q) {
   const [, before, a, b, after] = alternatives;
   return [q, norm(before + a + after), norm(before + b + after)];
 }
-function guideRank(item, queries, clothingId) {
-  if (item.id === clothingId) return [item, 0, 0];
+function guideRank(item, queries, exactId) {
+  if (item.id === exactId) return [item, 0, 0];
   const title = Math.min(...queries.map((q) =>
     q && item.aliases.includes(q) ? 0 : matchScore(item.name, q)));
   const terms = Math.min(...queries.map((q) => matchScore(item.words, q)));
@@ -325,12 +325,13 @@ function render() {
   const prices = scores.map(([b]) => byId.get(b.item_id));
   const queries = guideQueries($('q').value, q);
   const clothingId = clothingMatch(q);
+  const example = examplesByQuery.get(q);
   const notes =
     (q || section) && !filter
       ? items
           .filter((x) => !section || sectionFor(x) === section)
           .map((x) => byId.get(x.id))
-          .map((x) => guideRank(x, queries, clothingId))
+          .map((x) => guideRank(x, queries, example?.id || clothingId))
           .filter((x) => x[1] < 99 || x[2] < 99)
           .sort(
             (a, b) =>
@@ -365,7 +366,9 @@ function render() {
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
   $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
-  const guidance = clothingId
+  const guidance = example && notes.some((item) => item.id === example.id)
+    ? 'Open the item to check sold listings for ' + esc(example.terms) + '.'
+    : clothingId
     ? 'Match the size, cut and wear. Check how many pieces the price covers.'
     : 'Choose an item for sales searches and comparison tips. Store lists show asking prices.';
   const noMatch = ambiguousTee.test(q)
@@ -453,6 +456,29 @@ function toggle(id) {
   if (!$('record').hidden) list();
 }
 const catalogId = (key) => typeof key === 'number' ? 'DV-' + String(key).padStart(5, '0') : key;
+// Only an entire preset can match. Never append text from the search box to a URL.
+const examplesByQuery = new Map();
+const modelsByItem = new Map();
+function indexExample(example, aliases) {
+  for (const phrase of [example.terms, ...aliases]) examplesByQuery.set(norm(phrase), example);
+}
+for (const [key, terms, check, aliases] of modelExamples) {
+  const id = catalogId(key);
+  const example = { id, terms, check };
+  indexExample(example, aliases);
+  if (!modelsByItem.has(id)) modelsByItem.set(id, []);
+  modelsByItem.get(id).push(example);
+}
+for (const [key, type, check, variants = []] of beddingExamples) {
+  for (const [size, ...synonyms] of bedSizes) {
+    // Combined sizes suit covers, not pieces that must fit a specific mattress.
+    if (size === 'Full/Queen' && ![1207, 1208, 1209, 1210, 1211, 1212].includes(key)) continue;
+    const aliases = [type, ...variants].flatMap((name) =>
+      [size, ...synonyms].flatMap((s) => [s + ' ' + name, s + ' size ' + name, name + ' ' + s]),
+    );
+    indexExample({ id: catalogId(key), terms: size + ' ' + type, check }, aliases);
+  }
+}
 const itemTips = new Map();
 for (const [ids, prompt] of matchingTips) {
   for (const key of ids) itemTips.set(catalogId(key), prompt);
@@ -1006,7 +1032,25 @@ function brandOptions(i) {
     '<a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>' +
     rows.join('') + '</details>';
 }
-function openDetail(i, parent = null) {
+function exampleLink(example) {
+  return '<a href="' + soldUrl(example.terms) + '" rel="noopener noreferrer" target="_blank">' +
+    esc(example.terms) + ' ↗</a>';
+}
+function salesOptions(item, example) {
+  if (example) return '<p>Check sold listings for ' + exampleLink(example) + '</p>';
+  const general = '<p><a href="' + soldSearch(item) + '" rel="noopener noreferrer" target="_blank">' +
+    'Check sold listings for ' + esc(item.name) + ' ↗</a></p>';
+  const models = modelsByItem.get(item.id);
+  if (models) {
+    return general + '<details><summary>Check sales by model</summary>' +
+      models.map((m) => '<p>' + exampleLink(m) + '<br>' + esc(m.check) + '</p>').join('') + '</details>';
+  }
+  return general + (narrowerSearch.has(item.id)
+    ? '<p>Closer to yours? <a href="' + soldSearch(item, true) + '" rel="noopener noreferrer" target="_blank">' +
+      esc(narrowerSearch.get(item.id)) + ' ↗</a></p>'
+    : '');
+}
+function openDetail(i, parent = null, example = null) {
   shown = i;
   const b = i.b;
   $('kind').textContent = b ? tags[b.type][0] + ' · Used' : 'Item guide';
@@ -1023,18 +1067,17 @@ function openDetail(i, parent = null) {
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
     <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>
     <p class="caption">Condition and shipping are unverified. Use this range for comparison only.</p>`
-        : stores || i.brands.length
+        : stores || i.brands.length || example
           ? ''
           : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
-    ${stores}
+    ${example ? '' : stores}
     <h3>What to compare</h3>
-    <p>${esc(tip(i))}</p>
-    <p><a href="${soldSearch(i)}" rel="noopener noreferrer" target="_blank">Check sold listings for ${esc(i.name)} ↗</a></p>
-    ${narrowerSearch.has(i.id)
-      ? `<p>Closer to yours? <a href="${soldSearch(i, true)}" rel="noopener noreferrer" target="_blank">${esc(narrowerSearch.get(i.id))} ↗</a></p>`
-      : ''}
+    <p>${esc(example?.check || tip(i))}</p>
+    ${salesOptions(i, example)}
+    ${modelsByItem.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
     <p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>
+    ${example ? stores : ''}
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
     <details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`;
@@ -1089,8 +1132,11 @@ const narrowerSearch = new Map([
   [1083, 'single wood dining chair'],
 ].map(([key, terms]) => [catalogId(key), terms]));
 function soldSearch(item, narrow = false) {
+  return soldUrl((narrow && narrowerSearch.get(item.id)) || item.name);
+}
+function soldUrl(terms) {
   const link = new URL('https://www.ebay.com/sch/i.html');
-  link.searchParams.set('_nkw', (narrow && narrowerSearch.get(item.id)) || item.name);
+  link.searchParams.set('_nkw', terms);
   for (const flag of ['LH_Sold', 'LH_Complete']) link.searchParams.set(flag, '1');
   link.searchParams.set('LH_ItemCondition', '3000');
   return esc(link.href);
@@ -1111,7 +1157,9 @@ for (const container of ['start', 'saved'])
     if (mark) toggle(mark.dataset.mark);
     if (op) {
       backFocus = op;
-      openDetail(byId.get(op.dataset.open));
+      const item = byId.get(op.dataset.open);
+      const example = container === 'start' && examplesByQuery.get(norm($('q').value));
+      openDetail(item, null, example?.id === item.id ? example : null);
     }
   });
 let current = null,
