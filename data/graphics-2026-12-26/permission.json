@@ -1,0 +1,19 @@
+{
+  "edition": "graphics-2026-12-26",
+  "credit": "GPU Rental Prices",
+  "url": "https://resalefacts.com/gpu-rental-prices/",
+  "files": "https://resalefacts.com/gpu-rental-prices/data/",
+  "origin": "GPU Sold",
+  "method": "https://gpusold.com/how",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "reported": "2026-12-25",
+  "checked": "2026-12-26",
+  "through": "2026-12-31",
+  "scope": "Single used desktop cards on US eBay. GPU Sold reports 14-day medians including shipping. Physical condition, final payments and reversals unverified. No recommended donation values.",
+  "changes": "Selected consumer cards from the CC BY 4.0 model files, retained only the used_price_daily observation dated December 25, checked model, memory, date, duration, price and report count against GPU Sold, and normalized names and currency. These are whole-card US dollars. Hourly rental fields excluded.",
+  "other": "Get PC Parts",
+  "other_method": "https://www.getpcparts.com/market-prices/methodology",
+  "other_date": "2026-12-26",
+  "other_changes": "For 13 model names, included the latest December 26 smoothed USD observation from each CC BY 4.0 series for disclosure of differences only. Excluded explicit memory splits and unpaired names. Shipping and memory coverage unclear. No pooling or adjustments. Both publishers use eBay. Neither licenses individual listings here or endorses this guide.",
+  "snapshot_sha256": "e51bc50faddcf865860725a4477e8403690e1cb3fc1bbf5fdf817eb11eba7306"
+}

@@ -148,6 +148,58 @@ if (typeof cameraIndex !== 'undefined') {
     cameraNames.set(norm(model), item);
   }
 }
+// Searches select only a reviewed configuration. Keep prices out of byId and donor records.
+const gpuReports = new Map();
+const gpuNames = new Map();
+const gpuKey = (q) => q.replace(/^(?:nvidia |geforce |nvidia geforce )(?=rtx)/, '').replace(/ (graphics card|gpu)$/, '').replaceAll(' ', '');
+if (typeof graphicsIndex !== 'undefined') {
+  for (const report of graphicsIndex.models) {
+    const { id, model, memory } = report;
+    const item = { id, name: model + ' · ' + memory + ' GB', group: groups.ELA, brands: [] };
+    byId.set(id, item);
+    gpuReports.set(id, report);
+    for (const label of [model, item.name]) gpuNames.set(gpuKey(norm(label)), item);
+  }
+}
+const gpuItems = Array.from(gpuReports.keys(), (id) => byId.get(id));
+if (gpuItems.length) $('category').append(new Option('Graphics cards', 'Graphics'));
+
+function gpuDetail(i, report, date, grade) {
+  const credit = graphicsIndex.attribution;
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const inWindow = inPeriod(i, date) && today >= credit.checked && date <= today;
+  const eligible = inWindow && grade !== 'Other';
+  const link = (url, text) => '<a href="' + esc(url) + '" target="_blank" rel="noreferrer">' + text + ' ↗</a>';
+  $('detailContent').innerHTML = `
+    <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
+    <p>Match the model and video memory. Skip laptops, whole PCs and water-cooled cards.</p>
+    ${eligible ? `<label class="gpuCheck"><input type="checkbox" id="gpuMatch" autocomplete="off" />
+      <span>I donated this exact working desktop card separately ${date ? 'on ' + day(date) : 'Dec 26–31, 2026'}.</span></label>
+      <div id="gpuResult" aria-live="polite"></div>` :
+      `<p class="note">${!inWindow ? 'This report only covers donations made Dec 26–31, 2026, through today.' : 'This report is for working cards with ordinary wear. Check the condition before comparing.'}</p>`}
+    <p class="caption">Keep a photo of the model label and a note of how the card worked. You choose and support your estimate.</p>
+    ${salesOptions(i, null)}`;
+  if (!eligible) return;
+  const box = $('gpuMatch');
+  box.checked = false;
+  box.onchange = () => {
+    const other = report.broader
+      ? `<p class="caption">${link(report.broader, 'Get PC Parts')} blends earlier eBay sales for this model name.
+        We couldn’t confirm memory or shipping. Both trackers use eBay.</p>` : '';
+    $('gpuResult').innerHTML = !box.checked ? '' : `
+      <div class="gpuPrice"><span>U.S. eBay median · shipping included</span>
+        <strong>${short(report.median_cents)}</strong>
+        <span>${report.reports} reported sales · 14 days ending Dec 25, 2026</span>
+        ${report.diverges ? '<span class="gpuWarning">Large price difference. A broader weekly price was over 20% lower.</span>' : ''}
+      </div>
+      <p>We can’t verify wear, accepted offers or returns. Choose your own estimate.</p>
+      <p class="caption">${link(report.source, 'GPU Sold')} via ${link(credit.url, 'GPU Rental Prices')} ·
+        ${link(credit.license, 'CC BY 4.0')} · ${link('methodology.html#graphics', 'Sources and limits')}</p>
+      ${other}`;
+  };
+}
+
 const featured = [
   'levis-jeans',
   'columbia-jacket',
@@ -276,8 +328,8 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const camera = cameraReports.has(i.id);
-  const action = hasModelPicker(i.id) ? 'By model →' : camera ? 'View sales →' :
+  const pricedModel = cameraReports.has(i.id) || gpuReports.has(i.id);
+  const action = hasModelPicker(i.id) ? 'By model →' : pricedModel ? 'View sales →' :
     $('shopOnly').checked && sources ? 'Shop links →' :
     appliances.get(i.id)?.length > 1 || (!sources && comparisonChoices.get(i.id)?.label) ? 'By type →' :
     i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
@@ -289,7 +341,7 @@ function card(i) {
     icon(i) +
     '<span class="prodName">' +
     esc(i.name) +
-    (camera ? '' : '<small>' +
+    (pricedModel ? '' : '<small>' +
       (b ? b.sales_count + ' eBay sales' : esc(i.group.group || i.group.category || 'Your description')) +
       '</small>') +
     '</span><span class="priceText">' +
@@ -379,7 +431,10 @@ function render() {
   const example = examplesByQuery.get(q);
   const generalMatch = broadQueries.get(q);
   const showCameras = filter === 'Cameras';
-  const notes = showCameras
+  const showGPUs = gpuItems.length && (filter === 'Graphics' || (!filter && !section && !shops &&
+    /^(?:(?:nvidia|geforce|rtx) )?(?:graphics cards?|video cards?|gpus?|rtx|geforce|nvidia)$/.test(q)));
+  const gpu = !section && !filter && !shops && gpuNames.get(gpuKey(q));
+  const notes = showGPUs ? gpuItems.slice() : showCameras
     ? cameraModels
     : (q || section || shops) && !filter
       ? items
@@ -400,8 +455,9 @@ function render() {
       : [];
   const camera = !section && !filter && !shops && cameraNames.get(q);
   if (camera) notes.unshift(camera);
+  if (gpu) notes.unshift(gpu);
   const n = prices.length;
-  $('resultTitle').textContent = showCameras
+  $('resultTitle').textContent = showGPUs ? 'Desktop graphics cards' : showCameras
     ? 'Digital cameras'
     : section || shops
     ? browseData.sections[section] || 'Shop links'
@@ -414,7 +470,7 @@ function render() {
         : filter
           ? 'No matches here'
           : 'No resale prices found';
-  $('resultCount').textContent = showCameras
+  $('resultCount').textContent = showCameras || showGPUs
     ? notes.length + ' models'
     : shops || section
     ? notes.length + (shops ? (notes.length === 1 ? ' item with shop links' : ' items with shop links')
@@ -428,7 +484,9 @@ function render() {
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
   $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
-  const guidance = showCameras
+  const guidance = showGPUs || gpu
+    ? 'Match the model and memory exactly. For one working card donated on its own Dec 26–31, 2026.'
+    : showCameras
     ? 'Match the exact model on your working camera. Reports cover eBay sales from July to October 2026. Use them only if you donated yours Oct 14–Dec 31, 2026.'
     : camera
     ? 'Check the model printed on your camera before comparing used prices.'
@@ -451,7 +509,7 @@ function render() {
     ? 'For an adult cut, try “adult T-shirt.” For a baby size, try “infant T-shirt.”'
     : 'Try the item name alone, like jeans or a toaster. For clothing, try “girls’ cargo pants” without a size or brand.';
   $('notes').innerHTML =
-    filter && !n && !showCameras
+    filter && !n && !showCameras && !showGPUs
       ? '<p>Try searching across all categories.</p>'
       : notes.length
         ? (n ? '<h3>Item guide</h3>' : '') +
@@ -480,7 +538,7 @@ function render() {
 }
 function search() {
   priceLimit = perPage;
-  noteLimit = filter === 'Cameras' ? cameraModels.length : section || $('shopOnly').checked ? 18 : 5;
+  noteLimit = filter === 'Graphics' ? gpuItems.length : filter === 'Cameras' ? cameraModels.length : section || $('shopOnly').checked ? 18 : 5;
   render();
 }
 function selectCategory(key) {
@@ -1402,6 +1460,7 @@ function separateDraft(id, example) {
 }
 function inPeriod(item, date) {
   if (!date) return true;
+  if (gpuReports.has(item.id)) return date >= graphicsIndex.attribution.checked && date <= graphicsIndex.attribution.through;
   if (cameraReports.has(item.id)) return date >= cameraIndex.attribution.updated && date <= '2026-12-31';
   if (!item.b) return true;
   const age = (Date.parse(date) - Date.parse(item.b.date_checked)) / 86400000;
@@ -1424,7 +1483,12 @@ function openDetail(i, parent = null, example = null, reviewing = false) {
   $('keep').textContent = booked.has(i.id) ? 'Remove bookmark' : 'Save for later';
   $('estimate').textContent = drafts.has(i.id) && !separateDraft(i.id, example) ? 'Continue estimate →' : 'Set my estimate →';
   const stores = reviewing && !example && styles?.length > 1 ? '' : storeLinks(i, example);
-  $('detailContent').innerHTML = `
+  const gpu = gpuReports.get(i.id);
+  if (gpu) {
+    $('kind').textContent = 'GPU · Dec 2026';
+    const draft = drafts.get(i.id);
+    gpuDetail(i, gpu, reviewing ? $('day').value : draft?.date || '', reviewing ? $('condition').value : draft?.grade);
+  } else $('detailContent').innerHTML = `
     ${parent ? '<button class="back" id="returnToType">← Back to ' + esc(parent.name) + '</button>' : ''}
     <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
     ${recallCheck(i.id)}
@@ -1948,6 +2012,10 @@ function update() {
   const d = $('day').value;
   $('inspect').textContent = demo
     ? 'Two slices · Works well · Light wear'
+    : gpuReports.has(current?.id)
+      ? inPeriod(current, d) && $('condition').value !== 'Other'
+        ? 'Review prices for a working card donated on its own Dec 26–31, 2026. Choose your own estimate.'
+        : 'Skip the graphics card report for this date or condition.'
     : cameraReports.has(current?.id)
       ? !inPeriod(current, d)
         ? 'Skip the camera comparison for this date. Look for sales closer to your donation.'
@@ -2288,13 +2356,14 @@ if (location.hash === '#browse' || $('shopOnly').checked) {
 if (location.hash === '#practice') start(byId.get('DV-00901'), true);
 // Open public links only while browsing. Searches and edits never update the URL.
 function openSharedItem() {
-  const directory = location.hash === '#cameras' && cameraModels.length;
+  const directory = location.hash === '#graphics' && gpuItems.length ? 'Graphics' :
+    location.hash === '#cameras' && cameraModels.length ? 'Cameras' : '';
   const linked = location.hash.startsWith('#item=') && byId.get(location.hash.slice(6));
   if ($('sharedNotice')) $('sharedNotice').hidden = true;
   if (!directory && !linked) return;
   if ($('start').hidden) {
     if ($('sharedNotice')) {
-      $('sharedLink').href = 'guide.html#' + (directory ? 'cameras' : 'item=' + linked.id);
+      $('sharedLink').href = 'guide.html#' + (directory ? directory.toLowerCase() : 'item=' + linked.id);
       $('sharedNotice').hidden = false;
       $('sharedNotice').scrollIntoView();
     }
@@ -2302,7 +2371,7 @@ function openSharedItem() {
   }
   if (directory) {
     $('detail').close();
-    selectCategory('Cameras');
+    selectCategory(directory);
     $('browse').scrollIntoView();
     return;
   }

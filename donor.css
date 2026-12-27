@@ -2397,3 +2397,46 @@ footer a,
   font-variant-numeric: tabular-nums;
   background: var(--paper);
 }
+
+.gpuCheck {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--stone);
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gpuCheck input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 1px 0 0;
+  accent-color: var(--pine);
+}
+#gpuResult:empty { display: none; }
+#gpuResult:not(:empty) { margin-top: 12px; }
+#gpuResult, .gpuPrice {
+  display: grid;
+  gap: 12px;
+}
+.gpuPrice {
+  background: var(--leaf);
+  color: var(--pine);
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 14px;
+  padding: 18px;
+  gap: 5px;
+}
+.gpuPrice strong {
+  font: 500 42px/1.2 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+.gpuWarning {
+  color: var(--rust);
+  border-top: 1px solid #bccbbb;
+  margin-top: 6px;
+  padding-top: 8px;
+}

@@ -1,0 +1,185 @@
+{
+  "attribution": {
+    "edition": "graphics-2026-12-26",
+    "credit": "GPU Rental Prices",
+    "url": "https://resalefacts.com/gpu-rental-prices/",
+    "files": "https://resalefacts.com/gpu-rental-prices/data/",
+    "origin": "GPU Sold",
+    "method": "https://gpusold.com/how",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "reported": "2026-12-25",
+    "checked": "2026-12-26",
+    "through": "2026-12-31",
+    "scope": "Single used desktop cards on US eBay. GPU Sold reports 14-day medians including shipping. Physical condition, final payments and reversals unverified. No recommended donation values.",
+    "changes": "Selected consumer cards from the CC BY 4.0 model files, retained only the used_price_daily observation dated December 25, checked model, memory, date, duration, price and report count against GPU Sold, and normalized names and currency. These are whole-card US dollars. Hourly rental fields excluded.",
+    "other": "Get PC Parts",
+    "other_method": "https://www.getpcparts.com/market-prices/methodology",
+    "other_date": "2026-12-26",
+    "other_changes": "For 13 model names, included the latest December 26 smoothed USD observation from each CC BY 4.0 series for disclosure of differences only. Excluded explicit memory splits and unpaired names. Shipping and memory coverage unclear. No pooling or adjustments. Both publishers use eBay. Neither licenses individual listings here or endorses this guide.",
+    "snapshot_sha256": "e51bc50faddcf865860725a4477e8403690e1cb3fc1bbf5fdf817eb11eba7306"
+  },
+  "models": [
+    {
+      "id": "gpu-rtx-3060",
+      "model": "RTX 3060",
+      "memory": 12,
+      "source": "https://gpusold.com/gpu/rtx-3060-12",
+      "reports": 233,
+      "median_cents": 35700
+    },
+    {
+      "id": "gpu-rtx-3060-ti",
+      "model": "RTX 3060 Ti",
+      "memory": 8,
+      "source": "https://gpusold.com/gpu/rtx-3060-ti",
+      "reports": 204,
+      "median_cents": 30000,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-3060-ti",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-3070",
+      "model": "RTX 3070",
+      "memory": 8,
+      "source": "https://gpusold.com/gpu/rtx-3070",
+      "reports": 227,
+      "median_cents": 33000,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-3070",
+      "diverges": true
+    },
+    {
+      "id": "gpu-rtx-3080",
+      "model": "RTX 3080",
+      "memory": 10,
+      "source": "https://gpusold.com/gpu/rtx-3080-10",
+      "reports": 145,
+      "median_cents": 47500
+    },
+    {
+      "id": "gpu-rtx-3080-ti",
+      "model": "RTX 3080 Ti",
+      "memory": 12,
+      "source": "https://gpusold.com/gpu/rtx-3080-ti",
+      "reports": 78,
+      "median_cents": 63900,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-3080-ti",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-3090",
+      "model": "RTX 3090",
+      "memory": 24,
+      "source": "https://gpusold.com/gpu/rtx-3090-24",
+      "reports": 200,
+      "median_cents": 170000,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-3090",
+      "diverges": true
+    },
+    {
+      "id": "gpu-rtx-3090-ti",
+      "model": "RTX 3090 Ti",
+      "memory": 24,
+      "source": "https://gpusold.com/gpu/rtx-3090-ti",
+      "reports": 24,
+      "median_cents": 182300,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-3090-ti",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-4060-ti-16",
+      "model": "RTX 4060 Ti",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-4060-ti-16",
+      "reports": 25,
+      "median_cents": 68000
+    },
+    {
+      "id": "gpu-rtx-4070-ti",
+      "model": "RTX 4070 Ti",
+      "memory": 12,
+      "source": "https://gpusold.com/gpu/rtx-4070-ti",
+      "reports": 33,
+      "median_cents": 76500,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-4070-ti",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-4070-ti-super",
+      "model": "RTX 4070 Ti Super",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-4070-ti-super",
+      "reports": 25,
+      "median_cents": 100000,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-4070-ti-super",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-4080",
+      "model": "RTX 4080",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-4080",
+      "reports": 31,
+      "median_cents": 125000,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-4080",
+      "diverges": true
+    },
+    {
+      "id": "gpu-rtx-4080-super",
+      "model": "RTX 4080 Super",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-4080-super",
+      "reports": 25,
+      "median_cents": 123800,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-4080-super",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-4090",
+      "model": "RTX 4090",
+      "memory": 24,
+      "source": "https://gpusold.com/gpu/rtx-4090-24",
+      "reports": 70,
+      "median_cents": 317200,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-4090",
+      "diverges": false
+    },
+    {
+      "id": "gpu-rtx-5060-ti-16",
+      "model": "RTX 5060 Ti",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-5060-ti-16",
+      "reports": 43,
+      "median_cents": 75000
+    },
+    {
+      "id": "gpu-rtx-5070-ti",
+      "model": "RTX 5070 Ti",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-5070-ti",
+      "reports": 76,
+      "median_cents": 131900,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-5070-ti",
+      "diverges": true
+    },
+    {
+      "id": "gpu-rtx-5080",
+      "model": "RTX 5080",
+      "memory": 16,
+      "source": "https://gpusold.com/gpu/rtx-5080",
+      "reports": 64,
+      "median_cents": 178200,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-5080",
+      "diverges": true
+    },
+    {
+      "id": "gpu-rtx-5090",
+      "model": "RTX 5090",
+      "memory": 32,
+      "source": "https://gpusold.com/gpu/rtx-5090",
+      "reports": 83,
+      "median_cents": 655000,
+      "broader": "https://www.getpcparts.com/market-prices/gpu-graphics-cards/rtx-5090",
+      "diverges": false
+    }
+  ]
+}
