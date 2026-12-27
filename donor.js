@@ -135,6 +135,19 @@ for (const b of brands) {
   if (b.related) byId.get(b.related).brands.push(b);
   else standalone.push(i);
 }
+// Camera summaries stay in a separate lookup. Only an ID and name travel to a donor's list.
+const cameraReports = new Map();
+const cameraNames = new Map();
+const hasModelPicker = (id) => cameraReports.size && (id === 'DV-00021' || id === 'DV-00027');
+if (typeof cameraIndex !== 'undefined') {
+  for (const report of cameraIndex.models) {
+    const { id, model } = report;
+    const item = { id, name: model, group: groups.ELB, brands: [] };
+    byId.set(id, item);
+    cameraReports.set(id, report);
+    cameraNames.set(norm(model), item);
+  }
+}
 const featured = [
   'levis-jeans',
   'columbia-jacket',
@@ -255,7 +268,8 @@ function icon(i) {
 function card(i) {
   const b = i.b;
   const sources = !b && storesById.get(i.id);
-  const action = $('shopOnly').checked && sources ? 'Shop links →' :
+  const action = hasModelPicker(i.id) ? 'By model →' : cameraReports.has(i.id) ? 'Compare →' :
+    $('shopOnly').checked && sources ? 'Shop links →' :
     i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
     sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
@@ -369,6 +383,8 @@ function render() {
           )
           .map((x) => x[0])
       : [];
+  const camera = !section && !filter && !shops && cameraNames.get(q);
+  if (camera) notes.unshift(camera);
   const n = prices.length;
   $('resultTitle').textContent = section || shops
     ? browseData.sections[section] || 'Shop links'
@@ -393,7 +409,9 @@ function render() {
   $('load').textContent = 'Show ' + Math.min(perPage, n - priceLimit) + ' more';
   $('resetBrowse').hidden = !filter && !q && !section;
   $('topLink').hidden = n < 10 && notes.length < 9;
-  const guidance = shops
+  const guidance = camera
+    ? 'Check the model printed on your camera before comparing used prices.'
+    : shops
     ? 'Open an item for regional asking prices. Stock changes. You choose your own estimate.'
     : example && notes.some((item) => item.id === example.id)
     ? 'Open the item to check sold listings for ' + esc(example.terms) + '.'
@@ -1157,6 +1175,26 @@ function brandOptions(i) {
     '<a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>' +
     rows.join('') + '</details>';
 }
+function cameraOptions() {
+  const buttons = [...cameraReports.values()]
+    .sort((a, b) => a.model.localeCompare(b.model))
+    .map((r) => '<button type="button" data-camera="' + esc(r.id) + '">' + esc(r.model) + ' →</button>');
+  return '<details class="brandOptions"><summary>Compare by model (' + buttons.length + ')</summary>' +
+    '<p>Match every letter and number on the camera. Use these comparisons only for a working camera.</p>' +
+    buttons.join('') + '</details>';
+}
+function cameraSummary(report) {
+  const credit = cameraIndex.attribution;
+  return `<p>Working used cameras · Online comparison only</p>
+    <div class="priceBand"><div><small>Middle half of prices</small><b>${priceRange(report)}</b></div>
+    <div><small>eBay median</small><b>${short(report.median_cents)}</b></div></div>
+    <p class="caption">${report.sales_count} reported sales · ${day(report.first)} – ${day(report.last)}.
+    Shipping and tax excluded.</p>
+    <p class="caption">Skip this comparison for gifts before Oct 14 or after Dec 31, 2026. We can’t verify wear, returns or final payments. Local prices may differ.</p>
+    <p class="caption"><a href="${esc(credit.source)}" target="_blank" rel="noreferrer">Tech Afterlife ↗</a> ·
+    <a href="${esc(credit.license)}" target="_blank" rel="noreferrer">CC BY 4.0 ↗</a> ·
+    <a href="methodology.html#cameras" target="_blank" rel="noreferrer">How we used the data ↗</a></p>`;
+}
 function exampleLink(example) {
   return '<a href="' + soldUrl(example.terms) + '" rel="noopener noreferrer" target="_blank">' +
     esc(example.terms) + ' ↗</a>';
@@ -1213,7 +1251,8 @@ function openDetail(i, parent = null, example = null) {
   shown = i;
   shownExample = example;
   const b = i.b;
-  $('kind').textContent = b ? tags[b.type][0] + ' · Used' : 'Item guide';
+  const camera = cameraReports.get(i.id);
+  $('kind').textContent = camera ? 'Camera · October 2026' : b ? tags[b.type][0] + ' · Used' : 'Item guide';
   const pair = b?.type === 'Jeans' || i.id === 'DV-01421';
   $('keep').textContent = booked.has(i.id) ? 'Remove bookmark' : 'Save for later';
   $('estimate').textContent = drafts.has(i.id) ? 'Continue estimate →' : 'Set my estimate →';
@@ -1223,19 +1262,21 @@ function openDetail(i, parent = null, example = null) {
     <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
     ${recallCheck(i.id)}
     ${brandOptions(i)}
+    ${hasModelPicker(i.id) ? cameraOptions() : ''}
+    ${camera ? cameraSummary(camera) : ''}
     ${
       b
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
     <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>
     <p class="caption">Condition and shipping are unverified. Use this range for comparison only.</p>`
-        : stores || i.brands.length || example || musicIds.has(i.id)
+        : stores || i.brands.length || example || musicIds.has(i.id) || camera || hasModelPicker(i.id)
           ? ''
           : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
     ${musicIds.has(i.id) ? instrumentGuide(example) : ''}
     ${example ? '' : stores}
     <h3>What to compare</h3>
-    <p>${esc(example?.check || tip(i))}</p>
+    <p>${camera ? 'Check the lens, zoom, flash and screen. Match wear and included batteries, charger and accessories. Skip bundles or cameras sold for parts.' : esc(example?.check || tip(i))}</p>
     ${salesOptions(i, example)}
     ${modelsByItem.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
     <p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>
@@ -1248,11 +1289,14 @@ function openDetail(i, parent = null, example = null) {
   for (const button of $('detailContent').querySelectorAll('[data-brand]')) {
     button.onclick = () => openDetail(byId.get(button.dataset.brand), i);
   }
+  for (const button of $('detailContent').querySelectorAll('[data-camera]')) {
+    button.onclick = () => openDetail(byId.get(button.dataset.camera), i);
+  }
   if (parent) $('returnToType').onclick = () => {
     openDetail(parent);
     $('detailContent').querySelector('.brandOptions').open = true;
-    const buttons = $('detailContent').querySelectorAll('[data-brand]');
-    [...buttons].find((el) => el.dataset.brand === i.id).focus();
+    const buttons = $('detailContent').querySelectorAll('[data-brand], [data-camera]');
+    [...buttons].find((el) => (el.dataset.brand || el.dataset.camera) === i.id).focus();
   };
   if (!$('detail').open) $('detail').showModal();
   else $('detailName').focus({ preventScroll: true });
@@ -1655,6 +1699,10 @@ function update() {
   const age = brand && d ? (Date.parse(d) - Date.parse(brand.date_checked)) / 86400000 : 0;
   $('inspect').textContent = demo
     ? 'Two slices · Works well · Light wear'
+    : cameraReports.has(current?.id)
+      ? d && (d < cameraIndex.attribution.updated || d > '2026-12-31')
+        ? 'Skip the camera comparison for this date. Look for sales closer to your donation.'
+        : 'Choose your own estimate. Compare only working cameras donated Oct 14–Dec 31, 2026.'
     : !brand
       ? 'No price on file. Enter your own estimate or save a draft.'
       : age < 0 || age >= 90 || !Number.isFinite(age)
@@ -1986,6 +2034,6 @@ if (location.hash.startsWith('#item=')) {
   const linked = byId.get(location.hash.slice(6));
   if (linked) {
     openDetail(linked);
-    if (linked.brands.length) $('detailContent').querySelector('.brandOptions').open = true;
+    if (linked.brands.length || hasModelPicker(linked.id)) $('detailContent').querySelector('.brandOptions').open = true;
   }
 }
