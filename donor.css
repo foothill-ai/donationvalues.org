@@ -2345,3 +2345,16 @@ footer a,
 #feedbackId {
   overflow-wrap: anywhere;
 }
+.matchPicker {
+  display: block;
+  margin: 16px 0;
+  font-weight: 700;
+}
+.matchPicker span {
+  color: var(--sub);
+  font-weight: 400;
+}
+.matchPicker select {
+  color: var(--pine);
+  font-weight: 600;
+}

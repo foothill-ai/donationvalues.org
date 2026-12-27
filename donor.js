@@ -279,7 +279,7 @@ function card(i) {
   const camera = cameraReports.has(i.id);
   const action = hasModelPicker(i.id) ? 'By model →' : camera ? 'View sales →' :
     $('shopOnly').checked && sources ? 'Shop links →' :
-    appliances.get(i.id)?.length > 1 ? 'By type →' :
+    appliances.get(i.id)?.length > 1 || (!sources && comparisonChoices.get(i.id)?.label) ? 'By type →' :
     i.brands.length ? 'By brand →' : musicIds.has(i.id) ? 'Compare →' : !sources ? 'View →' :
     sources.some((s) => s.event) && sources.every((s) => s.event || s.historical) ? 'May sale →' : listPriority(i.id) === 1 ? '2025 list →' : 'Shop prices →';
   return (
@@ -377,6 +377,7 @@ function render() {
   const queries = guideQueries($('q').value, q);
   const clothingId = clothingMatch(q);
   const example = examplesByQuery.get(q);
+  const generalMatch = broadQueries.get(q);
   const showCameras = filter === 'Cameras';
   const notes = showCameras
     ? cameraModels
@@ -385,7 +386,7 @@ function render() {
           .filter((x) => (!section || sectionFor(x) === section) && (!shops || shopItems.has(x.id)))
           .filter((x) => !shops || !example?.appliance || example.id !== x.id || matchingStores(x.id, example).length)
           .map((x) => byId.get(x.id))
-          .map((x) => guideRank(x, queries, example?.id || clothingId))
+          .map((x) => guideRank(x, queries, example?.id || generalMatch || clothingId))
           .filter((x) => x[1] < 99 || x[2] < 99)
           .sort(
             (a, b) =>
@@ -617,7 +618,7 @@ itemTips.set(childBike, bikeTip);
 const appliances = new Map();
 for (const [key, terms, check, aliases, shop] of typeof applianceStyles === 'undefined' ? [] : applianceStyles) {
   const id = catalogId(key);
-  const preset = { id, terms, check, shop, appliance: true };
+  const preset = { id, terms, check, shop, appliance: true, scoped: true };
   indexExample(preset, aliases);
   if (!appliances.has(id)) appliances.set(id, []);
   appliances.get(id).push(preset);
@@ -633,6 +634,43 @@ function applianceChoice(item, example) {
     styles.map((style, index) => '<button type="button" data-style="' + index +
       '" aria-pressed="' + (example === style) + '">' + esc(style.terms.replace(/ (clothes dryer|washing machine|refrigerator)$/, '')) +
       (example === style ? ' ✓' : '') + '</button>').join('') + '</div>';
+}
+// A title alone identifies the category. Let the donor choose the edition.
+const broadQueries = new Map();
+const comparisonChoices = new Map();
+for (const [key, label, tip, searches] of typeof gamesAndSports === 'undefined' ? [] : gamesAndSports) {
+  const id = catalogId(key);
+  const options = searches.map(([terms, check, ...aliases]) => {
+    const preset = { id, terms, check, scoped: true };
+    indexExample(preset, aliases);
+    return preset;
+  });
+  itemTips.set(id, tip);
+  comparisonChoices.set(id, { label, options });
+}
+if (comparisonChoices.size) {
+  for (const name of ['Ticket to Ride', 'Catan', 'Scrabble', 'Clue', 'Monopoly', 'Pandemic', 'Carcassonne', 'Azul']) {
+    broadQueries.set(norm(name), catalogId(1917));
+    broadQueries.set(norm(name + ' board game'), catalogId(1917));
+  }
+  for (const name of ['lego', 'legos', 'lego blocks', 'lego bricks']) broadQueries.set(name, catalogId(1956));
+}
+function comparisonPicker(id, example) {
+  const group = comparisonChoices.get(id);
+  if (!group?.label) return '';
+  return '<label class="matchPicker">' + esc(group.label) + ' <span>· optional</span>' +
+    '<select id="matchType"><option value="">Any or unsure</option>' +
+    group.options.map((o, k) => '<option value="' + k + '"' + (o === example ? ' selected' : '') + '>' +
+      esc(o.terms) + '</option>').join('') + '</select></label>';
+}
+function comparisonAdvice(id) {
+  const game = id === 'DV-01917';
+  const blocks = id === 'DV-01956';
+  return '<details><summary>How do I choose between prices?</summary><p>' +
+    (game ? 'Missing two player tokens? Look for the same edition sold with a few pieces missing. Skip complete copies and replacement tokens sold alone.' :
+      blocks ? 'If yours was a loose mix, use a similar weight of loose pieces. A complete set with figures and instructions may sell for more.' :
+        'Compare one item with another in similar condition. A bundle can include extras you didn’t donate.') +
+    ' Give the closest match more weight. If several match equally well, start in the middle.</p></details>';
 }
 const musicIds = new Set();
 if (typeof instrumentTips !== 'undefined') {
@@ -1323,10 +1361,15 @@ function recallCheck(id) {
   return '<p class="bikeCheck"><a rel="noreferrer" target="_blank" href="https://www.cpsc.gov/Recalls">Check recalls ↗</a>' +
     ' by model, year and parts. Follow any applicable repair instructions before donating.' + notices + '</p>';
 }
+function differentSearch(id, example) {
+  const saved = booked.get(id);
+  return booked.has(id) && (example?.scoped || saved?.scoped) && saved !== example;
+}
 function separateDraft(id, example) {
-  return drafts.has(id) && example?.appliance && booked.get(id) !== example;
+  return drafts.has(id) && differentSearch(id, example);
 }
 function openDetail(i, parent = null, example = null) {
+  const choices = comparisonChoices.get(i.id);
   const styles = appliances.get(i.id);
   if (!example && styles?.length === 1) example = styles[0];
   shown = i;
@@ -1335,6 +1378,7 @@ function openDetail(i, parent = null, example = null) {
   const camera = cameraReports.get(i.id);
   $('kind').textContent = camera ? 'Camera · October 2026' : b ? tags[b.type][0] + ' · Used' : 'Item guide';
   const pair = b?.type === 'Jeans' || i.id === 'DV-01421';
+  $('keep').hidden = differentSearch(i.id, example);
   $('keep').textContent = booked.has(i.id) ? 'Remove bookmark' : 'Save for later';
   $('estimate').textContent = drafts.has(i.id) && !separateDraft(i.id, example) ? 'Continue estimate →' : 'Set my estimate →';
   const stores = storeLinks(i, example);
@@ -1344,6 +1388,7 @@ function openDetail(i, parent = null, example = null) {
     ${recallCheck(i.id)}
     ${brandOptions(i)}
     ${applianceChoice(i, example)}
+    ${comparisonPicker(i.id, example)}
     ${hasModelPicker(i.id) ? cameraOptions() : ''}
     ${camera ? cameraSummary(camera) : ''}
     ${
@@ -1351,7 +1396,7 @@ function openDetail(i, parent = null, example = null) {
         ? `<div class="priceBand"><div><small>Middle half of sales</small><b>${priceRange(b)}</b></div><div><small>eBay median</small><b>${short(b.median_cents)}</b></div></div>
     <p class="caption">${b.sales_count} reported eBay sales · 90 days before ${day(b.date_checked)} · <a href="https://getmustgo.com/data" target="_blank" rel="noreferrer">Mustgo ↗</a></p>
     <p class="caption">Condition and shipping are unverified. Use this range for comparison only.</p>`
-        : stores || i.brands.length || example || musicIds.has(i.id) || camera || hasModelPicker(i.id)
+        : choices || stores || i.brands.length || example || musicIds.has(i.id) || camera || hasModelPicker(i.id)
           ? ''
           : '<p class="note">No resale prices here yet. You can save this item and come back to it.</p>'
     }
@@ -1359,18 +1404,25 @@ function openDetail(i, parent = null, example = null) {
     ${example ? '' : stores}
     <h3>What to compare</h3>
     <p>${camera ? 'Check the lens, zoom, flash and screen. Match wear and included batteries, charger and accessories. Skip bundles or cameras sold for parts.' : esc(example?.check || tip(i))}</p>
+    ${i.id === 'DV-01956' && example ? '<p><a href="https://www.lego.com/en-us/service/building-instructions" target="_blank" rel="noopener noreferrer">Check the LEGO instructions ↗</a></p>' : ''}
     ${salesOptions(i, example)}
+    ${choices ? '<p class="caption">On eBay, check that Used and Sold are still selected. Match the date of your gift. Shipping may be extra and accepted offers can be lower.</p>' : ''}
     ${modelsByItem.has(i.id) && !musicIds.has(i.id) ? '<p class="caption">Compare buyer payments. Trade-in offers can change after inspection.</p>' : ''}
-    ${styles ? '<p>Favor a similar local sale near your donation date. Check what the buyer paid.</p>' :
+    ${choices ? '' : styles ? '<p>Favor a similar local sale near your donation date. Check what the buyer paid.</p>' :
       '<p>Match the quantity and wear near your donation date. Check shipping separately. A seller may have accepted a lower offer.</p>'}
+    ${choices && example && stores ? '<p class="caption">These shops list the general category. Check whether the same model or edition is included.</p>' : ''}
     ${example ? stores : ''}
     ${b ? `<details><summary>Can I use the eBay median?</summary><p>Use it as a cross-check. We don’t apply a flat discount. We can’t verify condition, shipping or location for each sale. Give more weight to a closer match in model and wear, even outside this range.</p></details>` : ''}
     <details><summary>What if I have no other prices?</summary><p>Start with what you remember similar items costing at a local thrift shop. Would a buyer pay more or less for yours because of its condition or what’s included? Jot down what you remember and why you chose your amount. If you’re unsure, leave the value blank and save a draft in this tab.</p></details>
-    ${styles
+    ${choices ? comparisonAdvice(i.id) : styles
       ? '<details><summary>How do I choose between prices?</summary><p>A local buyer picked up a used machine like yours. A dealer offers the same model with delivery and a warranty. If you donated just the machine, give the local sale more weight.</p></details>'
       : `<details><summary>How do I choose between prices?</summary><p>One close sale can be a starting point. With several equally good matches, start in the middle. Favor a closer match whether it’s higher or lower.</p><p><b>Fictional example</b> · ${pair ? 'A pair like yours sold for $14. A more worn pair has a $9 shop tag. We’d start at $14 because the wear matches and a buyer paid that price.' : 'A buyer paid $8 for a toaster matching the donated one. A newer toaster has a $12 tag. We’d start at $8 because the model and wear match and someone paid that price.'}</p></details>`}`;
   $('detailContent').append($('feedbackTemplate').content.cloneNode(true));
   $('feedbackId').textContent = i.id;
+  if ($('matchType')) $('matchType').onchange = (event) => {
+    openDetail(i, parent, choices.options[event.target.value] || null);
+    $('matchType').focus({ preventScroll: true });
+  };
   for (const button of $('detailContent').querySelectorAll('[data-style]')) {
     button.onclick = () => {
       openDetail(i, parent, styles[button.dataset.style]);
@@ -1532,7 +1584,8 @@ function start(item, practice = false, idx = -1, example = null) {
   if (!reset()) return;
   const old = idx >= 0 ? entries[idx] : practice || separateDraft(item.id, example) ? null : drafts.get(item.id);
   current = item;
-  currentExample = practice ? null : idx >= 0 ? old.appliance : example?.appliance ? example : booked.get(item.id) || example;
+  currentExample = practice ? null : idx >= 0 ? old.searchPreset :
+    example?.scoped || booked.get(item.id)?.scoped ? example : booked.get(item.id) || example;
   demo = practice;
   edit = idx;
   $('editGrade').hidden = demo;
@@ -1807,7 +1860,7 @@ function update() {
           day(brand.date_checked) +
           '. Use this as background only.';
   const all = data();
-  $('draft').hidden = demo || edit >= 0 || separateDraft(current?.id, currentExample) || !!$('amount').value.trim();
+  $('draft').hidden = demo || edit >= 0 || differentSearch(current?.id, currentExample) || !!$('amount').value.trim();
   $('cancel').hidden = demo || !$('draft').hidden;
   const paid = all.filter(
     (v) => v.source === '1' && cents(v.price) && v.date && v.date <= (d || '2026-12-31') && v.note,
@@ -1916,7 +1969,7 @@ function fail(input, msg) {
   input.reportValidity();
 }
 $('draft').onclick = () => {
-  if (!current || demo || edit >= 0 || separateDraft(current.id, currentExample) || $('amount').value.trim()) return;
+  if (!current || demo || edit >= 0 || differentSearch(current.id, currentExample) || $('amount').value.trim()) return;
   if (!$('qty').reportValidity()) return;
   drafts.set(current.id, {
     grade: $('condition').value,
@@ -1949,7 +2002,7 @@ $('form').onsubmit = (e) => {
   const x = {
     grade: $('condition').value,
     item: current,
-    appliance: currentExample?.appliance ? currentExample : null,
+    searchPreset: currentExample?.scoped ? currentExample : null,
     brand,
     date: $('day').value,
     examples: data(),
@@ -1957,7 +2010,7 @@ $('form').onsubmit = (e) => {
     qty: Number($('qty').value),
     why: $('why').value.trim(),
   };
-  if (edit < 0 && !demo && !separateDraft(current.id, currentExample)) {
+  if (edit < 0 && !demo && !differentSearch(current.id, currentExample)) {
     drafts.delete(x.item.id);
     booked.delete(x.item.id);
   }
@@ -1986,7 +2039,7 @@ function renderRow(x, i, print = false) {
     '<p class="hint">Condition · ' +
     esc(x.grade) +
     '</p>' +
-    (x.appliance ? '<p class="hint">Search only · ' + esc(x.appliance.terms) + '</p>' : '') +
+    (x.searchPreset ? '<p class="hint">Search only · ' + esc(x.searchPreset.terms) + '</p>' : '') +
     (x.why ? '<p>' + esc(x.why) + '</p>' : '') +
     (x.why || x.examples.length
       ? ''
