@@ -502,10 +502,22 @@ for (const [group, key, name, check, variants] of garments) {
     indexExample({ id: catalogId(key), terms, check, alternate: other && label + ' ' + other }, forms);
   }
 }
+// Wheel sizes are not frame sizes. Don't drop model, gear or accessory words.
+const childBike = 'DVX-00221';
+const bikeNames = ['kids bike', 'kids bicycle', 'child bike', 'child bicycle', 'childrens bike', 'childrens bicycle', 'youth bike', 'youth bicycle', 'bike youth', 'bicycle youth'];
+const bikeTip = 'Match wheel size, brake type and training wheels. Check tire and chain wear. Favor a bike with similar service history.';
+indexExample({ id: childBike, terms: 'kids bicycle', check: bikeTip }, bikeNames);
+for (const size of [12, 14, 16, 18, 20, 24]) {
+  const terms = size + ' inch kids bicycle';
+  const forms = bikeNames.flatMap((name) =>
+    [size + ' inch', size + 'in', size + ' in', String(size)].flatMap((s) => [s + ' ' + name, name + ' ' + s]));
+  indexExample({ id: childBike, terms, check: bikeTip }, forms);
+}
 const itemTips = new Map();
 for (const [ids, prompt] of matchingTips) {
   for (const key of ids) itemTips.set(catalogId(key), prompt);
 }
+itemTips.set(childBike, bikeTip);
 function tip(i) {
   return itemTips.get(i.b?.related || i.id) || i.group.record + ' ' + i.group.inspect;
 }
@@ -906,6 +918,21 @@ for (const [name, url, sections] of storeSections) {
 // Changing stock is a lookup aid. No listing price or inferred sale is stored here.
 const inventories = [
   [
+    'GoodSpeed Cycles, Illinois',
+    'https://www.goodspeedcycles.com/product-list/bikes-1000/pre-owned-bikes-1938/',
+    [581, 583, 'DVX-00221'], 'Look for the model year. Some prices include future tune-ups.',
+  ],
+  [
+    'Shenandoah Bicycle Company',
+    'https://www.shenandoahbicycle.com/bikes/used-and-consignment-bikes',
+    [581, 583, 585, 'DVX-00221'], 'Check for a shop warranty and included parts. The listing may omit the year.',
+  ],
+  [
+    'Wheel & Sprocket',
+    'https://www.wheelandsprocket.com/product-list/bikes-1907/used-bikes-2170/',
+    [581, 582, 583], 'Check frame size and mechanic notes. A new chain or tires can affect the price.',
+  ],
+  [
     'eRecycler · Dell P2419H',
     'https://erecycleronline.com/product/dell-p2419h-24-ips-lcd-ultra-thin-monitor-1920x1080-hdmi-displayport-vga/',
     [7], 'This tested model includes a stand and cables. Check shipping separately.',
@@ -1021,12 +1048,13 @@ function storeLinks(i) {
   const listings = sources.filter((s) => s.note);
   const links = sources.filter((s) => !s.note).sort((a, b) => Number(a.historical) - Number(b.historical)).map(listLink);
   if (!sources.length) return '';
+  const shopGroup = listings.length > 1 && listings.every((s) => !s.online);
   const examples = listings.map((s) => {
     const label = s.surplus ? 'As-is asking price · local pickup' : s.online ? 'Online asking price' : 'Shop asking price';
-    return '<strong>' + label + '</strong><br>' + listLink(s) + '<p>' + esc(s.note) + '</p>';
+    return (shopGroup ? '' : '<strong>' + label + '</strong><br>') + listLink(s) + '<p>' + esc(s.note) + '</p>';
   });
   return (
-    '<div class="storeLinks">' + examples.join('') +
+    '<div class="storeLinks">' + (shopGroup ? '<strong>Shop asking prices</strong><br>' : '') + examples.join('') +
     (links.length ? '<strong>What shops ask</strong><br>' + links.slice(0, 2).join('<br>') : '') +
     (links.length > 2
       ? '<details><summary>More sources (' + (links.length - 2) + ')</summary>' +
@@ -1040,7 +1068,7 @@ function storeLinks(i) {
         (['DV-00161', 'DV-00164', 'DV-00168', 'DV-00170'].includes(i.id)
           ? 'VINE lists several formats together. Check the price for your format. '
           : '') +
-        (listings.length ? 'Listing gone? Check sold listings below.' : 'A shop’s asking price can differ from what a buyer paid.') + '</p>'
+        (listings.length ? 'Listing gone? Try the sold listings.' : 'A shop’s asking price can differ from what a buyer paid.') + '</p>'
       : '<p>Check the date, size and number of pieces. These are regional asking prices. Actual sales may differ.</p>') +
     '</div>' + background
   );
@@ -1078,6 +1106,18 @@ function salesOptions(item, example) {
       esc(narrowerSearch.get(item.id)) + ' ↗</a></p>'
     : '');
 }
+function bikeCheck(id) {
+  const child = id === 'DVX-00221';
+  if (!child && !['DV-00581', 'DV-00582', 'DV-00583', 'DV-00584', 'DV-00585', 'DV-00586'].includes(id))
+    return '';
+  const notices = child || id === 'DV-00581'
+    ? ' See the notices for certain ' +
+      '<a rel="noreferrer" target="_blank" href="https://www.cpsc.gov/Recalls/2026/Trek-Recalls-Bicycles-with-Coaster-Brakes-and-Replacement-Rear-Wheels-Due-to-Crash-Hazard">Trek and Electra coaster brakes ↗</a> and ' +
+      '<a rel="noreferrer" target="_blank" href="https://www.cpsc.gov/Recalls/2024/REI-Recalls-Co-op-Cycles-REV-Childrens-Bicycles-with-Training-Wheels-Due-to-Fall-and-Injury-Hazards">REI REV training wheels ↗</a>.'
+    : '';
+  return '<p class="bikeCheck"><a rel="noreferrer" target="_blank" href="https://www.cpsc.gov/Recalls">Check recalls ↗</a>' +
+    ' by model, year and parts. Follow any applicable repair instructions before donating.' + notices + '</p>';
+}
 function openDetail(i, parent = null, example = null) {
   shown = i;
   shownExample = example;
@@ -1090,6 +1130,7 @@ function openDetail(i, parent = null, example = null) {
   $('detailContent').innerHTML = `
     ${parent ? '<button class="back" id="returnToType">← Back to ' + esc(parent.name) + '</button>' : ''}
     <div class="detailTitle">${icon(i)}<h2 id="detailName" tabindex="-1">${esc(i.name)}</h2></div>
+    ${bikeCheck(i.id)}
     ${brandOptions(i)}
     ${
       b
