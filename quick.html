@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Quick comparisons · DonationValues.org · 2026 pre-release 91</title>
+  <link rel="stylesheet" href="quick.css?v=91">
+  <script src="data/guide-2026-p03.js" defer></script>
+  <script src="data/quick-2026-01.js?v=91" defer></script>
+  <script src="quick.js?v=91" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-block">
+        <span class="pilot-tag">2026 pre-release 91</span>
+        <a class="site-title" href="#" id="home-link">DonationValues.org</a>
+      </div>
+      <a class="worksheet-header-link" href="guide.html">Full guide</a>
+    </div>
+  </header>
+
+  <main tabindex="-1" id="main-content" class="shell main-shell">
+    <section id="browse-view" aria-labelledby="browse-heading">
+      <div class="intro-block">
+        <h1 id="browse-heading">What did you give away?</h1>
+        <p class="intro-copy">
+          Compare one gently used item with similar items near your donation date. You choose and support your estimate.
+        </p>
+      </div>
+
+      <div class="search-panel" role="search">
+        <label class="search-label" for="item-search">Find an item</label>
+        <div class="search-row">
+          <input
+            id="item-search"
+            class="search-input"
+            type="search"
+            placeholder="Try jeans, toaster or coffee cup"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="button" id="clear-search" class="clear-btn" hidden>Clear</button>
+        </div>
+      </div>
+
+      <nav class="category-nav" aria-label="Item categories">
+        <div id="category-list" class="category-list"></div>
+      </nav>
+
+      <p id="results-status" class="results-status" aria-live="polite"></p>
+
+      <ul id="item-grid" class="item-grid"></ul>
+    </section>
+
+    <article id="detail-view" class="detail-view" aria-labelledby="detail-heading" hidden>
+      <nav class="detail-nav" aria-label="Breadcrumb">
+        <a href="#" id="back-link" class="back-link">&larr; Back to results</a>
+      </nav>
+
+      <div id="detail-missing" class="card notice-card" hidden>
+        <h1 id="missing-heading" tabindex="-1" class="detail-title">Item not found</h1>
+        <p id="missing-copy" class="body-copy"></p>
+      </div>
+
+      <div id="detail-content">
+        <header class="detail-header">
+          <div class="detail-meta">
+            <span id="detail-area" class="area-pill"></span>
+
+          </div>
+          <h1 id="detail-heading" class="detail-title" tabindex="-1"></h1>
+        </header>
+
+        <section class="scope-grid" aria-label="Item matching rules">
+          <div class="scope-card scope-match">
+            <h2 class="scope-title">Look for</h2>
+            <p id="detail-scope" class="scope-text"></p>
+          </div>
+          <div class="scope-card scope-exclude">
+            <h2 class="scope-title">Skip</h2>
+            <p id="detail-exclude" class="scope-text"></p>
+          </div>
+        </section>
+
+        <div id="evidence-region" class="evidence-stack"></div>
+
+        <section class="card worksheet-card" aria-labelledby="worksheet-heading">
+          <div class="worksheet-inner">
+            <div>
+              <h2 id="worksheet-heading" class="section-heading">Keep your own notes</h2>
+              <p class="muted-copy">
+                Leave the amount open if you’re unsure. Entries stay in the guide tab.
+              </p>
+            </div>
+            <a id="detail-worksheet-link" class="secondary-action" href="guide.html">Open item in guide &rarr;</a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>Private search · <a href="methodology.html#quick">How comparisons work</a></p>
+    </div>
+  </footer>
+</body>
+</html>
